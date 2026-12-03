@@ -6,7 +6,7 @@
 
 - **Framework**: Astro 7 + SolidJS 2
 - **Styling**: Tailwind CSS v4 (ライト / ダークモード対応)
-- **Hosting / Storage**: Cloudflare Workers Static Assets (or Pages) + Cloudflare R2
+- **Hosting / Storage**: Cloudflare Workers Static Assets + Cloudflare R2
 - **OGP**: Satori + Sharp（ビルド時生成・フォントキャッシュ対応）
 
 ## 開発コマンド

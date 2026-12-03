@@ -20,6 +20,5 @@ pnpm-debug.log*
 .idea/
 
 # local caches & audio workspace
-.tmp_own/
 .tmp_audio/
 .cache/
