@@ -1,0 +1,64 @@
+id: vol06
+shortTitle: "vol.6"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.6-」"
+ytid: "UBe3H3foSmc"
+order: 8
+voices:
+  - id: "01"
+    text: "ダメで～す"
+    ruby: "だめでーす"
+    start: 849.5
+    duration: 0.7
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "02"
+    text: "嬉しいです！"
+    ruby: "うれしいです"
+    start: 1651
+    duration: 0.7
+    tags:
+      - emotion
+    createdAt: "2024-09-22"
+  - id: "03"
+    text: "株式会社ゴミダス工場だから"
+    ruby: "かぶしきがいしゃごみだすこうじょうだから"
+    start: 1962.6
+    duration: 2
+    tags:
+      - reaction
+      - gomidasu
+    createdAt: "2024-09-22"
+    updatedAt: "2024-09-23"
+  - id: "04"
+    text: "絶滅危惧種ってかっこいいな"
+    ruby: "ぜつめつきぐしゅってかっこいいな"
+    start: 2876
+    duration: 1.9
+    tags:
+      - emotion
+    createdAt: "2024-09-22"
+  - id: "05"
+    text: "V.W.P特製メイド衣装"
+    ruby: "ぶいだぶりゅーぴーとくせいめいどいしょう"
+    start: 3211.8
+    duration: 2
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-22"
+  - id: "06"
+    text: "なんと！"
+    ruby: "なんと"
+    start: 3064.5
+    duration: 0.8
+    tags:
+      - meow
+    createdAt: "2024-09-23"
+  - id: "07"
+    text: "ねぇ"
+    ruby: "ねぇ"
+    start: 2857
+    duration: 1
+    tags:
+      - meow
+    createdAt: "2024-09-23"

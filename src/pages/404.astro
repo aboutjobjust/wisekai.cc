@@ -1,20 +1,21 @@
 ---
-import GlobalLayout from '@layouts/GlobalLayout.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
 import { SITE_NAME } from '@lib/constants';
-import { LinkButton } from '@components/general/LinkButton';
-import { Box } from '@components/general/Box';
-
-const TITLE_404 = 'お探しのページが見つかりません';
 ---
 
-<GlobalLayout title={`${TITLE_404} | ${SITE_NAME}`}>
-  <h1 class="mb-10 text-xl font-bold text-gray-600">{TITLE_404}</h1>
-  <Box>
-    <h2 class="mb-10 font-mono text-4xl font-bold">404 Not Found</h2>
-    <p>
-      申し訳ございませんが、お探しのページが見つかりませんでした。<br />
-      URLが変更になったか、ページが削除された可能性があります。
+<BaseLayout
+  title={`ページが見つかりません | ${SITE_NAME}`}
+  description="お探しのページが見つかりませんでした。"
+  noindex={true}
+>
+  <section class="mx-auto my-12 max-w-md rounded-lg border border-line bg-surface p-8 text-center">
+    <p class="text-3xl font-bold text-accent tabular-nums">404</p>
+    <h1 class="mt-2 text-lg font-bold text-ink">ページが見つかりません</h1>
+    <p class="mt-2 text-sm text-muted">
+      URLが変更されたか、ページが削除された可能性があります。
     </p>
-    <LinkButton href="/">TOPページへ戻る</LinkButton>
-  </Box>
-</GlobalLayout>
+    <div class="mt-5">
+      <a href="/" class="btn-primary">トップへ戻る</a>
+    </div>
+  </section>
+</BaseLayout>

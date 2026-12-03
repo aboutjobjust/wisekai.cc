@@ -1,0 +1,132 @@
+id: vol07
+shortTitle: "vol.7"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.7-」"
+ytid: "nsRP3mZKveo"
+order: 9
+voices:
+  - id: "01"
+    text: "今俺の心読んでるんだろう？"
+    ruby: "いまおれのこころよんでるんだろう"
+    start: 1634
+    duration: 2.3
+    gain: 8
+    tags:
+      - question
+    createdAt: "2024-09-22"
+  - id: "02"
+    text: "えーーっと"
+    ruby: "えーーっと"
+    start: 1706.5
+    duration: 3
+    gain: 6
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "03"
+    text: "あ、死ぬみたいな"
+    ruby: "あしぬみたいな"
+    start: 1800.3
+    duration: 1.7
+    gain: 8
+    tags:
+      - emotion
+    createdAt: "2024-09-22"
+  - id: "04"
+    text: "ベイブレードジョチョだったの～"
+    ruby: "べいぶれーどじょちょだったのー"
+    start: 1809.5
+    duration: 1.7
+    gain: 8
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "05"
+    text: "これは…ある"
+    ruby: "これはある"
+    start: 1989
+    duration: 2.5
+    gain: 4
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "06"
+    text: "今はこれ、これがやりたいことだから"
+    ruby: "いまはこれこれがやりたいことだから"
+    start: 1967.2
+    duration: 3
+    gain: 4
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "07"
+    text: "何を収集しようかな？人間のパーツ"
+    ruby: "なにをしゅうしゅうしようかなにんげんのぱーつ"
+    start: 2252.3
+    duration: 2.8
+    gain: 8
+    tags:
+      - question
+    createdAt: "2024-09-22"
+  - id: "08"
+    text: "サクサクパンダ"
+    ruby: "さくさくぱんだ"
+    start: 2519
+    duration: 1.2
+    gain: 4
+    tags:
+      - food
+    createdAt: "2024-09-22"
+  - id: "09"
+    text: "ヤン↑ヤン↑つけボー↓"
+    ruby: "やんやんつけぼー"
+    start: 2543
+    duration: 1
+    gain: 4
+    tags:
+      - food
+    createdAt: "2024-09-22"
+  - id: "10"
+    text: "イントネーションおかしくないですか？"
+    ruby: "いんとねーしょんおかしくないですか"
+    start: 2570
+    duration: 2
+    gain: 4
+    tags:
+      - listener
+    createdAt: "2024-09-22"
+  - id: "11"
+    text: "ヤンヤンつけボーっていうんですか？！"
+    ruby: "やんやんつけぼーっていうんですか"
+    start: 2576
+    duration: 3
+    gain: 4
+    tags:
+      - question
+    createdAt: "2024-09-22"
+  - id: "12"
+    text: "やん↑やん↑つけボー↓のね、可能性もあるから"
+    ruby: "やんやんつけぼーのねかのうせいもあるから"
+    start: 2613
+    duration: 2.5
+    gain: 4
+    tags:
+      - eccentric
+    createdAt: "2024-09-22"
+  - id: "13"
+    text: "誰も教えてくれなかった"
+    ruby: "だれもおしえてくれなかった"
+    start: 2640
+    duration: 1.1
+    gain: 8
+    tags:
+      - emotion
+    createdAt: "2024-09-22"
+  - id: "14"
+    text: "え！見たことないの？！"
+    ruby: "えみたことないの"
+    start: 2689
+    duration: 1.3
+    gain: 4
+    tags:
+      - question
+    createdAt: "2024-09-22"

@@ -1,0 +1,51 @@
+id: vol08
+shortTitle: "vol.8"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.8-」"
+ytid: "Y5sff7nyIL4"
+order: 10
+voices:
+  - id: "01"
+    text: "えいえい"
+    ruby: "えいえい"
+    start: 724.5
+    duration: 1
+    gain: 4
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "02"
+    text: "よいしょよいしょ"
+    ruby: "よいしょよいしょ"
+    start: 726.5
+    duration: 1.5
+    gain: 4
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "03"
+    text: "ｲｪｲ"
+    ruby: "いぇい"
+    start: 836
+    duration: 1
+    gain: 4
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "04"
+    text: "仲間ですね"
+    ruby: "なかまですね"
+    start: 1184
+    duration: 1
+    gain: 4
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "05"
+    text: "判断が遅い"
+    ruby: "はんだんがおそい"
+    start: 2903.5
+    duration: 1
+    gain: 4
+    tags:
+      - listener
+    createdAt: "2024-09-22"

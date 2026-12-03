@@ -1,0 +1,8 @@
+# Legacy URL redirects (301 Permanent)
+/voice/ogp/* /og/voices/:splat 301
+/voice/* /voices/:splat 301
+/tag/* /tags/:splat 301
+/voices / 301
+/voices/ / 301
+/tags / 301
+/tags/ / 301

@@ -1,0 +1,116 @@
+id: vol01
+shortTitle: "vol.1"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.1-」"
+ytid: "p7m8a8wF90E"
+order: 3
+voices:
+  - id: "01"
+    text: "わーいのヰ"
+    ruby: "わーいのい"
+    start: 379
+    duration: 1
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2024-09-21"
+  - id: "02"
+    text: "いるかなのヰはヰ世界のヰ～！"
+    ruby: "いるかののいはいせかいのい"
+    start: 454
+    duration: 3
+    tags:
+      - eccentric
+    createdAt: "2024-09-21"
+  - id: "03"
+    text: "すごい！"
+    ruby: "すごい"
+    start: 554
+    duration: 1
+    tags:
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "04"
+    text: "積む前から詰みです"
+    ruby: "つむまえからつみです"
+    start: 689.5
+    duration: 2
+    tags:
+      - listener
+    createdAt: "2024-09-21"
+  - id: "05"
+    text: "V.W.P学園都市概念"
+    ruby: "ぶいだぶりゅーぴーがくえんとしがいねん"
+    start: 1351.7
+    duration: 1.5
+    tags:
+      - kamitsubaki
+      - listener
+    createdAt: "2024-09-21"
+  - id: "06"
+    text: "話題のヤクルト1000"
+    ruby: "わだいのやくるとせん"
+    start: 1425.5
+    duration: 1.2
+    tags:
+      - food
+      - listener
+    createdAt: "2024-09-21"
+  - id: "07"
+    text: "クロックムッシュ？と思いながら食べてました。"
+    ruby: "くろっくむっしゅとおもいながらたべてました"
+    start: 1639.5
+    duration: 3.5
+    tags:
+      - eccentric
+      - food
+    createdAt: "2024-09-21"
+  - id: "08"
+    text: "ハムサンドだと思ってました"
+    ruby: "はむさんどだとおもってました"
+    start: 1644.5
+    duration: 1.8
+    tags:
+      - food
+    createdAt: "2024-09-21"
+  - id: "09"
+    text: "半袖を着たらいいのかい、長袖を着たらいいのかい、どっちなんだい"
+    ruby: "はんそでをきたらいいのかいながそでをきたらいいのかいどっちなんだい"
+    start: 1815
+    duration: 4.3
+    tags:
+      - eccentric
+    createdAt: "2024-09-21"
+  - id: "10"
+    text: "パワー！"
+    ruby: "ぱわー"
+    start: 1845.5
+    duration: 0.6
+    tags:
+      - meow
+    createdAt: "2024-09-21"
+  - id: "11"
+    text: "1st ONE-MAN LIVE「Anima」"
+    ruby: "ふぁーすとわんまんらいぶあにま"
+    start: 3012.5
+    duration: 2.1
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-21"
+  - id: "12"
+    text: "金平糖って飴に入ると思いますか？"
+    ruby: "こんぺいとうってあめにはいるとおもいますか"
+    start: 3535
+    duration: 2.7
+    tags:
+      - eccentric
+    createdAt: "2024-09-21"
+  - id: "13"
+    text: "でも入ることになっちゃったから"
+    ruby: "でもはいることになっちゃったから"
+    start: 3608
+    duration: 2
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2024-09-21"
+    updatedAt: "2024-09-22"

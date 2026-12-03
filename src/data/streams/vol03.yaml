@@ -1,0 +1,106 @@
+id: vol03
+shortTitle: "vol.3"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.3-」"
+ytid: "JITClG99aGY"
+order: 5
+voices:
+  - id: "01"
+    text: "今日もねー同じパスタを2個食べちゃった"
+    ruby: "きょうもねーおなじぱすたをにこたべちゃった"
+    start: 1079
+    duration: 2.5
+    tags:
+      - food
+    createdAt: "2024-09-21"
+  - id: "02"
+    text: "ネモフィラ"
+    ruby: "ねもふぃら"
+    start: 1498
+    duration: 1
+    gain: 10
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-21"
+  - id: "03"
+    text: "今もね実際1cm高くなっております"
+    ruby: "いまもねじっさいいちせんちたかくなっております"
+    start: 1517
+    duration: 3
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2024-09-21"
+  - id: "04"
+    text: "ヰ世界情緒展"
+    ruby: "いせかいじょうちょてん"
+    start: 1612.3
+    duration: 0.92
+    gain: 6
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-21"
+  - id: "05"
+    text: "ｱﾘｶﾞﾄｳｺﾞｻﾞｲﾏｽ"
+    ruby: "ありがとうございます"
+    start: 1634.5
+    duration: 1.5
+    gain: 8
+    tags:
+      - greeting
+    createdAt: "2024-09-21"
+  - id: "06"
+    text: "キクラゲ海じゃないの？！"
+    ruby: "きくらげうみじゃないの"
+    start: 1968
+    duration: 1.4
+    gain: 2
+    tags:
+      - reaction
+      - food
+    createdAt: "2024-09-21"
+    updatedAt: "2024-09-22"
+  - id: "07"
+    text: "の↑り↓"
+    ruby: "のり"
+    start: 1977.1
+    duration: 0.4
+    gain: 6
+    tags:
+      - food
+    createdAt: "2024-09-21"
+  - id: "08"
+    text: "ちがうの？！"
+    ruby: "ちがうの"
+    start: 1986.5
+    duration: 1
+    gain: 6
+    tags:
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "09"
+    text: "キクラゲってきのこなの？！"
+    ruby: "きくらげってきのこなの"
+    start: 1998.5
+    duration: 1.5
+    gain: 6
+    tags:
+      - food
+    createdAt: "2024-09-21"
+  - id: "10"
+    text: "キクラゲは海の幸じゃなかったんだ"
+    ruby: "きくらげはうみのさちじゃなかったんだ"
+    start: 2019.5
+    duration: 3
+    gain: 6
+    tags:
+      - food
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "11"
+    text: "ここがISJか、テンション上がるな～"
+    ruby: "ここがあいえすじぇーかてんしょんあがるなー"
+    start: 3030
+    duration: 2.5
+    tags:
+      - eccentric
+    createdAt: "2024-09-21"

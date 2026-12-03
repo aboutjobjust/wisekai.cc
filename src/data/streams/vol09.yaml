@@ -1,0 +1,127 @@
+id: vol09
+shortTitle: "vol.9"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.9-」"
+ytid: "7NqFjr5Afsc"
+order: 11
+voices:
+  - id: "01"
+    text: "喉へ、大丈夫ですか？"
+    ruby: "のどへだいじょうぶですか"
+    start: 3072
+    duration: 1.5
+    tags:
+      - question
+      - throat
+    createdAt: "2024-09-23"
+  - id: "02"
+    text: "ﾀﾞｲｼﾞｮｳﾌﾞﾃﾞｽｯ、元気ｲｯﾊﾟｲﾆﾅﾘﾏｼﾀ！"
+    ruby: "だいじょうぶですっげんきいっぱいになりました"
+    start: 3076
+    duration: 3.5
+    tags:
+      - reaction
+      - throat
+    createdAt: "2024-09-23"
+  - id: "03"
+    text: "楽しくなってきた！"
+    ruby: "たのしくなってきた"
+    start: 3082.5
+    duration: 1
+    tags:
+      - emotion
+      - throat
+    createdAt: "2024-09-23"
+  - id: "04"
+    text: "ﾒﾝｹﾞﾝﾆﾓｷﾃﾈ"
+    ruby: "めんげんにもきてね"
+    start: 3096.5
+    duration: 1.5
+    tags:
+      - throat
+    createdAt: "2024-09-23"
+  - id: "05"
+    text: "あ、喉が言ってる喉が"
+    ruby: "あのどがいってるのどが"
+    start: 3098
+    duration: 1.5
+    tags:
+      - throat
+    createdAt: "2024-09-23"
+  - id: "06"
+    text: "喉が死んでる"
+    ruby: "のどがしんでる"
+    start: 3122.2
+    duration: 1
+    tags:
+      - throat
+    createdAt: "2024-09-23"
+  - id: "07"
+    text: "おい！死んでるじゃねえか。死んでないよな？"
+    ruby: "おいしんでるじゃねぇかしんでないよな"
+    start: 3142.5
+    duration: 2.5
+    tags:
+      - question
+      - throat
+    createdAt: "2024-09-23"
+  - id: "08"
+    text: "ﾊｲ、ｼﾝﾃﾞﾏｾﾝ"
+    ruby: "はいしんでません"
+    start: 3145
+    duration: 1
+    tags:
+      - reaction
+      - throat
+    createdAt: "2024-09-23"
+  - id: "09"
+    text: "元気だよな？ ﾊｲｹﾞﾝｷﾃﾞｽ"
+    ruby: "げんきだよなはいげんきです"
+    start: 3183.7
+    duration: 2
+    tags:
+      - question
+      - throat
+    createdAt: "2024-09-23"
+  - id: "10"
+    text: "のどちゃん頑張って"
+    ruby: "のどちゃんがんばって"
+    start: 3207.2
+    duration: 1.2
+    tags:
+      - listener
+      - throat
+    createdAt: "2024-09-23"
+  - id: "11"
+    text: "そうなのよね～"
+    ruby: "そうなのよねー"
+    start: 3281
+    duration: 2
+    tags:
+      - meow
+    createdAt: "2024-09-23"
+  - id: "12"
+    text: "ｿｳﾅﾉﾖﾈｰ"
+    ruby: "そうなのよねー"
+    start: 3283
+    duration: 2
+    tags:
+      - meow
+      - throat
+    createdAt: "2024-09-23"
+  - id: "13"
+    text: "喉に告知させようかな"
+    ruby: "のどにこくちさせようかな"
+    start: 3289.5
+    duration: 1.8
+    tags:
+      - question
+      - throat
+    createdAt: "2024-09-23"
+  - id: "14"
+    text: "ｺﾁﾗﾉｼｮｳﾋﾝﾊ"
+    ruby: "こちらのしょうひんは"
+    start: 3291.5
+    duration: 1.5
+    tags:
+      - throat
+    createdAt: "2024-09-23"

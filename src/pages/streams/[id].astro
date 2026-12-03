@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { VoiceBoard } from '@components/board/VoiceBoard';
+import { SITE_NAME } from '@lib/constants';
+import { packVoices } from '@lib/compact';
+import { getSiteData } from '@lib/voices';
+import type { StreamSummary } from '@lib/types';
+
+export async function getStaticPaths() {
+  const { streams } = await getSiteData();
+  return streams.map((stream) => ({
+    params: { id: stream.id },
+    props: { stream },
+  }));
+}
+
+interface Props {
+  stream: StreamSummary;
+}
+
+const { stream } = Astro.props;
+const { voices, tags, streams } = await getSiteData();
+const streamVoices = voices
+  .filter((v) => v.streamId === stream.id)
+  .sort((a, b) => a.start - b.start);
+const compactVoices = packVoices(streamVoices, streams, tags);
+
+const ytUrl = `https://www.youtube.com/watch?v=${stream.ytid}`;
+---
+
+<BaseLayout
+  title={`${stream.shortTitle} | 配信回一覧 | ${SITE_NAME}`}
+  description={`「${SITE_NAME}」で収録している「${stream.title}」のボイス一覧（${streamVoices.length}件）です。`}
+>
+  <nav aria-label="パンくずリスト" class="mb-4 text-xs text-muted">
+    <a href="/" class="hover:text-ink hover:underline">トップ</a>
+    <span class="mx-1.5" aria-hidden="true">/</span>
+    <a href="/streams/" class="hover:text-ink hover:underline">配信回</a>
+    <span class="mx-1.5" aria-hidden="true">/</span>
+    <span class="text-ink">{stream.shortTitle}</span>
+  </nav>
+
+  <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+    <h1 class="text-lg font-bold text-ink sm:text-xl">{stream.title}</h1>
+    <a
+      href={ytUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-subtle shrink-0 !text-xs"
+    >
+      YouTubeで見る
+    </a>
+  </div>
+
+  <VoiceBoard
+    voices={compactVoices}
+    tags={tags}
+    streams={streams}
+    initialStream={stream.id}
+    hideStreamFilter={true}
+    client:idle
+  />
+</BaseLayout>

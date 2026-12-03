@@ -1,0 +1,188 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { VoiceDetailPlayer } from '@components/voice/VoiceDetailPlayer';
+import LiteYouTube from '@components/voice/LiteYouTube.astro';
+import ShareButtons from '@components/voice/ShareButtons.astro';
+import { SITE_NAME, SITE_URL } from '@lib/constants';
+import { formatDateJP, formatHms, getSiteData } from '@lib/voices';
+import type { VoiceItem } from '@lib/types';
+
+export async function getStaticPaths() {
+  const { voices } = await getSiteData();
+  return voices.map((voice) => ({
+    params: { stream: voice.streamId, id: voice.voiceId },
+    props: { voice },
+  }));
+}
+
+interface Props {
+  voice: VoiceItem;
+}
+
+const { voice } = Astro.props;
+const { voices, tagMap } = await getSiteData();
+
+const sameStreamVoices = voices
+  .filter((v) => v.streamId === voice.streamId)
+  .sort((a, b) => a.start - b.start);
+
+const currentIdx = sameStreamVoices.findIndex((v) => v.slug === voice.slug);
+const prevVoice = currentIdx > 0 ? sameStreamVoices[currentIdx - 1] : undefined;
+const nextVoice =
+  currentIdx >= 0 && currentIdx + 1 < sameStreamVoices.length
+    ? sameStreamVoices[currentIdx + 1]
+    : undefined;
+
+const voiceTags = voice.tags
+  .map((id) => tagMap.get(id))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+const ytWatchUrl = `https://www.youtube.com/watch?v=${voice.ytid}&t=${Math.floor(voice.start)}s`;
+const pageUrl = `${SITE_URL}/voices/${voice.slug}/`;
+const title = `${voice.text} | ${SITE_NAME}`;
+const description = `「${SITE_NAME}」で収録しているヰ世界情緒さんの台詞「${voice.text}」（ヰ世界電子通信部 ${voice.streamShortTitle}）の詳細・再生ページです。`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: voice.streamShortTitle,
+        item: `${SITE_URL}/streams/${voice.streamId}/`,
+      },
+      { '@type': 'ListItem', position: 3, name: voice.text, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AudioObject',
+    name: voice.text,
+    description,
+    contentUrl: voice.audioUrl,
+    encodingFormat: 'audio/mpeg',
+    duration: `PT${voice.duration}S`,
+    uploadDate: voice.createdAt,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={`/og/voices/${voice.slug}.png`}
+  preconnectYoutube={true}
+  jsonLd={jsonLd}
+>
+  <nav aria-label="パンくずリスト" class="mb-4 text-xs text-muted">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <li><a href="/" class="hover:text-ink hover:underline">トップ</a></li>
+      <li aria-hidden="true">/</li>
+      <li>
+        <a href={`/streams/${voice.streamId}/`} class="hover:text-ink hover:underline">
+          {voice.streamShortTitle}
+        </a>
+      </li>
+      <li aria-hidden="true">/</li>
+      <li class="truncate text-ink" aria-current="page">
+        {voice.text}
+      </li>
+    </ol>
+  </nav>
+
+  <VoiceDetailPlayer voice={voice} client:load />
+
+  <div class="mt-4 flex flex-col justify-between gap-3 border-b border-line pb-4 sm:flex-row sm:items-center">
+    <div class="flex flex-wrap items-center gap-1.5">
+      {
+        voiceTags.map((tag) => (
+          <a href={`/tags/${tag.id}/`} class="tag-chip">
+            #{tag.title}
+          </a>
+        ))
+      }
+      <span class="ml-1 text-xs text-muted tabular-nums">
+        <time datetime={voice.createdAt}>{formatDateJP(voice.createdAt)}</time>
+        {
+          voice.updatedAt && voice.updatedAt !== voice.createdAt && (
+            <span>
+              {' '}(更新 <time datetime={voice.updatedAt}>{formatDateJP(voice.updatedAt)}</time>)
+            </span>
+          )
+        }
+      </span>
+    </div>
+    <ShareButtons voiceText={voice.text} />
+  </div>
+
+  <section aria-labelledby="source-stream-heading" class="mt-8">
+    <h2 id="source-stream-heading" class="text-base font-bold text-ink">
+      {voice.streamTitle}
+    </h2>
+    <p class="mt-1.5 text-sm text-muted tabular-nums">
+      再生区間：
+      <a
+        href={ytWatchUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-accent hover:underline"
+      >
+        {formatHms(voice.start)} – {formatHms(Math.ceil(voice.start + voice.duration))}
+      </a>
+    </p>
+
+    <div class="mt-4">
+      <LiteYouTube videoId={voice.ytid} start={voice.start} title={voice.streamTitle} />
+    </div>
+  </section>
+
+  <nav
+    aria-label="同じ配信の前後のボイス"
+    class="mt-10 grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-2"
+  >
+    {
+      prevVoice ? (
+        <a
+          href={`/voices/${prevVoice.slug}/`}
+          class="flex flex-col rounded-md border border-line bg-surface p-3.5 transition-colors hover:border-[var(--line-strong)]"
+        >
+          <span class="text-xs text-muted tabular-nums">
+            &larr; 前のボイス ({formatHms(prevVoice.start)})
+          </span>
+          <span class="mt-1 truncate text-sm font-medium text-ink">
+            {prevVoice.text}
+          </span>
+        </a>
+      ) : (
+        <div />
+      )
+    }
+    {
+      nextVoice && (
+        <a
+          href={`/voices/${nextVoice.slug}/`}
+          class="flex flex-col items-end rounded-md border border-line bg-surface p-3.5 text-right transition-colors hover:border-[var(--line-strong)]"
+        >
+          <span class="text-xs text-muted tabular-nums">
+            次のボイス ({formatHms(nextVoice.start)}) &rarr;
+          </span>
+          <span class="mt-1 max-w-full truncate text-sm font-medium text-ink">
+            {nextVoice.text}
+          </span>
+        </a>
+      )
+    }
+  </nav>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href={`/streams/${voice.streamId}/`} class="btn-subtle">
+      {voice.streamShortTitle} の一覧へ
+    </a>
+    <a href="/" class="btn-primary">
+      トップへ戻る
+    </a>
+  </div>
+</BaseLayout>

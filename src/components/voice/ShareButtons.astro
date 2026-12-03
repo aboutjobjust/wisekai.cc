@@ -1,0 +1,75 @@
+---
+import { SITE_NAME } from '@lib/constants';
+
+interface Props {
+  voiceText: string;
+}
+
+const { voiceText } = Astro.props;
+const currentURL = new URL(Astro.url.pathname, Astro.site).toString();
+const shareText = `「${voiceText}」 | ${SITE_NAME}`;
+
+const xUrl = new URL('https://x.com/intent/tweet');
+xUrl.searchParams.set('url', currentURL);
+xUrl.searchParams.set('text', shareText);
+xUrl.searchParams.set('hashtags', 'ヰ世界情緒');
+
+const lineUrl = new URL('https://social-plugins.line.me/lineit/share');
+lineUrl.searchParams.set('url', currentURL);
+---
+
+<div class="flex flex-wrap items-center gap-2">
+  <a
+    href={xUrl.toString()}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-subtle !py-1.5 !text-xs"
+  >
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path
+        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+      ></path>
+    </svg>
+    <span>ポスト</span>
+  </a>
+
+  <a
+    href={lineUrl.toString()}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex items-center rounded-md bg-[#047835] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#03612b]"
+  >
+    <span>LINE</span>
+  </a>
+
+  <button
+    type="button"
+    data-copy-url={currentURL}
+    class="copy-url-btn btn-subtle !py-1.5 !text-xs"
+  >
+    <span class="copy-label">URLコピー</span>
+  </button>
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('.copy-url-btn').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-copy-url') || window.location.href;
+        const label = btn.querySelector('.copy-label');
+        try {
+          await navigator.clipboard.writeText(url);
+          if (label) {
+            const orig = label.textContent;
+            label.textContent = 'コピーしました';
+            setTimeout(() => {
+              label.textContent = orig;
+            }, 1800);
+          }
+        } catch {}
+      });
+    });
+  })();
+</script>

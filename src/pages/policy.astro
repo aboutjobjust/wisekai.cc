@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE_NAME } from '@lib/constants';
+
+const title = 'サイトポリシー';
+---
+
+<BaseLayout
+  title={`${title} | ${SITE_NAME}`}
+  description={`${SITE_NAME}の運用方針・著作権・推奨環境・アクセス解析についてのサイトポリシーです。`}
+>
+  <article class="mx-auto max-w-3xl">
+    <h1 class="text-xl font-bold text-ink">{title}</h1>
+
+    <div class="mt-6 space-y-8 text-sm leading-relaxed text-muted">
+      <section>
+        <h2 class="text-base font-bold text-ink">1. はじめに</h2>
+        <p class="mt-2.5">
+          本サイトは、ヰ世界情緒のファン（通称：観測者ヰ組）によって作成・運営されている非公式のファンサイトです。ヰ世界情緒およびその権利団体公式とは一切関係がありません。そのため、本サイトの内容は、公式情報やコンテンツとは異なる場合があります。
+        </p>
+        <p class="mt-2.5">
+          また、本サイト内の音声等のコンテンツの著作権や商標権などに関しては、すべての権利が公式の著作権者に帰属します。
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-bold text-ink">2. 運用方針</h2>
+        <p class="mt-2.5">
+          本サイトは、ヰ世界情緒のYouTube配信である「ヰ世界電子通信部」内でのセリフの一部を切り抜き、再生できるボタンを提供しています。有償コンテンツの再配布とならないために、メンバーシップ限定配信や、期間限定公開の配信などは切り抜き対象より除外しています。
+        </p>
+        <p class="mt-2.5">
+          公式の著作権者より、サイト内のコンテンツの一部またはサイト全体の削除要請があった場合は、可能な限り速やかに当該コンテンツの削除対応を実施します。
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-bold text-ink">3. 推奨環境</h2>
+        <p class="mt-2.5">
+          本サイトでは、最新のモダンブラウザ（Chrome / Edge / Firefox / Safari）での閲覧を推奨しています。ただし、すべての端末・環境で正常に動作することを保証するものではありません。
+        </p>
+        <ul class="mt-2.5 list-disc space-y-1 pl-5">
+          <li>Windows / macOS: Chrome・Edge・Firefox・Safari（最新）</li>
+          <li>Android: Google Chrome（最新）</li>
+          <li>iOS / iPadOS: Safari（最新）※OSの仕様上、音声再生の挙動が異なる場合があります。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-base font-bold text-ink">4. 利用状況の調査について</h2>
+        <p class="mt-2.5">
+          本サイトでは、利用状況の把握および改善のため「Cloudflare Web Analytics」を使用しています。お気に入り・音量・テーマ設定はお使いのブラウザの localStorage にのみ保存されます。
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

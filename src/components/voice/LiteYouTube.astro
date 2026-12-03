@@ -1,0 +1,62 @@
+---
+interface Props {
+  videoId: string;
+  start: number;
+  title: string;
+}
+
+const { videoId, start, title } = Astro.props;
+const startSec = Math.floor(start);
+const thumbUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&start=${startSec}&rel=0`;
+---
+
+<div
+  class="lite-yt group relative aspect-video w-full max-w-2xl overflow-hidden rounded-lg border border-line bg-[#100f14]"
+  data-embed-url={embedUrl}
+  data-title={title}
+>
+  <img
+    src={thumbUrl}
+    alt={`${title} のサムネイル`}
+    width="480"
+    height="360"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="h-full w-full object-cover"
+  />
+  <button
+    type="button"
+    aria-label={`YouTubeで「${title}」を再生する`}
+    class="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/40"
+  >
+    <span
+      class="inline-flex h-12 w-18 items-center justify-center rounded-xl bg-red-600/95 text-white transition-transform group-hover:scale-105"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z" />
+      </svg>
+    </span>
+  </button>
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('.lite-yt').forEach((el) => {
+      const btn = el.querySelector('button');
+      if (!btn || btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = el.getAttribute('data-embed-url') || '';
+        iframe.title = el.getAttribute('data-title') || 'YouTube video player';
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.className = 'h-full w-full border-0';
+        el.replaceChildren(iframe);
+      });
+    });
+  })();
+</script>

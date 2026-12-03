@@ -1,0 +1,61 @@
+id: vol22
+shortTitle: "vol.22"
+title: "【いせつー部活動】芸術系の鑑賞・体験の活動報告！　【ヰ世界電子通信部 vol.22】"
+ytid: "SCdH6OJd9Lo"
+order: 24
+voices:
+  - id: "01"
+    text: "ｺﾞﾐﾀﾞｽッ"
+    ruby: "ごみだすっ"
+    start: 3794
+    duration: 1
+    tags:
+      - meow
+      - gomidasu
+    createdAt: "2024-09-23"
+  - id: "02"
+    text: "んぃ？（ゴミダス）"
+    ruby: "んぃごみだす"
+    start: 3819
+    duration: 0.6
+    tags:
+      - meow
+      - gomidasu
+    createdAt: "2024-09-23"
+  - id: "03"
+    text: "ﾊｧ（ゴミダス）"
+    ruby: "はぁごみだす"
+    start: 3820
+    duration: 1
+    gain: 4
+    tags:
+      - meow
+      - gomidasu
+    createdAt: "2024-09-23"
+  - id: "04"
+    text: "ﾝﾆﾝﾆﾝﾆﾝﾆ（ゴミダス歩行音）"
+    ruby: "んんんんごみだすほこうおん"
+    start: 3824.3
+    duration: 1.5
+    tags:
+      - meow
+      - gomidasu
+    createdAt: "2024-09-23"
+  - id: "05"
+    text: "ﾀﾞｰｰｸｺﾞﾐﾀﾞｽｯ"
+    ruby: "だーーくごみだすっ"
+    start: 3840.5
+    duration: 1.5
+    tags:
+      - meow
+      - gomidasu
+    createdAt: "2024-09-23"
+  - id: "07"
+    text: "ゴミダス爪ないもんね、ジョチョが代わりにやっとくね"
+    ruby: "ごみだすつめないもんねじょちょがかわりにやっとくね"
+    start: 3860
+    duration: 3.2
+    tags:
+      - reaction
+      - gomidasu
+    createdAt: "2024-09-23"

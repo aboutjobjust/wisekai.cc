@@ -1,15 +1,34 @@
 ---
-import TopLayout from '@layouts/TopLayout.astro';
-import { JButtonList } from '@components/general/JButton';
-import JInfoBox from '@components/top/JInfoBox.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroBanner from '@components/top/HeroBanner.astro';
+import ArtistCard from '@components/top/ArtistCard.astro';
+import { VoiceBoard } from '@components/board/VoiceBoard';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@lib/constants';
+import { packVoices } from '@lib/compact';
+import { getSiteData } from '@lib/voices';
 
-import { getCollection } from 'astro:content';
+const { voices, tags, streams } = await getSiteData();
+const compactVoices = packVoices(voices, streams, tags);
 
-const voice = await getCollection('voice');
-const sortedVoice = voice.sort((a, b) => (a.data.ruby > b.data.ruby ? 1 : -1));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE_URL}/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 
-<TopLayout count={voice.length}>
-  <JButtonList buttonList={sortedVoice} client:load />
-  <JInfoBox />
-</TopLayout>
+<BaseLayout title={SITE_NAME} description={SITE_DESCRIPTION} jsonLd={jsonLd}>
+  <HeroBanner slot="before-main" />
+  <h1 class="sr-only">{SITE_NAME}</h1>
+
+  <VoiceBoard voices={compactVoices} tags={tags} streams={streams} syncUrl={true} client:idle />
+
+  <ArtistCard />
+</BaseLayout>

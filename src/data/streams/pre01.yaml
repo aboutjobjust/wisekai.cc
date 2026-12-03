@@ -1,0 +1,102 @@
+id: pre01
+shortTitle: "プレ配信"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -プレ配信番組-」"
+ytid: "kqalMnZla7E"
+order: 1
+voices:
+  - id: "01"
+    text: "生麦生米生卵"
+    ruby: "なまむぎなまごめなまたまご"
+    start: 522
+    duration: 2
+    tags:
+      - food
+    createdAt: "2024-09-01"
+    updatedAt: "2024-09-07"
+  - id: "02"
+    text: "皆さんこんばんは"
+    ruby: "みなさんこんばんは"
+    start: 323
+    duration: 2.5
+    tags:
+      - greeting
+    createdAt: "2024-09-01"
+    updatedAt: "2024-09-07"
+  - id: "03"
+    text: "ヰ世界情緒です"
+    ruby: "いせかいじょうちょです"
+    start: 326
+    duration: 1.5
+    tags:
+      - greeting
+    createdAt: "2024-09-01"
+    updatedAt: "2024-09-07"
+  - id: "04"
+    text: "わーっ"
+    ruby: "わーっ"
+    start: 328
+    duration: 0.7
+    tags:
+      - greeting
+      - meow
+    createdAt: "2024-09-01"
+    updatedAt: "2024-09-08"
+  - id: "05"
+    text: "今日はパスタを食べました"
+    ruby: "きょうはぱすたをたべました"
+    start: 571.3
+    duration: 1
+    tags:
+      - food
+    createdAt: "2024-09-01"
+    updatedAt: "2024-09-07"
+  - id: "06"
+    text: "バーチャルダークシンガー"
+    ruby: "ばーちゃるだーくしんがー"
+    start: 582
+    duration: 2
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-01"
+    updatedAt: "2024-09-07"
+  - id: "07"
+    text: "キリンになりたかったのでキリンです"
+    ruby: "きりんになりたかったのできりんです"
+    start: 1972
+    duration: 4
+    tags:
+      - eccentric
+    createdAt: "2024-09-01"
+    updatedAt: "2024-09-07"
+  - id: "08"
+    text: "ほんにゃあほんにゃあ"
+    ruby: "ほんにゃあほんにゃあ"
+    start: 3789
+    duration: 2
+    tags:
+      - meow
+    createdAt: "2024-09-07"
+  - id: "09"
+    text: "ピクミン死亡時の声"
+    ruby: "ぴくみんしぼうじのこえ"
+    start: 3793
+    duration: 0.7
+    tags:
+      - meow
+    createdAt: "2024-09-07"
+  - id: "10"
+    text: "ヰ世界情緒でした"
+    ruby: "いせかいじょうちょでした"
+    start: 3875.2
+    duration: 1.5
+    tags:
+      - greeting
+    createdAt: "2024-09-07"
+  - id: "11"
+    text: "また会おうね"
+    ruby: "またあおうね"
+    start: 3877
+    duration: 1.6
+    tags:
+      - greeting
+    createdAt: "2024-09-07"

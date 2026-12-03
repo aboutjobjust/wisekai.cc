@@ -1,5 +1,11 @@
 {
   "name": "ヰ世界情緒ボタン",
+  "short_name": "ヰ世界ボタン",
+  "description": "バーチャルダークシンガー・ヰ世界情緒さんの配信「ヰ世界電子通信部」での台詞を再生できる非公式ファンサイト",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a5f",
   "icons": [
     { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
     { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }

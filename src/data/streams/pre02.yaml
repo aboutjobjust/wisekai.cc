@@ -1,0 +1,125 @@
+id: pre02
+shortTitle: "プレ配信 vol.2"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -プレ配信番組 vol.2-」"
+ytid: "dIvn4nhpAEI"
+order: 2
+voices:
+  - id: "01"
+    text: "皆さ～ん、こんばんは"
+    ruby: "みなさんこんばんは"
+    start: 238
+    duration: 3
+    gain: 8
+    tags:
+      - greeting
+    createdAt: "2024-09-14"
+  - id: "02"
+    text: "こんばんは、こんばんは～"
+    ruby: "こんばんはこんばんはー"
+    start: 243
+    duration: 2
+    gain: 8
+    tags:
+      - greeting
+    createdAt: "2024-09-14"
+  - id: "03"
+    text: "まいっちゃうねって感じなんですけど"
+    ruby: "まいっちゃうねってかんじなんですけど"
+    start: 735
+    duration: 2
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2024-09-14"
+  - id: "04"
+    text: "幸祜ちゃん"
+    ruby: "ここちゃん"
+    start: 738.5
+    duration: 0.6
+    gain: 10
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-14"
+  - id: "05"
+    text: "心臓は一つしかないでしょう、皆さん何言ってるんですか？"
+    ruby: "しんぞうはひとつしかないでしょうみなさんなにいってるんですか"
+    start: 751.7
+    duration: 2.5
+    gain: 10
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2024-09-21"
+    updatedAt: "2024-09-22"
+  - id: "06"
+    text: "負けたくないな…"
+    ruby: "まけたくないな"
+    start: 769.5
+    duration: 1.3
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "07"
+    text: "理芽ちゃん"
+    ruby: "りめちゃん"
+    start: 811
+    duration: 0.45
+    gain: 10
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-21"
+  - id: "08"
+    text: "春ちゃん"
+    ruby: "はるちゃん"
+    start: 864.2
+    duration: 0.5
+    gain: 8
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-21"
+  - id: "09"
+    text: "花譜ちゃん"
+    ruby: "かふちゃん"
+    start: 901.5
+    duration: 0.4
+    gain: 8
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-21"
+  - id: "10"
+    text: "恥ずかしいっ"
+    ruby: "はずかしいっ"
+    start: 1052.5
+    duration: 1
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "11"
+    text: "これだーニュ"
+    ruby: "これだーにゅ"
+    start: 3985
+    duration: 1
+    gain: 10
+    tags:
+      - meow
+    createdAt: "2024-09-21"
+  - id: "12"
+    text: "あ～バカ～！！"
+    ruby: "あーばかー"
+    start: 3058
+    duration: 2.4
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "13"
+    text: "え～！面白～い！"
+    ruby: "えーおもしろーい"
+    start: 3115
+    duration: 1.5
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2024-09-21"

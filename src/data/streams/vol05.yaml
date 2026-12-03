@@ -1,0 +1,55 @@
+id: vol05
+shortTitle: "vol.5"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.5-」"
+ytid: "23zt1UG-X8k"
+order: 7
+voices:
+  - id: "01"
+    text: "内緒～"
+    ruby: "ないしょー"
+    start: 1484
+    duration: 1
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "02"
+    text: "何が助かるんだ君"
+    ruby: "なにがたすかるんだきみ"
+    start: 1505
+    duration: 1.3
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "03"
+    text: "そうかそうか"
+    ruby: "そうかそうか"
+    start: 1931.5
+    duration: 1
+    gain: 6
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "04"
+    text: "寝ちゃったかわいい～"
+    ruby: "ねちゃったかわいいー"
+    start: 2097.9
+    duration: 1.2
+    tags:
+      - emotion
+    createdAt: "2024-09-22"
+  - id: "05"
+    text: "今訛りないですかね？"
+    ruby: "いまなまりないですかね"
+    start: 2627.3
+    duration: 2
+    tags:
+      - question
+    createdAt: "2024-09-22"
+  - id: "06"
+    text: "あまり自分だと気づかんとですね"
+    ruby: "あまりじぶんだときづかんとですね"
+    start: 2650
+    duration: 2
+    tags:
+      - reaction
+    createdAt: "2024-09-22"

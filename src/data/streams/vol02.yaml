@@ -1,0 +1,106 @@
+id: vol02
+shortTitle: "vol.2"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.2-」"
+ytid: "5s2pMqaxWDQ"
+order: 4
+voices:
+  - id: "01"
+    text: "点呼をとります"
+    ruby: "てんこをとります"
+    start: 293
+    duration: 1.5
+    tags:
+      - greeting
+    createdAt: "2024-09-21"
+  - id: "02"
+    text: "よろしくおねがいします"
+    ruby: "よろしくおねがいします"
+    start: 511.5
+    duration: 1.5
+    tags:
+      - greeting
+    createdAt: "2024-09-21"
+  - id: "03"
+    text: "変な特技がどんどん出てくる"
+    ruby: "へんなとくぎがどんどんでてくる"
+    start: 570.5
+    duration: 1.7
+    tags:
+      - listener
+    createdAt: "2024-09-21"
+  - id: "04"
+    text: "え～！しょうもな～いww"
+    ruby: "えーしょうもなーい"
+    start: 592
+    duration: 2
+    tags:
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "05"
+    text: "ラララー"
+    ruby: "らららー"
+    start: 704
+    duration: 1
+    tags:
+      - meow
+    createdAt: "2024-09-21"
+  - id: "06"
+    text: "怖いですね～"
+    ruby: "こわいですねー"
+    start: 1036.3
+    duration: 1
+    tags:
+      - emotion
+    createdAt: "2024-09-21"
+  - id: "07"
+    text: "いただきマリアナ海溝"
+    ruby: "いただきまりあなかいこう"
+    start: 1312
+    duration: 1
+    tags:
+      - greeting
+    createdAt: "2024-09-21"
+  - id: "08"
+    text: "いただきマライアキャリー"
+    ruby: "いただきまらいあきゃりー"
+    start: 1319
+    duration: 1.5
+    tags:
+      - greeting
+    createdAt: "2024-09-21"
+  - id: "09"
+    text: "いただきマングース"
+    ruby: "いただきまんぐーす"
+    start: 1360
+    duration: 0.8
+    tags:
+      - greeting
+      - listener
+    createdAt: "2024-09-21"
+  - id: "10"
+    text: "ごちそうさマンボウ"
+    ruby: "ごちそうさまんぼう"
+    start: 1365
+    duration: 0.9
+    tags:
+      - greeting
+      - listener
+    createdAt: "2024-09-21"
+  - id: "11"
+    text: "おかえりんごりら"
+    ruby: "おかえりんごりら"
+    start: 1452.6
+    duration: 1
+    tags:
+      - greeting
+    createdAt: "2024-09-21"
+  - id: "12"
+    text: "おかえ理芽ちゃん"
+    ruby: "おかえりめちゃん"
+    start: 1499
+    duration: 0.8
+    tags:
+      - greeting
+      - listener
+      - kamitsubaki
+    createdAt: "2024-09-21"

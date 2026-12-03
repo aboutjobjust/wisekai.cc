@@ -1,41 +1,70 @@
 ---
-import GlobalLayout from '@layouts/GlobalLayout.astro';
-import Article from '@components/general/Article.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
 import { SITE_NAME } from '@lib/constants';
-import { getCollection } from 'astro:content';
+import { getSiteData } from '@lib/voices';
 
-const TITLE = 'サイトマップ';
-
-const tagEntries = await getCollection('tag');
-const voiceEntries = await getCollection('voice');
+const title = 'サイトマップ';
+const { tags, streams, voices } = await getSiteData();
 ---
 
-<GlobalLayout title={`${TITLE} | ${SITE_NAME}`}>
-  <h1 class="mb-10 text-xl font-bold text-gray-600">{TITLE}</h1>
+<BaseLayout title={`${title} | ${SITE_NAME}`} description={`${SITE_NAME}の全ページ一覧です。`}>
+  <h1 class="text-xl font-bold text-ink">{title}</h1>
 
-  <Article>
-    <h2><a href="/">TOPページ</a></h2>
+  <div class="mt-6 space-y-8 text-sm">
+    <section>
+      <h2 class="text-base font-bold text-ink">主要ページ</h2>
+      <ul class="mt-2.5 flex flex-wrap gap-x-6 gap-y-1.5 text-accent">
+        <li><a class="hover:underline" href="/">トップ</a></li>
+        <li><a class="hover:underline" href="/streams/">配信回一覧</a></li>
+        <li><a class="hover:underline" href="/policy/">サイトポリシー</a></li>
+        <li><a class="hover:underline" href="/contact/">お問い合わせ</a></li>
+      </ul>
+    </section>
 
-    <h2>タグ</h2>
-    <ul>
-      {
-        tagEntries.map((tag) => (
-          <li>
-            <a href={`/tag/${tag.id}/`}>{tag.data.title}</a>
-          </li>
-        ))
-      }
-    </ul>
+    <section>
+      <h2 class="text-base font-bold text-ink">タグ ({tags.length})</h2>
+      <ul class="mt-2.5 flex flex-wrap gap-1.5">
+        {
+          tags.map((tag) => (
+            <li>
+              <a href={`/tags/${tag.id}/`} class="tag-chip">
+                <span>#{tag.title}</span>
+                <span class="tabular-nums opacity-90">{tag.count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-    <h2>ボイス</h2>
-    <ul>
-      {
-        voiceEntries.map((voice) => (
-          <li>
-            <a href={`/voice/${voice.slug}/`}>{voice.data.text}</a>
-          </li>
-        ))
-      }
-    </ul>
-  </Article>
-</GlobalLayout>
+    <section>
+      <h2 class="text-base font-bold text-ink">配信回 ({streams.length})</h2>
+      <ul class="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+        {
+          streams.map((s) => (
+            <li>
+              <a href={`/streams/${s.id}/`} class="text-accent hover:underline">
+                {s.shortTitle}：{s.title} ({s.count})
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="text-base font-bold text-ink">ボイス ({voices.length})</h2>
+      <ul class="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2 md:grid-cols-3">
+        {
+          voices.map((voice) => (
+            <li class="truncate">
+              <a href={`/voices/${voice.slug}/`} class="text-muted hover:text-ink hover:underline">
+                {voice.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

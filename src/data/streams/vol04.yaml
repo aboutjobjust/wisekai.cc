@@ -1,0 +1,93 @@
+id: vol04
+shortTitle: "vol.4"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.4-」"
+ytid: "CZ0JPJO1Z7s"
+order: 6
+voices:
+  - id: "01"
+    text: "かっこいい！"
+    ruby: "かっこいい"
+    start: 327.5
+    duration: 0.7
+    tags:
+      - emotion
+    createdAt: "2024-09-22"
+  - id: "02"
+    text: "廉さん"
+    ruby: "れんさん"
+    start: 725
+    duration: 0.6
+    tags:
+      - kamitsubaki
+    createdAt: "2024-09-22"
+  - id: "03"
+    text: "もちょもちょと"
+    ruby: "もちょもちょと"
+    start: 805.5
+    duration: 1
+    gain: 6
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "04"
+    text: "そんなこと言ってないじゃないですか皆さん"
+    ruby: "そんなこといってないじゃないですかみなさん"
+    start: 1245.5
+    duration: 2
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "05"
+    text: "憶測はやめてくださいよ"
+    ruby: "おくそくはやめてくださいよ"
+    start: 1247.5
+    duration: 2
+    gain: 4
+    tags:
+      - reaction
+    createdAt: "2024-09-22"
+  - id: "06"
+    text: "わーわーわー"
+    ruby: "わーわーわー"
+    start: 1709
+    duration: 3
+    gain: 6
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "07"
+    text: "ウサギって鳴くんですか？"
+    ruby: "うさぎってなくんですか"
+    start: 1734.5
+    duration: 2
+    gain: 6
+    tags:
+      - emotion
+    createdAt: "2024-09-22"
+  - id: "08"
+    text: "うさ～"
+    ruby: "うさー"
+    start: 1748.7
+    duration: 0.7
+    gain: 10
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "09"
+    text: "もっもっもっ"
+    ruby: "もっもっもっ"
+    start: 1759.8
+    duration: 1
+    gain: 10
+    tags:
+      - meow
+    createdAt: "2024-09-22"
+  - id: "10"
+    text: "ｼﾞｮﾁｮ！"
+    ruby: "じょちょ"
+    start: 1811.2
+    duration: 0.5
+    gain: 6
+    tags:
+      - meow
+    createdAt: "2024-09-22"

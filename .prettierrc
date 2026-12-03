@@ -6,31 +6,13 @@
   "singleQuote": true,
   "jsxSingleQuote": false,
   "arrowParens": "always",
-  "printWidth": 80,
-  "bracketSpacing": true,
-  "plugins": [
-    "prettier-plugin-astro",
-    "prettier-plugin-organize-imports",
-    "prettier-plugin-tailwindcss"
-  ],
+  "printWidth": 100,
+  "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
   "overrides": [
-    {
-      "files": "*.html",
-      "options": {
-        "printWidth": 360
-      }
-    },
-    {
-      "files": ["*.css", "*.scss"],
-      "options": {
-        "singleQuote": false
-      }
-    },
     {
       "files": "*.astro",
       "options": {
-        "parser": "astro",
-        "printWidth": 120
+        "parser": "astro"
       }
     }
   ]
