@@ -25,30 +25,32 @@
     --fav: #b45309;
     --fav-soft: #fef3c7;
     --danger: #b91c1c;
+    --hero-bg: #e6e7eb;
   }
 
   /* Dark: アネモネ (Anemone) */
   :root.dark {
     color-scheme: dark;
-    --bg: #121114;
-    --surface: #1a191d;
-    --surface-subtle: #242228;
-    --ink: #ede9e4;
-    --ink-muted: #a6a0a5;
-    --line: #312e36;
-    --line-strong: #4d4854;
-    --accent: #e66868;
-    --accent-hover: #ee7d7d;
-    --accent-soft: #2c1818;
-    --accent-soft-ink: #f7b8b8;
-    --accent-bright: #d44545;
+    --bg: #16151a;
+    --surface: #222028;
+    --surface-subtle: #2e2b36;
+    --ink: #f4f1ee;
+    --ink-muted: #c4bec7;
+    --line: #484454;
+    --line-strong: #6b657b;
+    --accent: #f07b7b;
+    --accent-hover: #f59494;
+    --accent-soft: #3a1d22;
+    --accent-soft-ink: #ffd4d4;
+    --accent-bright: #e05252;
     --accent-contrast: #ffffff;
-    --flower-petal: #d44545;
+    --flower-petal: #e05252;
     --flower-core: #ffffff;
     --flower-pupil: #141923;
-    --fav: #f59e0b;
-    --fav-soft: #2d210b;
+    --fav: #fbbf24;
+    --fav-soft: #38280d;
     --danger: #f87171;
+    --hero-bg: #d9d9d9;
   }
 
   html {
@@ -92,6 +94,9 @@
   .border-line {
     border-color: var(--line);
   }
+  .bg-hero {
+    background-color: var(--hero-bg);
+  }
 }
 
 @layer components {
@@ -110,14 +115,14 @@
     transition: background-color 120ms ease;
   }
   :root.dark .btn-primary {
-    background-color: #b53030;
+    background-color: #c43838;
     color: #ffffff;
   }
   .btn-primary:hover {
     background-color: var(--accent-hover);
   }
   :root.dark .btn-primary:hover {
-    background-color: #c93b3b;
+    background-color: #d44646;
   }
   .btn-primary:disabled {
     opacity: 0.4;
@@ -176,14 +181,55 @@
     color: var(--accent-contrast);
   }
   :root.dark .tag-chip-on {
-    background-color: #b53030;
-    border-color: #b53030;
+    background-color: #c43838;
+    border-color: #c43838;
     color: #ffffff;
   }
 
+  /* Hero banner edge fade on wide screens */
+  @media (min-width: 64rem) {
+    .hero-banner-fade {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 64px,
+        #000 calc(100% - 64px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 64px,
+        #000 calc(100% - 64px),
+        transparent 100%
+      );
+    }
+  }
+
+  /* Footer reserves space for bottom player bar only while open */
+  .site-footer {
+    transition: padding-bottom 150ms ease;
+  }
+  :root[data-player-open='true'] .site-footer {
+    padding-bottom: 3.75rem;
+  }
+
   /* Simple, clean voice button */
+  .vc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  @media (min-width: 40rem) {
+    .vc-list::after {
+      content: '';
+      flex: 999 1 0%;
+    }
+  }
+
   .vc {
     display: inline-flex;
+    flex: 1 1 auto;
     max-width: 100%;
     align-items: stretch;
     border-radius: 6px;
@@ -204,6 +250,7 @@
 
   .vc-play {
     display: flex;
+    flex: 1 1 auto;
     min-width: 0;
     align-items: center;
     gap: 0.45rem;
@@ -227,10 +274,14 @@
     align-items: center;
     padding: 0 0.45rem;
     color: var(--ink-muted);
-    opacity: 0.55;
+    opacity: 0.6;
     transition:
       opacity 120ms ease,
       color 120ms ease;
+  }
+  :root.dark .vc-fav,
+  :root.dark .vc-info {
+    opacity: 0.8;
   }
   .vc:hover .vc-fav,
   .vc:hover .vc-info,

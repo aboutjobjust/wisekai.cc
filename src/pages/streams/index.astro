@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/common/Breadcrumb.astro';
 import { SITE_NAME } from '@lib/constants';
 import { getSiteData } from '@lib/voices';
 
@@ -11,9 +12,14 @@ const { streams, voices } = await getSiteData();
   description={`「${SITE_NAME}」でボイスを収録している「ヰ世界電子通信部」の配信回一覧（全${streams.length}配信・${voices.length}ボイス）です。`}
   preconnectYoutube={true}
 >
-  <h1 class="text-xl font-bold text-ink">配信回一覧</h1>
+  <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: '配信回' }]} />
 
-  <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h1 class="text-xl font-bold text-ink">配信回一覧</h1>
+    <p class="text-xs text-muted tabular-nums">全{streams.length}配信・{voices.length}件</p>
+  </div>
+
+  <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {
       streams.map((stream, index) => (
         <li>
@@ -36,7 +42,7 @@ const { streams, voices } = await getSiteData();
                 {stream.count}件
               </span>
             </div>
-            <div class="flex flex-1 flex-col p-3.5">
+            <div class="flex flex-1 flex-col p-4">
               <span class="text-xs font-medium text-accent">{stream.shortTitle}</span>
               <h2 class="mt-1 line-clamp-2 text-sm font-medium text-ink group-hover:text-accent">
                 {stream.title}

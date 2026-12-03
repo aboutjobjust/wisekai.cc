@@ -120,7 +120,7 @@ export const VoiceDetailPlayer: Component<VoiceDetailPlayerProps> = (props) => {
 
   return (
     <div class="overflow-hidden rounded-lg border border-line bg-surface">
-      <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div class="flex items-center gap-4">
           <button
             type="button"

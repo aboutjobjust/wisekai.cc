@@ -1,5 +1,5 @@
 import type { Component } from 'solid-js';
-import { Show } from 'solid-js';
+import { Show, createEffect } from 'solid-js';
 import {
   CloseIcon,
   ExternalLinkIcon,
@@ -35,6 +35,21 @@ function buildXShareUrl(voice: VoiceItem): string {
 }
 
 export const VoicePlayerBar: Component<VoicePlayerBarProps> = (props) => {
+  createEffect(
+    () => Boolean(props.playback.activeVoice),
+    (isOpen) => {
+      if (typeof document === 'undefined') return;
+      if (isOpen) {
+        document.documentElement.dataset.playerOpen = 'true';
+      } else {
+        delete document.documentElement.dataset.playerOpen;
+      }
+      return () => {
+        delete document.documentElement.dataset.playerOpen;
+      };
+    },
+  );
+
   const progress = () => {
     const d = props.playback.duration;
     if (!d || d <= 0) return 0;
@@ -46,8 +61,22 @@ export const VoicePlayerBar: Component<VoicePlayerBarProps> = (props) => {
       {(voice) => (
         <aside
           aria-label="再生コントローラー"
-          class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur-xs"
+          class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface"
         >
+          <div class="pointer-events-none mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="relative">
+              <button
+                type="button"
+                onClick={() => props.onClose()}
+                aria-label="プレイヤーを閉じる"
+                title="停止して閉じる"
+                class="pointer-events-auto absolute bottom-0 right-0 z-10 inline-flex h-7 w-9 items-center justify-center rounded-t-md border border-b-0 border-line bg-surface text-muted transition-colors hover:bg-subtle hover:text-ink"
+              >
+                <CloseIcon size={15} />
+              </button>
+            </div>
+          </div>
+
           <div class="h-0.5 w-full bg-subtle">
             <div
               class="h-full bg-[var(--accent-bright)] transition-[width] duration-75"
@@ -55,7 +84,7 @@ export const VoicePlayerBar: Component<VoicePlayerBarProps> = (props) => {
             />
           </div>
 
-          <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5">
+          <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
             <div class="flex min-w-0 flex-1 items-center gap-3">
               <button
                 type="button"
@@ -97,7 +126,7 @@ export const VoicePlayerBar: Component<VoicePlayerBarProps> = (props) => {
               </div>
             </div>
 
-            <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div class="flex shrink-0 items-center gap-2">
               <div class="hidden items-center gap-1.5 sm:flex">
                 <button
                   type="button"
@@ -125,22 +154,13 @@ export const VoicePlayerBar: Component<VoicePlayerBarProps> = (props) => {
                 href={buildXShareUrl(voice())}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="この台詞をXでシェア"
-                title="Xでシェア"
-                class="btn-subtle h-8 w-8 !p-0"
+                aria-label="この台詞をXでポスト"
+                title="Xでポスト"
+                class="btn-subtle !h-8 !gap-1.5 !px-2.5 !py-0 !text-xs"
               >
-                <XLogoIcon size={14} />
+                <XLogoIcon size={12} />
+                <span>ポスト</span>
               </a>
-
-              <button
-                type="button"
-                onClick={() => props.onClose()}
-                aria-label="プレイヤーを閉じる"
-                title="停止して閉じる"
-                class="inline-flex h-8 w-8 items-center justify-center text-muted hover:text-ink"
-              >
-                <CloseIcon size={17} />
-              </button>
             </div>
           </div>
         </aside>

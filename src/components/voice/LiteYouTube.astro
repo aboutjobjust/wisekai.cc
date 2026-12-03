@@ -1,18 +1,23 @@
 ---
 interface Props {
   videoId: string;
-  start: number;
+  start?: number;
   title: string;
+  class?: string;
 }
 
-const { videoId, start, title } = Astro.props;
+const { videoId, start = 0, title, class: className = 'max-w-2xl' } = Astro.props;
 const startSec = Math.floor(start);
 const thumbUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&start=${startSec}&rel=0`;
+const startParam = startSec > 0 ? `&start=${startSec}` : '';
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1${startParam}&rel=0`;
 ---
 
 <div
-  class="lite-yt group relative aspect-video w-full max-w-2xl overflow-hidden rounded-lg border border-line bg-[#100f14]"
+  class:list={[
+    'lite-yt group relative aspect-video w-full overflow-hidden rounded-lg border border-line bg-[#100f14]',
+    className,
+  ]}
   data-embed-url={embedUrl}
   data-title={title}
 >
@@ -43,20 +48,23 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&s
 
 <script is:inline>
   (() => {
-    document.querySelectorAll('.lite-yt').forEach((el) => {
-      const btn = el.querySelector('button');
-      if (!btn || btn.dataset.bound) return;
-      btn.dataset.bound = '1';
-      btn.addEventListener('click', () => {
-        const iframe = document.createElement('iframe');
-        iframe.src = el.getAttribute('data-embed-url') || '';
-        iframe.title = el.getAttribute('data-title') || 'YouTube video player';
-        iframe.allow =
-          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.allowFullscreen = true;
-        iframe.className = 'h-full w-full border-0';
-        el.replaceChildren(iframe);
-      });
+    if (window.__wisekaiLiteYtBound) return;
+    window.__wisekaiLiteYtBound = true;
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest('.lite-yt button');
+      if (!btn) return;
+      const el = btn.closest('.lite-yt');
+      if (!el) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = el.getAttribute('data-embed-url') || '';
+      iframe.title = el.getAttribute('data-title') || 'YouTube video player';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.className = 'h-full w-full border-0';
+      el.replaceChildren(iframe);
     });
   })();
 </script>

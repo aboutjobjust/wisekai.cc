@@ -66,13 +66,19 @@ try {
     await page.screenshot({ path: path.join(OUT_DIR, 'top-desktop-playing.png') });
   }
 
-  // 4. Toggle dark mode (Anemone) + verify favicon switches
+  // 4. Toggle dark mode (Anemone) + verify favicon switches & header layout stability
+  const lightBtnBox = await page.locator('#theme-toggle').boundingBox();
+  const lightNavBox = await page.locator('header nav').boundingBox();
   await page.locator('#theme-toggle').click();
   await page.waitForTimeout(400);
   const isDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
   assert.ok(isDark, 'Dark mode should activate on toggle');
   const darkFavHref = await page.locator('#favicon-svg').getAttribute('href');
   assert.equal(darkFavHref, '/favicon-anemone.svg', 'Favicon should switch to Anemone in dark mode');
+  const darkBtnBox = await page.locator('#theme-toggle').boundingBox();
+  const darkNavBox = await page.locator('header nav').boundingBox();
+  assert.equal(lightBtnBox?.width, darkBtnBox?.width, 'Theme toggle width must stay stable across theme switch');
+  assert.equal(lightNavBox?.x, darkNavBox?.x, 'Header nav must not shift on theme switch');
   if (OUT_DIR) {
     await page.screenshot({ path: path.join(OUT_DIR, 'top-desktop-dark.png') });
   }
@@ -97,12 +103,19 @@ try {
     await page.screenshot({ path: path.join(OUT_DIR, 'voice-detail-desktop.png') });
   }
 
-  // 6. Streams archive page
+  // 6. Streams archive & stream detail page
   await page.goto(`${BASE_URL}/streams/`, { waitUntil: 'networkidle' });
   const streamCards = await page.locator('main ul li a').count();
   assert.equal(streamCards, 12, `Expected 12 stream cards, got ${streamCards}`);
   if (OUT_DIR) {
     await page.screenshot({ path: path.join(OUT_DIR, 'streams-desktop.png') });
+  }
+
+  await page.goto(`${BASE_URL}/streams/vol01/`, { waitUntil: 'networkidle' });
+  const streamYtCount = await page.locator('.lite-yt').count();
+  assert.equal(streamYtCount, 1, 'Stream detail page should render LiteYouTube embed');
+  if (OUT_DIR) {
+    await page.screenshot({ path: path.join(OUT_DIR, 'stream-detail-desktop.png') });
   }
 
   // 7. Mobile viewport (390x844)

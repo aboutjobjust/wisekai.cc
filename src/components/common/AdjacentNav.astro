@@ -1,0 +1,45 @@
+---
+export interface AdjacentNavLink {
+  href: string;
+  label: string;
+  title: string;
+}
+
+interface Props {
+  ariaLabel: string;
+  prev?: AdjacentNavLink;
+  next?: AdjacentNavLink;
+}
+
+const { ariaLabel, prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav
+      aria-label={ariaLabel}
+      class="mt-6 grid grid-cols-1 gap-3 border-t border-line pt-5 sm:mt-8 sm:grid-cols-2 sm:pt-6"
+    >
+      {prev ? (
+        <a
+          href={prev.href}
+          class="flex min-w-0 flex-col rounded-md border border-line bg-surface p-4 transition-colors hover:border-[var(--line-strong)] hover:bg-subtle"
+        >
+          <span class="text-xs text-muted tabular-nums">&larr; {prev.label}</span>
+          <span class="mt-1 truncate text-sm font-medium text-ink">{prev.title}</span>
+        </a>
+      ) : (
+        <div class="hidden sm:block" aria-hidden="true" />
+      )}
+      {next && (
+        <a
+          href={next.href}
+          class="flex min-w-0 flex-col items-end rounded-md border border-line bg-surface p-4 text-right transition-colors hover:border-[var(--line-strong)] hover:bg-subtle"
+        >
+          <span class="text-xs text-muted tabular-nums">{next.label} &rarr;</span>
+          <span class="mt-1 max-w-full truncate text-sm font-medium text-ink">{next.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

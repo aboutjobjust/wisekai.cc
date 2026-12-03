@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroBanner from '@components/top/HeroBanner.astro';
+import ArtistCard from '@components/top/ArtistCard.astro';
 import { VoiceBoard } from '@components/board/VoiceBoard';
 import { SITE_NAME } from '@lib/constants';
 import { packVoices } from '@lib/compact';
@@ -20,47 +22,24 @@ interface Props {
 
 const { tag } = Astro.props;
 const { voices, tags, streams } = await getSiteData();
-const tagVoices = voices.filter((v) => v.tags.includes(tag.id));
-const compactVoices = packVoices(tagVoices, streams, tags);
+const compactVoices = packVoices(voices, streams, tags);
 ---
 
 <BaseLayout
-  title={`#${tag.title} | タグ一覧 | ${SITE_NAME}`}
-  description={`「${SITE_NAME}」で収録しているヰ世界情緒さんの台詞のうち「${tag.title}」タグのボイス一覧（${tagVoices.length}件）です。`}
+  title={`#${tag.title} | ${SITE_NAME}`}
+  description={`「${SITE_NAME}」で収録しているヰ世界情緒さんの台詞のうち「${tag.title}」タグのボイス一覧（${tag.count}件）です。`}
 >
-  <nav aria-label="パンくずリスト" class="mb-4 text-xs text-muted">
-    <a href="/" class="hover:text-ink hover:underline">トップ</a>
-    <span class="mx-1.5" aria-hidden="true">/</span>
-    <span class="text-ink">#{tag.title}</span>
-  </nav>
-
-  <h1 class="text-xl font-bold text-ink">
-    #{tag.title}
-    <span class="ml-1.5 text-sm font-normal text-muted tabular-nums">({tagVoices.length})</span>
-  </h1>
-
-  <div class="mb-5 mt-4 flex flex-wrap gap-1.5">
-    <a href="/" class="tag-chip">すべて</a>
-    {
-      tags.map((t) => (
-        <a
-          href={`/tags/${t.id}/`}
-          aria-current={t.id === tag.id ? 'page' : undefined}
-          class={t.id === tag.id ? 'tag-chip tag-chip-on' : 'tag-chip'}
-        >
-          <span>{t.title}</span>
-          <span class="tabular-nums opacity-90">{t.count}</span>
-        </a>
-      ))
-    }
-  </div>
+  <HeroBanner slot="before-main" />
+  <h1 class="sr-only">#{tag.title} | {SITE_NAME}</h1>
 
   <VoiceBoard
     voices={compactVoices}
     tags={tags}
     streams={streams}
     initialTag={tag.id}
-    hideTagFilter={true}
+    syncUrl={true}
     client:idle
   />
+
+  <ArtistCard />
 </BaseLayout>

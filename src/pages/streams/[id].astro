@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/common/Breadcrumb.astro';
+import StreamVideoCard from '@components/common/StreamVideoCard.astro';
+import AdjacentNav from '@components/common/AdjacentNav.astro';
 import { VoiceBoard } from '@components/board/VoiceBoard';
 import { SITE_NAME } from '@lib/constants';
 import { packVoices } from '@lib/compact';
@@ -23,7 +26,23 @@ const { voices, tags, streams } = await getSiteData();
 const streamVoices = voices
   .filter((v) => v.streamId === stream.id)
   .sort((a, b) => a.start - b.start);
-const compactVoices = packVoices(streamVoices, streams, tags);
+
+const streamTagCounts = new Map<string, number>();
+for (const v of streamVoices) {
+  for (const tid of v.tags) {
+    streamTagCounts.set(tid, (streamTagCounts.get(tid) ?? 0) + 1);
+  }
+}
+const streamTags = tags
+  .filter((t) => streamTagCounts.has(t.id))
+  .map((t) => ({ ...t, count: streamTagCounts.get(t.id)! }));
+
+const compactVoices = packVoices(streamVoices, [stream], streamTags);
+
+const currentIdx = streams.findIndex((s) => s.id === stream.id);
+const prevStream = currentIdx > 0 ? streams[currentIdx - 1] : undefined;
+const nextStream =
+  currentIdx >= 0 && currentIdx + 1 < streams.length ? streams[currentIdx + 1] : undefined;
 
 const ytUrl = `https://www.youtube.com/watch?v=${stream.ytid}`;
 ---
@@ -31,33 +50,55 @@ const ytUrl = `https://www.youtube.com/watch?v=${stream.ytid}`;
 <BaseLayout
   title={`${stream.shortTitle} | 配信回一覧 | ${SITE_NAME}`}
   description={`「${SITE_NAME}」で収録している「${stream.title}」のボイス一覧（${streamVoices.length}件）です。`}
+  preconnectYoutube={true}
 >
-  <nav aria-label="パンくずリスト" class="mb-4 text-xs text-muted">
-    <a href="/" class="hover:text-ink hover:underline">トップ</a>
-    <span class="mx-1.5" aria-hidden="true">/</span>
-    <a href="/streams/" class="hover:text-ink hover:underline">配信回</a>
-    <span class="mx-1.5" aria-hidden="true">/</span>
-    <span class="text-ink">{stream.shortTitle}</span>
-  </nav>
+  <Breadcrumb
+    items={[
+      { label: 'トップ', href: '/' },
+      { label: '配信回', href: '/streams/' },
+      { label: stream.shortTitle },
+    ]}
+  />
 
-  <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-    <h1 class="text-lg font-bold text-ink sm:text-xl">{stream.title}</h1>
-    <a
-      href={ytUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-subtle shrink-0 !text-xs"
-    >
-      YouTubeで見る
-    </a>
-  </div>
+  <StreamVideoCard
+    videoId={stream.ytid}
+    shortTitle={stream.shortTitle}
+    title={stream.title}
+    meta={`収録ボイス ${streamVoices.length}件`}
+    ytUrl={ytUrl}
+    headingLevel="h1"
+    headingId="stream-title"
+    class="mb-5 sm:mb-6"
+  />
 
   <VoiceBoard
     voices={compactVoices}
-    tags={tags}
-    streams={streams}
+    tags={streamTags}
+    streams={[stream]}
     initialStream={stream.id}
-    hideStreamFilter={true}
+    hideTagFilter={streamTags.length === 0}
     client:idle
+  />
+
+  <AdjacentNav
+    ariaLabel="前後の配信回"
+    prev={
+      prevStream
+        ? {
+            href: `/streams/${prevStream.id}/`,
+            label: `前の配信 (${prevStream.shortTitle}・${prevStream.count}件)`,
+            title: prevStream.title,
+          }
+        : undefined
+    }
+    next={
+      nextStream
+        ? {
+            href: `/streams/${nextStream.id}/`,
+            label: `次の配信 (${nextStream.shortTitle}・${nextStream.count}件)`,
+            title: nextStream.title,
+          }
+        : undefined
+    }
   />
 </BaseLayout>

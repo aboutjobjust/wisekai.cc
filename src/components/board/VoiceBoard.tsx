@@ -12,6 +12,7 @@ import {
 import { VoicePlayerBar } from './VoicePlayerBar';
 import { audioEngine, type PlaybackState } from '@lib/audioEngine';
 import { unpackVoices } from '@lib/compact';
+import { SITE_NAME } from '@lib/constants';
 import { buildSearchIndex, filterAndSortVoices } from '@lib/search';
 import type { CompactVoice, PlayMode, SortKey, StreamSummary, TagItem } from '@lib/types';
 
@@ -26,12 +27,10 @@ interface VoiceBoardProps {
   initialStream?: string;
   syncUrl?: boolean;
   hideTagFilter?: boolean;
-  hideStreamFilter?: boolean;
 }
 
 export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
   const searchId = createUniqueId();
-  const streamSelectId = createUniqueId();
   const sortSelectId = createUniqueId();
 
   let searchInputRef: HTMLInputElement | undefined;
@@ -73,7 +72,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
       !fav &&
       sort === defaultSort &&
       (!stream || stream === props.initialStream) &&
-      (tags.length === 0 || (props.initialTag && tags.length === 1 && tags[0] === props.initialTag))
+      tags.length === 0
     ) {
       return unpackedVoices();
     }
@@ -91,7 +90,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
   const hasActiveFilter = createMemo(
     () =>
       query().trim().length > 0 ||
-      (!props.initialTag && selectedTags().length > 0) ||
+      (!props.hideTagFilter && selectedTags().length > 0) ||
       (!props.initialStream && selectedStream().length > 0) ||
       onlyFavorites(),
   );
@@ -132,7 +131,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
           const validTagIds = new Set(props.tags.map((t) => t.id));
           const list = tagsParam
             .split(',')
-            .map((s) => s.trim())
+            .map((s) => s.trim().replace(/^\/+|\/+$/g, ''))
             .filter((s) => validTagIds.has(s));
           if (list.length > 0) setSelectedTags(list);
         }
@@ -203,17 +202,34 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
       [hydrated(), query(), selectedTags(), selectedStream(), onlyFavorites(), sortKey()] as const,
     ([isReady, q, tags, stream, fav, sort]) => {
       if (!isReady || !props.syncUrl) return;
-      const params = new URLSearchParams();
-      if (q.trim()) params.set('q', q.trim());
-      if (tags.length > 0) params.set('tags', tags.join(','));
-      if (stream) params.set('stream', stream);
-      if (fav) params.set('fav', '1');
-      if (sort !== 'ruby') params.set('sort', sort);
+      const trimmedQ = q.trim();
+      const hasExtraFilter = Boolean(trimmedQ || stream || fav || sort !== 'ruby');
 
-      const qs = params.toString();
-      const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      let nextUrl: string;
+      let nextTitle = SITE_NAME;
+
+      if (!hasExtraFilter && tags.length === 1) {
+        nextUrl = `/tags/${tags[0]}/`;
+        const tagObj = props.tags.find((t) => t.id === tags[0]);
+        if (tagObj) nextTitle = `#${tagObj.title} | ${SITE_NAME}`;
+      } else if (!hasExtraFilter && tags.length === 0) {
+        nextUrl = '/';
+      } else {
+        const params = new URLSearchParams();
+        if (trimmedQ) params.set('q', trimmedQ);
+        if (tags.length > 0) params.set('tags', tags.join(','));
+        if (stream) params.set('stream', stream);
+        if (fav) params.set('fav', '1');
+        if (sort !== 'ruby') params.set('sort', sort);
+        const qs = params.toString();
+        nextUrl = qs ? `/?${qs}` : '/';
+      }
+
       if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
-        window.history.replaceState(null, '', nextUrl);
+        window.history.replaceState(window.history.state, '', nextUrl);
+      }
+      if (document.title !== nextTitle) {
+        document.title = nextTitle;
       }
     },
   );
@@ -271,7 +287,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
 
   const resetFilters = () => {
     setQuery('');
-    if (!props.initialTag) setSelectedTags([]);
+    if (!props.hideTagFilter) setSelectedTags([]);
     if (!props.initialStream) setSelectedStream('');
     setOnlyFavorites(false);
   };
@@ -296,8 +312,8 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
 
   return (
     <section aria-label="ボイス検索・一覧">
-      {/* Controls */}
-      <div class="space-y-3 border-b border-line pb-4">
+      {/* Controls (Filter & Sort) */}
+      <div class="space-y-3 border-b border-line pb-5 sm:pb-6">
         <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div class="relative flex-1">
             <label for={searchId} class="sr-only">
@@ -315,7 +331,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
               onInput={(e) => setQuery(e.currentTarget.value)}
               placeholder="台詞・読み・タグで検索"
               autocomplete="off"
-              class="w-full rounded-md border border-line bg-surface py-2 pl-9 pr-8 text-sm text-ink placeholder:text-muted focus:border-[var(--accent)]"
+              class="h-9 w-full rounded-md border border-line bg-surface pl-9 pr-8 text-sm text-ink placeholder:text-muted focus:border-[var(--accent)] [&::-webkit-search-cancel-button]:hidden"
             />
             <Show when={query().length > 0}>
               <button
@@ -329,94 +345,39 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
             </Show>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePlayRandom}
-              disabled={filteredVoices().length === 0}
-              class="btn-primary"
-            >
-              <ShuffleIcon size={14} />
-              <span>ランダム</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={cyclePlayMode}
-              title={playModeMeta().title}
-              aria-label={`再生モード: ${playModeMeta().label}`}
-              class={playMode() === 'single' ? 'btn-subtle' : 'btn-subtle btn-active'}
-            >
-              <Show when={playMode() === 'sequential'} fallback={<LayersIcon size={14} />}>
-                <RepeatIcon size={14} />
-              </Show>
-              <span>{playModeMeta().label}</span>
-            </button>
-
-            <Show when={playback().isPlaying}>
-              <button
-                type="button"
-                onClick={() => audioEngine.stopAll(false)}
-                class="btn-subtle border-[var(--danger)] text-[var(--danger)]"
-              >
-                <StopIcon size={13} />
-                <span>停止</span>
-              </button>
-            </Show>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <Show when={!props.hideStreamFilter}>
+          <div class="flex shrink-0 items-center gap-2">
             <div>
-              <label for={streamSelectId} class="sr-only">
-                配信回で絞り込む
+              <label for={sortSelectId} class="sr-only">
+                並び替え
               </label>
               <select
-                id={streamSelectId}
-                value={selectedStream()}
-                onChange={(e) => setSelectedStream(e.currentTarget.value)}
-                class="rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs text-ink"
+                id={sortSelectId}
+                value={sortKey()}
+                onChange={(e) => setSortKey(e.currentTarget.value as SortKey)}
+                class="h-9 rounded-md border border-line bg-surface px-2.5 text-xs text-ink"
               >
-                <option value="">すべての配信</option>
-                <For each={props.streams}>
-                  {(stream) => (
-                    <option value={stream.id}>
-                      {stream.shortTitle} ({stream.count})
-                    </option>
-                  )}
-                </For>
+                <option value="ruby">五十音順</option>
+                <option value="stream">配信順</option>
+                <option value="newest">新着順</option>
+                <option value="duration">短い順</option>
               </select>
             </div>
-          </Show>
 
-          <div>
-            <label for={sortSelectId} class="sr-only">
-              並び替え
-            </label>
-            <select
-              id={sortSelectId}
-              value={sortKey()}
-              onChange={(e) => setSortKey(e.currentTarget.value as SortKey)}
-              class="rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs text-ink"
+            <button
+              type="button"
+              aria-pressed={onlyFavorites() ? 'true' : 'false'}
+              onClick={() => setOnlyFavorites((v) => !v)}
+              class={
+                onlyFavorites()
+                  ? 'btn-subtle btn-active !h-9 !py-0 !text-xs'
+                  : 'btn-subtle !h-9 !py-0 !text-xs'
+              }
             >
-              <option value="ruby">五十音順</option>
-              <option value="stream">配信順</option>
-              <option value="newest">新着順</option>
-              <option value="duration">短い順</option>
-            </select>
+              <StarIcon size={13} filled={onlyFavorites()} class="text-[var(--fav)]" />
+              <span>お気に入り</span>
+              <span class="tabular-nums">{favorites().size}</span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            aria-pressed={onlyFavorites() ? 'true' : 'false'}
-            onClick={() => setOnlyFavorites((v) => !v)}
-            class={onlyFavorites() ? 'btn-subtle btn-active !py-1.5 !text-xs' : 'btn-subtle !py-1.5 !text-xs'}
-          >
-            <StarIcon size={13} filled={onlyFavorites()} class="text-[var(--fav)]" />
-            <span>お気に入り</span>
-            <span class="tabular-nums">{favorites().size}</span>
-          </button>
         </div>
 
         <Show when={!props.hideTagFilter}>
@@ -449,21 +410,63 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
         </Show>
       </div>
 
-      {/* Count */}
-      <div class="mt-3 flex items-center justify-between gap-2 text-xs text-muted">
-        <p aria-live="polite" class="tabular-nums">
-          <span class="font-semibold text-ink">{filteredVoices().length}</span>
-          <span> / {props.voices.length} 件</span>
-        </p>
-        <Show when={hasActiveFilter()}>
+      {/* Count & Playback Controls */}
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 sm:mt-6">
+        <div class="flex items-center gap-2.5 text-xs text-muted">
+          <p aria-live="polite" class="tabular-nums">
+            <span class="font-semibold text-ink">{filteredVoices().length}</span>
+            <span> / {props.voices.length} 件</span>
+          </p>
+          <Show when={hasActiveFilter()}>
+            <button
+              type="button"
+              onClick={resetFilters}
+              class="text-accent hover:underline"
+            >
+              リセット
+            </button>
+          </Show>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="音声再生コントロール">
           <button
             type="button"
-            onClick={resetFilters}
-            class="text-accent hover:underline"
+            onClick={handlePlayRandom}
+            disabled={filteredVoices().length === 0}
+            class="btn-primary !py-1.5 !text-xs"
           >
-            リセット
+            <ShuffleIcon size={13} />
+            <span>ランダム</span>
           </button>
-        </Show>
+
+          <button
+            type="button"
+            onClick={cyclePlayMode}
+            title={playModeMeta().title}
+            aria-label={`再生モード: ${playModeMeta().label}`}
+            class={
+              playMode() === 'single'
+                ? 'btn-subtle !py-1.5 !text-xs'
+                : 'btn-subtle btn-active !py-1.5 !text-xs'
+            }
+          >
+            <Show when={playMode() === 'sequential'} fallback={<LayersIcon size={13} />}>
+              <RepeatIcon size={13} />
+            </Show>
+            <span>{playModeMeta().label}</span>
+          </button>
+
+          <Show when={playback().isPlaying}>
+            <button
+              type="button"
+              onClick={() => audioEngine.stopAll(false)}
+              class="btn-subtle border-[var(--danger)] !py-1.5 !text-xs text-[var(--danger)]"
+            >
+              <StopIcon size={12} />
+              <span>停止</span>
+            </button>
+          </Show>
+        </div>
       </div>
 
       {/* Shared SVG Sprite */}
@@ -507,75 +510,77 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
       </svg>
 
       {/* Voice Buttons */}
-      <div class="mt-3 flex flex-wrap gap-2">
-        <For
-          each={filteredVoices()}
-          fallback={
-            <div class="w-full rounded-md border border-dashed border-line bg-surface px-6 py-12 text-center">
-              <p class="text-sm text-muted">一致するボイスがありません。</p>
-              <button type="button" onClick={resetFilters} class="btn-primary mt-3">
-                すべて表示
-              </button>
-            </div>
-          }
-        >
-          {(voice) => {
-            const isPlaying = () => playback().playingSlugs.has(voice.slug);
-            const isFav = () => favorites().has(voice.slug);
+      <Show
+        when={filteredVoices().length > 0}
+        fallback={
+          <div class="mt-3 w-full rounded-md border border-dashed border-line bg-surface px-6 py-12 text-center">
+            <p class="text-sm text-muted">一致するボイスがありません。</p>
+            <button type="button" onClick={resetFilters} class="btn-primary mt-3">
+              すべて表示
+            </button>
+          </div>
+        }
+      >
+        <div class="vc-list mt-3">
+          <For each={filteredVoices()}>
+            {(voice) => {
+              const isPlaying = () => playback().playingSlugs.has(voice.slug);
+              const isFav = () => favorites().has(voice.slug);
 
-            return (
-              <div class={isPlaying() ? 'vc vc-playing' : 'vc'}>
-                <button
-                  type="button"
-                  onPointerDown={() => audioEngine.prefetch(voice)}
-                  onClick={() => audioEngine.play(voice)}
-                  class="vc-play"
-                >
-                  <Show when={isPlaying()}>
-                    <span
-                      class="inline-flex h-3.5 items-end gap-0.5 text-accent"
-                      aria-hidden="true"
-                    >
-                      <span class="animate-voice-bar-1 h-full w-0.5 bg-current" />
-                      <span class="animate-voice-bar-2 h-full w-0.5 bg-current" />
-                      <span class="animate-voice-bar-3 h-full w-0.5 bg-current" />
-                    </span>
-                  </Show>
-                  <span class="break-words">{voice.text}</span>
-                </button>
-
-                <div class="vc-act">
+              return (
+                <div class={isPlaying() ? 'vc vc-playing' : 'vc'}>
                   <button
                     type="button"
-                    aria-label={
-                      isFav()
-                        ? `「${voice.text}」をお気に入りから解除`
-                        : `「${voice.text}」をお気に入りに追加`
-                    }
-                    aria-pressed={isFav() ? 'true' : 'false'}
-                    onClick={(e) => toggleFavorite(voice.slug, e)}
-                    class={isFav() ? 'vc-fav vc-fav-on' : 'vc-fav'}
+                    onPointerDown={() => audioEngine.prefetch(voice)}
+                    onClick={() => audioEngine.play(voice)}
+                    class="vc-play"
                   >
-                    <svg width="13" height="13" aria-hidden="true">
-                      <use href={isFav() ? '#vb-star-on' : '#vb-star'} />
-                    </svg>
+                    <Show when={isPlaying()}>
+                      <span
+                        class="inline-flex h-3.5 items-end gap-0.5 text-accent"
+                        aria-hidden="true"
+                      >
+                        <span class="animate-voice-bar-1 h-full w-0.5 bg-current" />
+                        <span class="animate-voice-bar-2 h-full w-0.5 bg-current" />
+                        <span class="animate-voice-bar-3 h-full w-0.5 bg-current" />
+                      </span>
+                    </Show>
+                    <span class="break-words">{voice.text}</span>
                   </button>
-                  <a
-                    href={`/voices/${voice.slug}/`}
-                    aria-label={`「${voice.text}」の詳細ページ`}
-                    title="詳細を見る"
-                    class="vc-info"
-                  >
-                    <svg width="13" height="13" aria-hidden="true">
-                      <use href="#vb-info" />
-                    </svg>
-                  </a>
+
+                  <div class="vc-act">
+                    <button
+                      type="button"
+                      aria-label={
+                        isFav()
+                          ? `「${voice.text}」をお気に入りから解除`
+                          : `「${voice.text}」をお気に入りに追加`
+                      }
+                      aria-pressed={isFav() ? 'true' : 'false'}
+                      onClick={(e) => toggleFavorite(voice.slug, e)}
+                      class={isFav() ? 'vc-fav vc-fav-on' : 'vc-fav'}
+                    >
+                      <svg width="13" height="13" aria-hidden="true">
+                        <use href={isFav() ? '#vb-star-on' : '#vb-star'} />
+                      </svg>
+                    </button>
+                    <a
+                      href={`/voices/${voice.slug}/`}
+                      aria-label={`「${voice.text}」の詳細ページ`}
+                      title="詳細を見る"
+                      class="vc-info"
+                    >
+                      <svg width="13" height="13" aria-hidden="true">
+                        <use href="#vb-info" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
-              </div>
-            );
-          }}
-        </For>
-      </div>
+              );
+            }}
+          </For>
+        </div>
+      </Show>
 
       <VoicePlayerBar
         playback={playback()}

@@ -1,0 +1,97 @@
+---
+import LiteYouTube from '@components/voice/LiteYouTube.astro';
+
+interface Props {
+  videoId: string;
+  start?: number;
+  shortTitle: string;
+  title: string;
+  meta: string;
+  ytUrl: string;
+  ytLabel?: string;
+  streamHref?: string;
+  headingLevel?: 'h1' | 'h2';
+  headingId?: string;
+  class?: string;
+}
+
+const {
+  videoId,
+  start = 0,
+  shortTitle,
+  title,
+  meta,
+  ytUrl,
+  ytLabel = 'YouTubeで見る',
+  streamHref,
+  headingLevel = 'h2',
+  headingId = 'stream-card-heading',
+  class: className = '',
+} = Astro.props;
+---
+
+<section
+  aria-labelledby={headingId}
+  class:list={[
+    'grid grid-cols-1 gap-4 rounded-lg border border-line bg-surface p-4 sm:p-5 md:grid-cols-[minmax(0,420px)_1fr] md:items-center md:gap-6',
+    className,
+  ]}
+>
+  <LiteYouTube videoId={videoId} start={start} title={title} class="max-w-none" />
+
+  <div class="flex min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span
+        class="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-semibold text-[var(--accent-soft-ink)]"
+      >
+        {shortTitle}
+      </span>
+      <span class="text-muted tabular-nums">{meta}</span>
+    </div>
+
+    {
+      headingLevel === 'h1' ? (
+        <h1 id={headingId} class="text-lg font-bold leading-snug text-ink sm:text-xl">
+          {title}
+        </h1>
+      ) : (
+        <h2 id={headingId} class="text-base font-bold leading-snug text-ink sm:text-lg">
+          {title}
+        </h2>
+      )
+    }
+
+    <div class="mt-0.5 flex flex-wrap items-center gap-2">
+      <a
+        href={ytUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-subtle !py-1.5 !text-xs"
+      >
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+        <span>{ytLabel}</span>
+      </a>
+      {
+        streamHref && (
+          <a href={streamHref} class="btn-subtle !py-1.5 !text-xs">
+            この配信のボイス一覧
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

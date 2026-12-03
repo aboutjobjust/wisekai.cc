@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/common/Breadcrumb.astro';
 import { SITE_NAME } from '@lib/constants';
 
 const title = 'サイトポリシー';
@@ -9,10 +10,12 @@ const title = 'サイトポリシー';
   title={`${title} | ${SITE_NAME}`}
   description={`${SITE_NAME}の運用方針・著作権・推奨環境・アクセス解析についてのサイトポリシーです。`}
 >
-  <article class="mx-auto max-w-3xl">
+  <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: title }]} />
+
+  <article class="max-w-3xl">
     <h1 class="text-xl font-bold text-ink">{title}</h1>
 
-    <div class="mt-6 space-y-8 text-sm leading-relaxed text-muted">
+    <div class="mt-4 space-y-7 rounded-lg border border-line bg-surface p-5 text-sm leading-relaxed text-muted sm:p-6">
       <section>
         <h2 class="text-base font-bold text-ink">1. はじめに</h2>
         <p class="mt-2.5">

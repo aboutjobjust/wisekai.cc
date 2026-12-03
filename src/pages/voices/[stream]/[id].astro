@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/common/Breadcrumb.astro';
+import StreamVideoCard from '@components/common/StreamVideoCard.astro';
+import AdjacentNav from '@components/common/AdjacentNav.astro';
 import { VoiceDetailPlayer } from '@components/voice/VoiceDetailPlayer';
-import LiteYouTube from '@components/voice/LiteYouTube.astro';
 import ShareButtons from '@components/voice/ShareButtons.astro';
 import { SITE_NAME, SITE_URL } from '@lib/constants';
 import { formatDateJP, formatHms, getSiteData } from '@lib/voices';
@@ -77,25 +79,18 @@ const jsonLd = [
   preconnectYoutube={true}
   jsonLd={jsonLd}
 >
-  <nav aria-label="パンくずリスト" class="mb-4 text-xs text-muted">
-    <ol class="flex flex-wrap items-center gap-1.5">
-      <li><a href="/" class="hover:text-ink hover:underline">トップ</a></li>
-      <li aria-hidden="true">/</li>
-      <li>
-        <a href={`/streams/${voice.streamId}/`} class="hover:text-ink hover:underline">
-          {voice.streamShortTitle}
-        </a>
-      </li>
-      <li aria-hidden="true">/</li>
-      <li class="truncate text-ink" aria-current="page">
-        {voice.text}
-      </li>
-    </ol>
-  </nav>
+  <Breadcrumb
+    items={[
+      { label: 'トップ', href: '/' },
+      { label: '配信回', href: '/streams/' },
+      { label: voice.streamShortTitle, href: `/streams/${voice.streamId}/` },
+      { label: voice.text },
+    ]}
+  />
 
   <VoiceDetailPlayer voice={voice} client:load />
 
-  <div class="mt-4 flex flex-col justify-between gap-3 border-b border-line pb-4 sm:flex-row sm:items-center">
+  <div class="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
     <div class="flex flex-wrap items-center gap-1.5">
       {
         voiceTags.map((tag) => (
@@ -118,71 +113,39 @@ const jsonLd = [
     <ShareButtons voiceText={voice.text} />
   </div>
 
-  <section aria-labelledby="source-stream-heading" class="mt-8">
-    <h2 id="source-stream-heading" class="text-base font-bold text-ink">
-      {voice.streamTitle}
-    </h2>
-    <p class="mt-1.5 text-sm text-muted tabular-nums">
-      再生区間：
-      <a
-        href={ytWatchUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-accent hover:underline"
-      >
-        {formatHms(voice.start)} – {formatHms(Math.ceil(voice.start + voice.duration))}
-      </a>
-    </p>
+  <StreamVideoCard
+    videoId={voice.ytid}
+    start={voice.start}
+    shortTitle={voice.streamShortTitle}
+    title={voice.streamTitle}
+    meta={`再生区間 ${formatHms(voice.start)} – ${formatHms(Math.ceil(voice.start + voice.duration))}`}
+    ytUrl={ytWatchUrl}
+    ytLabel="YouTubeで該当箇所を見る"
+    streamHref={`/streams/${voice.streamId}/`}
+    headingLevel="h2"
+    headingId="source-stream-heading"
+    class="mt-5 sm:mt-6"
+  />
 
-    <div class="mt-4">
-      <LiteYouTube videoId={voice.ytid} start={voice.start} title={voice.streamTitle} />
-    </div>
-  </section>
-
-  <nav
-    aria-label="同じ配信の前後のボイス"
-    class="mt-10 grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-2"
-  >
-    {
-      prevVoice ? (
-        <a
-          href={`/voices/${prevVoice.slug}/`}
-          class="flex flex-col rounded-md border border-line bg-surface p-3.5 transition-colors hover:border-[var(--line-strong)]"
-        >
-          <span class="text-xs text-muted tabular-nums">
-            &larr; 前のボイス ({formatHms(prevVoice.start)})
-          </span>
-          <span class="mt-1 truncate text-sm font-medium text-ink">
-            {prevVoice.text}
-          </span>
-        </a>
-      ) : (
-        <div />
-      )
+  <AdjacentNav
+    ariaLabel="同じ配信の前後のボイス"
+    prev={
+      prevVoice
+        ? {
+            href: `/voices/${prevVoice.slug}/`,
+            label: `前のボイス (${formatHms(prevVoice.start)})`,
+            title: prevVoice.text,
+          }
+        : undefined
     }
-    {
-      nextVoice && (
-        <a
-          href={`/voices/${nextVoice.slug}/`}
-          class="flex flex-col items-end rounded-md border border-line bg-surface p-3.5 text-right transition-colors hover:border-[var(--line-strong)]"
-        >
-          <span class="text-xs text-muted tabular-nums">
-            次のボイス ({formatHms(nextVoice.start)}) &rarr;
-          </span>
-          <span class="mt-1 max-w-full truncate text-sm font-medium text-ink">
-            {nextVoice.text}
-          </span>
-        </a>
-      )
+    next={
+      nextVoice
+        ? {
+            href: `/voices/${nextVoice.slug}/`,
+            label: `次のボイス (${formatHms(nextVoice.start)})`,
+            title: nextVoice.text,
+          }
+        : undefined
     }
-  </nav>
-
-  <div class="mt-6 flex flex-wrap gap-3">
-    <a href={`/streams/${voice.streamId}/`} class="btn-subtle">
-      {voice.streamShortTitle} の一覧へ
-    </a>
-    <a href="/" class="btn-primary">
-      トップへ戻る
-    </a>
-  </div>
+  />
 </BaseLayout>

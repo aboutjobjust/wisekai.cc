@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/common/Breadcrumb.astro';
 import IconImage from '@assets/img/icon-512.png';
 import { SITE_NAME } from '@lib/constants';
 
@@ -11,10 +12,12 @@ const title = 'お問い合わせ';
   title={`${title} | ${SITE_NAME}`}
   description={`${SITE_NAME}へのお問い合わせ、ボイスの追加リクエスト、削除依頼はこちらからご連絡ください。`}
 >
+  <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: title }]} />
+
   <h1 class="text-xl font-bold text-ink">{title}</h1>
 
-  <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-    <section class="flex flex-col items-center justify-center rounded-lg border border-line bg-surface p-6 text-center">
+  <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3">
+    <section class="flex flex-col items-center justify-center rounded-lg border border-line bg-surface p-5 text-center sm:p-6">
       <Picture
         src={IconImage}
         formats={['avif', 'webp']}
@@ -50,7 +53,7 @@ const title = 'お問い合わせ';
       </ul>
     </section>
 
-    <section class="rounded-lg border border-line bg-surface p-6 md:col-span-2">
+    <section class="rounded-lg border border-line bg-surface p-5 sm:p-6 md:col-span-2">
       <h2 class="text-base font-bold text-ink">フォーム</h2>
       <form
         class="mt-4 flex flex-col gap-4"
