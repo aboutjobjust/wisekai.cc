@@ -1,0 +1,143 @@
+id: vol32
+shortTitle: "vol.32"
+title: "【企画】一年を振り返る！思い出クイズ！【ヰ世界電子通信部vol.32】"
+ytid: "dnB_12O6QR4"
+publishedAt: "2024-12-20"
+order: 34
+voices:
+  - id: "01"
+    text: "はい、皆さんこんばんは、ヰ世界情緒です"
+    ruby: "はいみなさんこんばんはいせかいじょうちょです"
+    start: 300.73
+    duration: 3.12
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "ちょっと待ってちょっと待ってちょっと待って"
+    ruby: "ちょっとまってちょっとまってちょっとまって"
+    start: 922.15
+    duration: 2.17
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "ありじゃない、ありじゃない、ありじゃない、やめろ！"
+    ruby: "ありじゃないありじゃないありじゃないやめろ"
+    start: 1066.11
+    duration: 1.95
+    gain: 3
+    tags:
+      - listener
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "これにょにょは分かるよ、だってにょにょ分かるもんこれ"
+    ruby: "これにょにょはわかるよだってにょにょわかるもんこれ"
+    start: 1137.63
+    duration: 2.69
+    gain: 2
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "目玉焼きは何に乗っててもおいしい"
+    ruby: "めだまやきはなににのっててもおいしい"
+    start: 1388.35
+    duration: 1.74
+    gain: 10
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "なんか過去の自分に煽られてる気持ちになってる"
+    ruby: "なんかかこのじぶんにあおられてるきもちになってる"
+    start: 2020.29
+    duration: 3.55
+    gain: 7
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "みんな昨日の晩御飯は何ですか？"
+    ruby: "みんなきのうのばんごはんはなんですか"
+    start: 2634.34
+    duration: 1.94
+    gain: 10
+    tags:
+      - question
+      - food
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "やった！えい、やった！えいえい、やったやった！"
+    ruby: "やったえいやったえいえいやったやった"
+    start: 2782.04
+    duration: 4.3
+    gain: 9
+    tags:
+      - emotion
+      - meow
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "タルトとパイが一番美味しいですから"
+    ruby: "たるととぱいがいちばんおいしいですから"
+    start: 2807.1
+    duration: 1.88
+    gain: 10
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "それでは行きます、にょにょでドラえもん"
+    ruby: "それではいきますにょにょでどらえもん"
+    start: 3091.24
+    duration: 2.93
+    gain: 3
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "今日も1日頑張ろうね"
+    ruby: "きょうもいちにちがんばろうね"
+    start: 3296.38
+    duration: 2.2
+    gain: 10
+    tags:
+      - greeting
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ゴミダスって意外とちょっと真面目だからさ"
+    ruby: "ごみだすっていがいとちょっとまじめだからさ"
+    start: 3361.9
+    duration: 2.69
+    gain: 10
+    tags:
+      - gomidasu
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "マネモス可愛い、いいね、マネモスめっちゃ可愛い"
+    ruby: "まねもすかわいいいいねまねもすめっちゃかわいい"
+    start: 3707.06
+    duration: 4.44
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会いましょう、また会おうね"
+    ruby: "いせかいじょうちょでしたまたあいましょうまたあおうね"
+    start: 4483.23
+    duration: 4.34
+    gain: 5
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

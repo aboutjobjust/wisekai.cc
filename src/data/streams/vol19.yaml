@@ -1,0 +1,113 @@
+id: vol19
+shortTitle: "vol.19"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.19-」"
+ytid: "sDjaLpgccr8"
+publishedAt: "2023-11-08"
+order: 21
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 302.05
+    duration: 3.01
+    gain: 2
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "最近でも顔だけ日焼けしちゃったんですよね"
+    ruby: "さいきんでもかおだけひやけしちゃったんですよね"
+    start: 351.72
+    duration: 2.86
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "情緒は感情豊かだから思い出すとうるってなっちゃうんですけど"
+    ruby: "じょうちょはかんじょうゆたかだからおもいだすとうるってなっちゃうんですけど"
+    start: 574.44
+    duration: 4.08
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "言葉はいらないかなと思って"
+    ruby: "ことばはいらないかなとおもって"
+    start: 845.86
+    duration: 2.11
+    gain: 5
+    tags:
+      - kamitsubaki
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "ちょっとすごい今、体が塩の体になっております"
+    ruby: "ちょっとすごいいまからだがしおのからだになっております"
+    start: 1204.09
+    duration: 5.27
+    tags:
+      - food
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "ここ決めれなかったら死ぬみたいな感じの内心でいましたね"
+    ruby: "ここきめれなかったらしぬみたいなかんじのないしんでいましたね"
+    start: 1286.51
+    duration: 4.03
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "立てばタンポポ、座ればつくし、踊る姿はふきのとう"
+    ruby: "たてばたんぽぽすわればつくしおどるすがたはふきのとう"
+    start: 1611.06
+    duration: 3.86
+    tags:
+      - eccentric
+      - meow
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "皆さんどの曲が一番なんか好きだったみたいなあります？"
+    ruby: "みなさんどのきょくがいちばんなんかすきだったみたいなあります"
+    start: 1983.66
+    duration: 4.17
+    gain: 2
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "いい情緒の日にしようと思ってるんですけど"
+    ruby: "いいじょうちょのひにしようとおもってるんですけど"
+    start: 2759.24
+    duration: 2.37
+    tags:
+      - eccentric
+      - question
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "ちょっと英語とか喋れるようになってきた"
+    ruby: "ちょっとえいごとかしゃべれるようになってきた"
+    start: 3087.99
+    duration: 1.91
+    gain: -3
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "あ、そう、ジョチョ今回審査員側なのか"
+    ruby: "あそうじょちょこんかいしんさいんがわなのか"
+    start: 3224.38
+    duration: 2.34
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "手振ってる、見えてる？わーバイバイ！"
+    ruby: "てふってるみえてるわーばいばい"
+    start: 3403.81
+    duration: 2.37
+    tags:
+      - greeting
+      - question
+    createdAt: "2026-12-04"

@@ -1,0 +1,145 @@
+id: vol21
+shortTitle: "vol.21"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.21-」"
+ytid: "2cA6K2LNEU4"
+publishedAt: "2024-01-17"
+order: 23
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 303.13
+    duration: 3.58
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "神椿はついに木を生やしちゃうんだと思って"
+    ruby: "かみつばきはついにきをはやしちゃうんだとおもって"
+    start: 506.57
+    duration: 2.8
+    gain: 10
+    tags:
+      - kamitsubaki
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "通算3個食べました"
+    ruby: "つうさんさんこたべました"
+    start: 553.47
+    duration: 1.7
+    gain: 10
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "お転婆しちゃいましたね〜"
+    ruby: "おてんばしちゃいましたね〜"
+    start: 728.64
+    duration: 1.17
+    gain: 10
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "そこがちょっと頑張ったところだったにょ"
+    ruby: "そこがちょっとがんばったところだったにょ"
+    start: 961.59
+    duration: 3.43
+    gain: 10
+    tags:
+      - meow
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "うわあ、生き返って！"
+    ruby: "うわあいきかえって"
+    start: 1171.22
+    duration: 1.35
+    gain: 8
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "もう情緒すぎる、情緒すぎる！"
+    ruby: "もうじょうちょすぎるじょうちょすぎる"
+    start: 1491.44
+    duration: 1.66
+    gain: 10
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "そう、ゴミダスだってライブ見たいしね"
+    ruby: "そうごみだすだってらいぶみたいしね"
+    start: 1587.83
+    duration: 1.89
+    gain: 10
+    tags:
+      - gomidasu
+      - listener
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "いや、ジャッティはね、本当においしいですよね"
+    ruby: "いやじゃってぃはねほんとうにおいしいですよね"
+    start: 2097.86
+    duration: 2.25
+    gain: 10
+    tags:
+      - food
+      - throat
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "みんなは人間ですか？アンドロイドですか？"
+    ruby: "みんなはにんげんですかあんどろいどですか"
+    start: 2792.64
+    duration: 1.84
+    gain: 10
+    tags:
+      - question
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ハンターハンターに基づいて左に行く"
+    ruby: "はんたーはんたーにもとづいてひだりにいく"
+    start: 3085.37
+    duration: 2.49
+    gain: 10
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ちゃんと喋れていますか？潤ってますか？"
+    ruby: "ちゃんとしゃべれていますかうるおってますか"
+    start: 3280.33
+    duration: 2.99
+    gain: 10
+    tags:
+      - throat
+      - question
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "ジョチョ、ハンバーグ、パスタの次に一番好きなの"
+    ruby: "じょちょはんばーぐぱすたのつぎにいちばんすきなの"
+    start: 3579.85
+    duration: 3.13
+    gain: 10
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "今年も1年皆さんよろしくお願いします"
+    ruby: "ことしもいちねんみなさんよろしくおねがいします"
+    start: 3959.68
+    duration: 3.72
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

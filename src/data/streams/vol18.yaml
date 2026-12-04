@@ -1,0 +1,139 @@
+id: vol18
+shortTitle: "vol.18"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.18-」"
+ytid: "5J5N_7Ls_0U"
+publishedAt: "2023-10-24"
+order: 20
+voices:
+  - id: "01"
+    text: "はい皆さんこんばんは、ヰ世界情緒です"
+    ruby: "はいみなさんこんばんはいせかいじょうちょです"
+    start: 418.45
+    duration: 3.22
+    gain: 9
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "ジョチョはね、いつも見てるよ"
+    ruby: "じょちょはねいつもみてるよ"
+    start: 526.58
+    duration: 1.59
+    gain: 10
+    tags:
+      - listener
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "そう、腹痛マニュアルがあるんですよ"
+    ruby: "そうふくつうまにゅあるがあるんですよ"
+    start: 582.52
+    duration: 1.57
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "天井の春ちゃん、床のジョチョ"
+    ruby: "てんじょうのはるちゃんゆかのじょちょ"
+    start: 689.23
+    duration: 1.4
+    gain: 9
+    tags:
+      - kamitsubaki
+      - listener
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "皆さん、私の初ゲーム何だと思いますか？"
+    ruby: "みなさんわたしのはつげーむなんだとおもいますか"
+    start: 751.85
+    duration: 2.84
+    gain: 10
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "そこのコースは俺が行くみたいな"
+    ruby: "そこのこーすはおれがいくみたいな"
+    start: 841.24
+    duration: 1.79
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "そう、PCの限界に挑んじゃうんですよね"
+    ruby: "そうぴーしーのげんかいにいどんじゃうんですよね"
+    start: 995.57
+    duration: 2.41
+    gain: 8
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "遊んではないか、真剣に食べています、食しています"
+    ruby: "あそんではないかしんけんにたべていますしょくしています"
+    start: 1080.41
+    duration: 3.16
+    gain: 10
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "ゴミダスが現実にいる？そうなんですよ"
+    ruby: "ごみだすがげんじつにいるそうなんですよ"
+    start: 1998.34
+    duration: 1.88
+    gain: 10
+    tags:
+      - gomidasu
+      - listener
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "ああみんなやめてくれ、私の情緒を破壊しないで"
+    ruby: "ああみんなやめてくれわたしのじょうちょをはかいしないで"
+    start: 2069.6
+    duration: 3.73
+    gain: 3
+    tags:
+      - gomidasu
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "超々長いはしごを作っていきたい"
+    ruby: "ちょうちょうながいはしごをつくっていきたい"
+    start: 2482.17
+    duration: 2.47
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "生き方が、生き方が切ないよ"
+    ruby: "いきかたがいきかたがせつないよ"
+    start: 3384.96
+    duration: 3.14
+    gain: 3
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "うわあ、うわうわうわ"
+    ruby: "うわあうわうわうわ"
+    start: 3443.44
+    duration: 1.52
+    gain: 4
+    tags:
+      - meow
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会おうね、あ、ライブで会おうね"
+    ruby: "いせかいじょうちょでしたまたあおうねあらいぶであおうね"
+    start: 4029.31
+    duration: 3.4
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

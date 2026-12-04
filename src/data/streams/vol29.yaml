@@ -1,0 +1,132 @@
+id: vol29
+shortTitle: "vol.29"
+title: "【新テーマ】いせつー部活動後半編のテーマを観測者と会議！【ヰ世界電子通信部vol.29】"
+ytid: "Zr8CqFzpfO4"
+publishedAt: "2024-09-25"
+order: 31
+voices:
+  - id: "01"
+    text: "あららら、こんばんはたちがいっぱい"
+    ruby: "あらららこんばんはたちがいっぱい"
+    start: 316.09
+    duration: 2.2
+    gain: 10
+    tags:
+      - greeting
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "内臓じゃなくてなんだっけ、餅か"
+    ruby: "ないぞうじゃなくてなんだっけもちか"
+    start: 514.86
+    duration: 1.86
+    gain: 10
+    tags:
+      - eccentric
+      - food
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "初見ですって大嘘こいておりますがね"
+    ruby: "しょけんですっておおうそこいておりますがね"
+    start: 1135.08
+    duration: 2.86
+    gain: 9
+    tags:
+      - listener
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "私、ゴミダスのクレープ作ったな"
+    ruby: "わたしごみだすのくれーぷつくったな"
+    start: 1144.54
+    duration: 2.03
+    gain: 5
+    tags:
+      - gomidasu
+      - food
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "みんなってさ、1人行動得意ですか？"
+    ruby: "みんなってさひとりこうどうとくいですか"
+    start: 1442.03
+    duration: 3.73
+    gain: 5
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "肉の味しなかったな"
+    ruby: "にくのあじしなかったな"
+    start: 1477.18
+    duration: 1.6
+    gain: 7
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "ジョチョ唯一のNGがバンジージャンプだから"
+    ruby: "じょちょゆいいつのえぬじーがばんじーじゃんぷだから"
+    start: 1804.94
+    duration: 2.35
+    gain: 9
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "うわあ、良すぎる！なんだこれは！"
+    ruby: "うわあよすぎるなんだこれは"
+    start: 3014.8
+    duration: 5.6
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "大親友でマブのね、はるちゃん"
+    ruby: "だいしんゆうでまぶのねはるちゃん"
+    start: 3215.3
+    duration: 2.46
+    gain: 8
+    tags:
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "恐縮すぎてやばい、土があったら埋まりたい"
+    ruby: "きょうしゅくすぎてやばいつちがあったらうまりたい"
+    start: 3390.08
+    duration: 2.8
+    gain: 9
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "キャップどっか行っちゃった"
+    ruby: "きゃっぷどっかいっちゃった"
+    start: 3438.68
+    duration: 0.92
+    gain: 10
+    tags:
+      - reaction
+      - throat
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ジョチョがスプーンで、ほら！食べろ！"
+    ruby: "じょちょがすぷーんでほらたべろ"
+    start: 3513.41
+    duration: 2.42
+    gain: 9
+    tags:
+      - food
+      - listener
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "ヰ世界情緒でした、また会おうね"
+    ruby: "いせかいじょうちょでしたまたあおうね"
+    start: 3735.79
+    duration: 2.92
+    gain: 4
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

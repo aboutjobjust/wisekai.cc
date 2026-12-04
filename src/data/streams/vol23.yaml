@@ -1,0 +1,146 @@
+id: vol23
+shortTitle: "vol.23"
+title: "【色彩】ニューアルバム『色彩』の魅力を情緒が紹介！　【ヰ世界電子通信部 vol.23】"
+ytid: "W7Ji5A89uTw"
+publishedAt: "2024-03-27"
+order: 25
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 131.15
+    duration: 2.29
+    gain: 8
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "やっぱ勝ちが一番嬉しいですからね"
+    ruby: "やっぱかちがいちばんうれしいですからね"
+    start: 296.18
+    duration: 1.96
+    gain: 10
+    tags:
+      - listener
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "話題転換下手くそ侍、参上！"
+    ruby: "わだいてんかんへたくそざむらいさんじょう"
+    start: 541.09
+    duration: 3.3
+    gain: 10
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "きゃあ！始まっちゃった！"
+    ruby: "きゃあはじまっちゃった"
+    start: 870.73
+    duration: 2.03
+    gain: 10
+    tags:
+      - emotion
+      - meow
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "勇気がもらえる気持ちってなんか頭痛が痛いみたいですけど"
+    ruby: "ゆうきがもらえるきもちってなんかずつうがいたいみたいですけど"
+    start: 1039.06
+    duration: 2.7
+    gain: 7
+    tags:
+      - reaction
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "テンション上がってきた！ｲｪｲｲｪｲｲｪｲｲｪｲの気持ちです"
+    ruby: "てんしょんあがってきたいえいいえいいえいいえいのきもちです"
+    start: 1460.18
+    duration: 3.05
+    gain: 5
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "ここでパチーンてやりたくなりません？"
+    ruby: "ここでぱちーんてやりたくなりません"
+    start: 2133.33
+    duration: 2.84
+    gain: 10
+    tags:
+      - question
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "壁を突き破るジョチョパンチみたいな"
+    ruby: "かべをつきやぶるじょちょぱんちみたいな"
+    start: 2173.66
+    duration: 3.04
+    gain: 8
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "あ、一緒に生きようね"
+    ruby: "あいっしょにいきようね"
+    start: 2725.33
+    duration: 1.4
+    gain: 10
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "美味しいプリンって食べたらなくなっちゃうみたいな感じだよね"
+    ruby: "おいしいぷりんってたべたらなくなっちゃうみたいなかんじだよね"
+    start: 3068.08
+    duration: 2.54
+    gain: 10
+    tags:
+      - food
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "巻き巻きカタツムリも参上！"
+    ruby: "まきまきかたつむりもさんじょう"
+    start: 3202.34
+    duration: 2.27
+    gain: 7
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "MV見てからメン限集合だぞ！"
+    ruby: "えむぶいみてからめんげんしゅうごうだぞ"
+    start: 3285.84
+    duration: 2.24
+    gain: 10
+    tags:
+      - kamitsubaki
+      - listener
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "パスタも食べたし、ハンバーグも食べたし"
+    ruby: "ぱすたもたべたしはんばーぐもたべたし"
+    start: 3353.94
+    duration: 1.57
+    gain: 10
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "喉がね、なんかちょっと変な方向向いてるんですよね"
+    ruby: "のどがねなんかちょっとへんなほうこうむいてるんですよね"
+    start: 3428.94
+    duration: 3.28
+    gain: 10
+    tags:
+      - throat
+      - eccentric
+    createdAt: "2026-12-04"

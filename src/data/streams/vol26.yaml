@@ -1,0 +1,133 @@
+id: vol26
+shortTitle: "vol.26"
+title: "【ライブグッズ】情緒が8月に控えるライブのグッズを紹介！【ヰ世界電子通信部vol.26】"
+ytid: "b5eIkido12A"
+publishedAt: "2024-06-07"
+order: 28
+voices:
+  - id: "01"
+    text: "こんばんは皆さん、ヰ世界情緒です"
+    ruby: "こんばんはみなさんいせかいじょうちょです"
+    start: 299.85
+    duration: 4.72
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "言えないやつ、言えないやつ、言えないやつ、言えないやつ"
+    ruby: "いえないやついえないやついえないやついえないやつ"
+    start: 480.83
+    duration: 2.02
+    gain: 10
+    tags:
+      - eccentric
+      - meow
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "おじさんとちっちゃい女の子が戦うやつ、いや大好きよ"
+    ruby: "おじさんとちっちゃいおんなのこがたたかうやついやだいすきよ"
+    start: 1321.82
+    duration: 3.93
+    gain: 10
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "魔女でしょ、すごい魔女だった"
+    ruby: "まじょでしょすごいまじょだった"
+    start: 1849.25
+    duration: 1.98
+    gain: 6
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "ヰ組みんな一斉に足つってるのやばいね"
+    ruby: "いぐみみんないっせいにあしつってるのやばいね"
+    start: 2164.55
+    duration: 3.24
+    gain: 8
+    tags:
+      - listener
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "もうメイドになりたくてなりたくてしょうがないんだから"
+    ruby: "もうめいどになりたくてなりたくてしょうがないんだから"
+    start: 2206.79
+    duration: 2.48
+    gain: 7
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "グラデーション大好きシンガーだから"
+    ruby: "ぐらでーしょんだいすきしんがーだから"
+    start: 2422.96
+    duration: 1.54
+    gain: 9
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "本当に服じゃん？ね、服でしょ、めっちゃ服なの"
+    ruby: "ほんとうにふくじゃんねふくでしょめっちゃふくなの"
+    start: 2703.57
+    duration: 2.85
+    gain: 8
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "可愛いは世界を救うから"
+    ruby: "かわいいはせかいをすくうから"
+    start: 2908.67
+    duration: 2.34
+    gain: 9
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "イェーイ、パシフィコ、イェーイ"
+    ruby: "いぇーいぱしふぃこいぇーい"
+    start: 3330.28
+    duration: 2.34
+    tags:
+      - meow
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ちょっと水飲んじゃおうかな"
+    ruby: "ちょっとみずのんじゃおうかな"
+    start: 3925.74
+    duration: 1.62
+    gain: 10
+    tags:
+      - throat
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ゴミダスカチューシャとかだったら出したいな"
+    ruby: "ごみだすかちゅーしゃとかだったらだしたいな"
+    start: 4032.46
+    duration: 1.95
+    gain: 9
+    tags:
+      - gomidasu
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "なんと、いや、なんとなんだよね、なんとすぎる"
+    ruby: "なんといやなんとなんだよねなんとすぎる"
+    start: 4225.07
+    duration: 3.3
+    gain: 6
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"

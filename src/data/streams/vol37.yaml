@@ -1,0 +1,133 @@
+id: vol37
+shortTitle: "vol.37"
+title: "【いせつー部活動】オリキャラ作りで情緒歓喜のキャラが続々登場！【#ヰ世界電子通信部 vol.37】"
+ytid: "dqlm8_2L0_c"
+publishedAt: "2025-05-07"
+order: 39
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 299.66
+    duration: 3.11
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "ドライスーツはあったかいぞ"
+    ruby: "どらいすーつはあったかいぞ"
+    start: 485.73
+    duration: 1.67
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "知らんけど、ビタミンCが効くのら"
+    ruby: "しらんけどびたみんしーがきくのら"
+    start: 565.7
+    duration: 1.81
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "春ちゃんも理芽ちゃんも幸祜ちゃんも花譜ちゃんも来てくれるかな？"
+    ruby: "はるちゃんもりめちゃんもここちゃんもかふちゃんもきてくれるかな"
+    start: 777.64
+    duration: 3.47
+    tags:
+      - kamitsubaki
+      - question
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "ボートを用意しろ"
+    ruby: "ぼーとをよういしろ"
+    start: 825.62
+    duration: 0.8
+    gain: 3
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "マグロいけると思うんでみたいな、いけるわけがないんですけど"
+    ruby: "まぐろいけるとおもうんでみたいないけるわけがないんですけど"
+    start: 975.39
+    duration: 3.52
+    gain: 3
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "全部消してすやすや情緒も寝ました"
+    ruby: "ぜんぶけしてすやすやじょうちょもねました"
+    start: 1317.61
+    duration: 2.44
+    gain: 4
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "ニョニョは社会人だよ"
+    ruby: "にょにょはしゃかいじんだよ"
+    start: 1542.27
+    duration: 1.1
+    gain: 8
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "ペットボトルのペラペラを剥がしたりしてるんだぞ"
+    ruby: "ぺっとぼとるのぺらぺらをはがしたりしてるんだぞ"
+    start: 1957.73
+    duration: 2.82
+    gain: 6
+    tags:
+      - gomidasu
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "明日には綺麗なお部屋になってるぞ"
+    ruby: "あしたにはきれいなおへやになってるぞ"
+    start: 2267.44
+    duration: 1.84
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "今日食べたわ天かす、そういえばうどん食べたもん"
+    ruby: "きょうたべたわてんかすそういえばうどんたべたもん"
+    start: 2502.7
+    duration: 2.44
+    gain: 4
+    tags:
+      - food
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "UFOに間違えて連れ去られちゃったよっていう方いる？"
+    ruby: "ゆーふぉーにまちがえてつれさられちゃったよっていうかたいる"
+    start: 2562.55
+    duration: 3.15
+    gain: 6
+    tags:
+      - question
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "人間はちょっと見なかったことにしていただいて"
+    ruby: "にんげんはちょっとみなかったことにしていただいて"
+    start: 3305.97
+    duration: 2.23
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会おうね"
+    ruby: "いせかいじょうちょでしたまたあおうね"
+    start: 3995.19
+    duration: 3.32
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

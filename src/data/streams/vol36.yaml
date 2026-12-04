@@ -1,0 +1,140 @@
+id: vol36
+shortTitle: "vol.36"
+title: "【ゲーム実況】神椿市建設中REGENERATEを前回の続きから！【 #ヰ世界電子通信部 vol.36】"
+ytid: "aw1IBNJqjsM"
+publishedAt: "2025-04-14"
+order: 38
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 299.56
+    duration: 2.81
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "お花見はしてないけど、お花眺めはしました"
+    ruby: "おはなみはしてないけどおはなながめはしました"
+    start: 355.46
+    duration: 2.89
+    gain: -2
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "これは私が発見した結構でかめの謎のお魚です"
+    ruby: "これはわたしがはっけんしたけっこうでかめのなぞのおさかなです"
+    start: 484.31
+    duration: 4.5
+    gain: 4
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "ヰ世界情緒が釣れる世界線がある"
+    ruby: "いせかいじょうちょがつれるせかいせんがある"
+    start: 626.5
+    duration: 2.34
+    gain: 2
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "はるちゃんに「最悪ですね」言われましたね"
+    ruby: "はるちゃんにさいあくですねいわれましたね"
+    start: 882.17
+    duration: 3.15
+    gain: 4
+    tags:
+      - kamitsubaki
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "バイバルーね、そう、バイバルーなのよ"
+    ruby: "ばいばるーねそうばいばるーなのよ"
+    start: 928.35
+    duration: 2.03
+    gain: 4
+    tags:
+      - greeting
+      - listener
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "私の運転の話はね、もういいから"
+    ruby: "わたしのうんてんのはなしはねもういいから"
+    start: 1159.91
+    duration: 1.9
+    tags:
+      - listener
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "みんなは魔法に目覚められるなら何になりたいですか？"
+    ruby: "みんなはまほうにめざめられるならなにになりたいですか"
+    start: 1581.1
+    duration: 4.07
+    gain: 10
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "それ手品…あ、バレちゃった"
+    ruby: "それてじなあばれちゃった"
+    start: 1618.55
+    duration: 1.98
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "ありがとう、好きになっちゃう"
+    ruby: "ありがとうすきになっちゃう"
+    start: 1670.49
+    duration: 2.78
+    gain: 10
+    tags:
+      - emotion
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ちょっとみんなに内緒で進めていいか？今"
+    ruby: "ちょっとみんなにないしょですすめていいかいま"
+    start: 2987.97
+    duration: 2.91
+    tags:
+      - question
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ゴミダスの世界線のキャラクターとかだと嬉しいな"
+    ruby: "ごみだすのせかいせんのきゃらくたーとかだとうれしいな"
+    start: 3435.75
+    duration: 3.64
+    tags:
+      - gomidasu
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "名前がぽいぽいぽいぽいぽいぽいぽいぽい"
+    ruby: "なまえがぽいぽいぽいぽいぽいぽいぽいぽい"
+    start: 3657.85
+    duration: 2.67
+    gain: 4
+    tags:
+      - meow
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "待って、怒ってる顔もできる"
+    ruby: "まっておこってるかおもできる"
+    start: 3860.21
+    duration: 0.92
+    gain: 10
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"

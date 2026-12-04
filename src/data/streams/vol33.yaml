@@ -1,0 +1,142 @@
+id: vol33
+shortTitle: "vol.33"
+title: "【新年】お正月を満喫＆今年の目標を立てる！【ヰ世界電子通信部vol.33】"
+ytid: "rTKahKnacrw"
+publishedAt: "2025-01-08"
+order: 35
+voices:
+  - id: "01"
+    text: "新年明けましておめでとうございます"
+    ruby: "しんねんあけましておめでとうございます"
+    start: 308.58
+    duration: 3.99
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "もうめでたいよ、鯛もびっくり"
+    ruby: "もうめでたいよたいもびっくり"
+    start: 453.61
+    duration: 1.99
+    gain: 6
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "ブブー、特茶でした！"
+    ruby: "ぶぶーとくちゃでした"
+    start: 493.77
+    duration: 1.54
+    tags:
+      - food
+      - listener
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "ぬぬ（ヰ世界情緒）って皆さん書いてください"
+    ruby: "ぬぬかっこいせかいじょうちょってみなさんかいてください"
+    start: 627.56
+    duration: 2.37
+    gain: 10
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "ちょっと待って、明るい話に戻ろう"
+    ruby: "ちょっとまってあかるいはなしにもどろう"
+    start: 911.32
+    duration: 2.38
+    tags:
+      - reaction
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "なめ、なめくじ、おみくじ"
+    ruby: "なめなめくじおみくじ"
+    start: 1182.78
+    duration: 1.98
+    gain: 9
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "リセマラしそうになっちゃったよ、ちょっと現代人だから"
+    ruby: "りせまらしそうになっちゃったよちょっとげんだいじんだから"
+    start: 1561.09
+    duration: 2.07
+    gain: 9
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "絵馬ダスはね、神社に行けばいますよ"
+    ruby: "えまだすはねじんじゃにいけばいますよ"
+    start: 1816.74
+    duration: 2.15
+    gain: 4
+    tags:
+      - gomidasu
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "つぶ貝ってめっちゃ美味しいよね"
+    ruby: "つぶがいってめっちゃおいしいよね"
+    start: 2488.56
+    duration: 1.68
+    gain: 8
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "神椿ポップ職人として逃せない"
+    ruby: "かみつばきぽっぷしょくにんとしてのがせない"
+    start: 2535.49
+    duration: 4.08
+    gain: 8
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "バンジージャンプはしません"
+    ruby: "ばんじーじゃんぷはしません"
+    start: 3014.93
+    duration: 1.6
+    gain: 4
+    tags:
+      - listener
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "今年もやっぱり共演はNGなんでしょうか？"
+    ruby: "ことしもやっぱりきょうえんはえぬじーなんでしょうか"
+    start: 3389.12
+    duration: 2.37
+    gain: 9
+    tags:
+      - question
+      - listener
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "ラインナップはこちらです、にょにょ〜ん"
+    ruby: "らいんなっぷはこちらですにょにょーん"
+    start: 3571.77
+    duration: 3.23
+    gain: 4
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "今年1年もよろしくお願いします、ヰ世界情緒でした、また会おうね"
+    ruby: "ことしいちねんもよろしくおねがいしますいせかいじょうちょでしたまたあおうね"
+    start: 3845.84
+    duration: 5.14
+    gain: 6
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

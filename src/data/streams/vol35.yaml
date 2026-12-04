@@ -1,0 +1,140 @@
+id: vol35
+shortTitle: "vol.35"
+title: "【ヰ世界情緒展Ⅱ】本人が語るここだけの裏話や制作にまつわる㊙︎画像も公開！【#ヰ世界電子通信部 vol.35】"
+ytid: "H622bZF68Us"
+publishedAt: "2025-03-24"
+order: 37
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 301.97
+    duration: 3.36
+    gain: 4
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "皆さん京都というもの知ってますか？"
+    ruby: "みなさんきょうとというものしってますか"
+    start: 465.73
+    duration: 2.58
+    gain: 10
+    tags:
+      - question
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "データは救済されておりましたよ、バッチシ"
+    ruby: "でーたはきゅうさいされておりましたよばっちし"
+    start: 813.34
+    duration: 3.04
+    gain: 10
+    tags:
+      - emotion
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "オタクで良かったなみたいなすごい気持ちになりました"
+    ruby: "おたくでよかったなみたいなすごいきもちになりました"
+    start: 872.74
+    duration: 3.01
+    gain: 8
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "京都に行ったら抹茶かあんこか桜しか食べちゃいけない"
+    ruby: "きょうとにいったらまっちゃかあんこかさくらしかたべちゃいけない"
+    start: 1006.83
+    duration: 4.69
+    gain: 2
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "今度からなんか監視カメラとかつけてもらおうかな、だめかな？"
+    ruby: "こんどからなんかかんしかめらとかつけてもらおうかなだめかな"
+    start: 1468.89
+    duration: 3.64
+    tags:
+      - question
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "バレてなかったか、じゃあ何も失敗はありませんでした"
+    ruby: "ばれてなかったかじゃあなにもしっぱいはありませんでした"
+    start: 1776.69
+    duration: 3.58
+    gain: 10
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "思っておりまちゅ、まちゅ"
+    ruby: "おもっておりまちゅまちゅ"
+    start: 2510.75
+    duration: 2.37
+    gain: 10
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "ちょっと花福流行らしていこう"
+    ruby: "ちょっとはなふくはやしていこう"
+    start: 3110.97
+    duration: 2.28
+    gain: 7
+    tags:
+      - food
+      - listener
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "琥珀糖とカーディガンとゴミダスポーチ常に売り切れじゃなかった？"
+    ruby: "こはくとうとかーでぃがんとごみだすぽーちつねにうりきれじゃなかった"
+    start: 3441.76
+    duration: 4.14
+    tags:
+      - gomidasu
+      - question
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "うわ、明日です、明日！"
+    ruby: "うわあしたですあした"
+    start: 3785.18
+    duration: 4.84
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ちなみに私は明日はお部屋のお掃除をします"
+    ruby: "ちなみにわたしはあしたはおへやのおそうじをします"
+    start: 3802.26
+    duration: 2.44
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "遊びに来てもらえたら幸です"
+    ruby: "あそびにきてもらえたらさちです"
+    start: 3969.72
+    duration: 2.94
+    tags:
+      - greeting
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "バイオレンスだけど大丈夫？って言ったらめっちゃ寝てました"
+    ruby: "ばいおれんすだけどだいじょうぶっていったらめっちゃねてました"
+    start: 4123.66
+    duration: 3.24
+    gain: 9
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"

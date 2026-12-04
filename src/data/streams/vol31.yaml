@@ -1,0 +1,144 @@
+id: vol31
+shortTitle: "vol.31"
+title: "【神椿幕張戦線】ライブ写真を見ながら『現象Ⅱ（再）』を振り返り！【ヰ世界電子通信部vol.31】"
+ytid: "Q5pUgCntp_I"
+publishedAt: "2024-11-19"
+order: 33
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 240.76
+    duration: 2.89
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "普通にめちゃくちゃ負けましたね"
+    ruby: "ふつうにめちゃくちゃまけましたね"
+    start: 369.29
+    duration: 1.81
+    gain: 10
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "行ったよなんて方いますか？"
+    ruby: "いったよなんてかたいますか"
+    start: 430.67
+    duration: 2.11
+    gain: 10
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "理芽ちゃんの超1億デシベルの声を受けてたんですが"
+    ruby: "りめちゃんのちょういちおくでしべるのこえをうけてたんですが"
+    start: 680.93
+    duration: 4.2
+    gain: 10
+    tags:
+      - kamitsubaki
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "ちょっと水飲み太郎になります"
+    ruby: "ちょっとみずのみたろうになります"
+    start: 942.95
+    duration: 2.39
+    gain: 10
+    tags:
+      - throat
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "今回はね、転ばなかった、えらい！"
+    ruby: "こんかいはねころばなかったえらい"
+    start: 1249.87
+    duration: 3.25
+    gain: 9
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "今ニョニョって言った？"
+    ruby: "いまにょにょっていった"
+    start: 1476.91
+    duration: 1.68
+    gain: 10
+    tags:
+      - eccentric
+      - question
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "ニョニョです"
+    ruby: "にょにょです"
+    start: 1589.4
+    duration: 0.73
+    gain: 10
+    tags:
+      - greeting
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "ええ、ここで？このリハの場で？！"
+    ruby: "ええここでこのりはのばで"
+    start: 1649.83
+    duration: 2.5
+    gain: 6
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "こんなんじゃ寿命が200年ぐらいになっちゃう"
+    ruby: "こんなんじゃじゅみょうがにひゃくねんぐらいになっちゃう"
+    start: 1750.53
+    duration: 2.43
+    gain: 7
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ちょっと待って、くしゃみが出そう、出そうな気がする"
+    ruby: "ちょっとまってくしゃみがでそうでそうなきがする"
+    start: 2332.8
+    duration: 2.18
+    gain: 10
+    tags:
+      - throat
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "握力測定器持ってきてるんだよね"
+    ruby: "あくりょくそくていきもってきてるんだよね"
+    start: 2645.18
+    duration: 1.99
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "にゃにゃーん！わあ、可愛すぎる！"
+    ruby: "にゃにゃーんわあかわいすぎる"
+    start: 3162.79
+    duration: 3.73
+    gain: 5
+    tags:
+      - meow
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "また会いましょう、にょ！"
+    ruby: "またあいましょうにょ"
+    start: 3605.48
+    duration: 2.91
+    gain: 7
+    tags:
+      - greeting
+      - meow
+    createdAt: "2026-12-04"

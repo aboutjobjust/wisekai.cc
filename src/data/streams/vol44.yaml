@@ -1,0 +1,146 @@
+id: vol44
+shortTitle: "vol.44"
+title: "【 Virtual Ties 〜ヰ世界情緒夢想曲〜 】ヰ世界情緒がヰ世界情緒をプロデュース？！【 #ヰ世界電子通信部 vol.44】"
+ytid: "_ZdW1eixSJE"
+publishedAt: "2025-12-16"
+order: 46
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 297.42
+    duration: 3.12
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "ちょっとお水を飲んでもいいかな"
+    ruby: "ちょっとおみずをのんでもいいかな"
+    start: 341.52
+    duration: 1.61
+    gain: 10
+    tags:
+      - throat
+      - question
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "そうなんですよ、君はイラストレーターだったんですね"
+    ruby: "そうなんですよきみはいらすとれーたーだったんですね"
+    start: 729.53
+    duration: 2.63
+    gain: 10
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "オリダスだ！"
+    ruby: "おりだすだ"
+    start: 1504.23
+    duration: 0.76
+    gain: 10
+    tags:
+      - gomidasu
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "銀髪はヰ世界情緒さんとセフィロスしかいないって決まってるからね"
+    ruby: "ぎんぱつはいせかいじょうちょさんとせふぃろすしかいないってきまってるからね"
+    start: 2284
+    duration: 3.93
+    gain: 10
+    tags:
+      - eccentric
+      - kamitsubaki
+      - listener
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "ここにいますよ、ここに、ここにいますからね、ここに"
+    ruby: "ここにいますよここにここにいますからねここに"
+    start: 4079.03
+    duration: 2.79
+    gain: 10
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "お願い頼む、お小遣いとかなんとかならんか"
+    ruby: "おねがいたのむおこづかいとかなんとかならんか"
+    start: 5520.78
+    duration: 4.22
+    gain: 10
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "ゴールデンレトリバーがでかくなっていってびっくりしてしまいました"
+    ruby: "ごーるでんれとりばーがでかくなっていってびっくりしてしまいました"
+    start: 6663.76
+    duration: 3.35
+    gain: 10
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "ヰ世界情緒がヰ世界情緒のゲームを配信してる世界線があるなんてという"
+    ruby: "いせかいじょうちょがいせかいじょうちょのげーむをはいしんしてるせかいせんがあるなんてという"
+    start: 7079.15
+    duration: 4.1
+    gain: 10
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "パスタすぎる、ファンの人パスタしかいないのか"
+    ruby: "ぱすたすぎるふぁんのひとぱすたしかいないのか"
+    start: 7148.99
+    duration: 4.86
+    gain: 10
+    tags:
+      - food
+      - listener
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ヰ組、声出してくよ！"
+    ruby: "いぐみこえだしてくよ"
+    start: 7734.57
+    duration: 1.69
+    gain: 8
+    tags:
+      - listener
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "めちゃめちゃヰ世界情緒でした"
+    ruby: "めちゃめちゃいせかいじょうちょでした"
+    start: 8322.03
+    duration: 2.01
+    gain: 8
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "皆さんが愛せる分のゴミダスだけにしてくださいね"
+    ruby: "みなさんがあいせるぶんのごみだすだけにしてくださいね"
+    start: 8818.94
+    duration: 3.54
+    gain: 10
+    tags:
+      - gomidasu
+      - listener
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "メリクリ、そしていいお年をですね"
+    ruby: "めりくりそしていいおとしをですね"
+    start: 9258.14
+    duration: 2.62
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

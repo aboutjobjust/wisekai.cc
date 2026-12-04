@@ -1,0 +1,133 @@
+id: vol28
+shortTitle: "vol.28"
+title: "【Anima III後夜祭】ライブ写真を見ながらAnima IIIを振り返る！ 【ヰ世界電子通信部vol.28】"
+ytid: "k9hlHZl1mLY"
+publishedAt: "2024-08-10"
+order: 30
+voices:
+  - id: "01"
+    text: "こんばんは、新衣装です"
+    ruby: "こんばんはしんいしょうです"
+    start: 316.07
+    duration: 5.3
+    gain: 10
+    tags:
+      - greeting
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "可愛いでしょ？"
+    ruby: "かわいいでしょ"
+    start: 338.31
+    duration: 1
+    gain: 10
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "でけえ、でか〜！"
+    ruby: "でけえでか"
+    start: 643.18
+    duration: 4.8
+    gain: 3
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "みんな声は大丈夫でしたか？喉枯れちゃった？"
+    ruby: "みんなこえはだいじょうぶでしたかのどかれちゃった"
+    start: 799.49
+    duration: 4.39
+    gain: 10
+    tags:
+      - question
+      - throat
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "ありがとう、もう本当は抱きしめたい"
+    ruby: "ありがとうもうほんとうはだきしめたい"
+    start: 888.35
+    duration: 2.31
+    gain: 10
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "パスタじゃない間違えた、チラシチラシチラシ"
+    ruby: "ぱすたじゃないまちがえたちらしちらしちらし"
+    start: 955.78
+    duration: 3.38
+    gain: 10
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "それがいいんだよみんな、それがいいんだよ"
+    ruby: "それがいいんだよみんなそれがいいんだよ"
+    start: 1374.63
+    duration: 3.97
+    gain: 7
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "アーティスティック不審者"
+    ruby: "あーてぃすてぃっくふしんしゃ"
+    start: 1544.56
+    duration: 2
+    gain: 8
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "もしかしたらジャケット脱げちゃうのかもな"
+    ruby: "もしかしたらじゃけっとぬげちゃうのかもな"
+    start: 2327.86
+    duration: 3.12
+    gain: 10
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "みんな最後にお披露目したイラスト気づきました？"
+    ruby: "みんなさいごにおひろめしたいらすときづきました"
+    start: 2730.09
+    duration: 4.59
+    gain: 8
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ゴミダスがすごい喜んでました"
+    ruby: "ごみだすがすごいよろこんでました"
+    start: 3242.7
+    duration: 1.74
+    gain: 10
+    tags:
+      - gomidasu
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "嬉しかった、嬉しかったにゃ"
+    ruby: "うれしかったうれしかったにゃ"
+    start: 3442.58
+    duration: 2.58
+    gain: 10
+    tags:
+      - meow
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "ああ、大好きだよ"
+    ruby: "ああだいすきだよ"
+    start: 3959.36
+    duration: 1.68
+    gain: 10
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"

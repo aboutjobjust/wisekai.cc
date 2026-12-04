@@ -1,0 +1,132 @@
+id: vol12
+shortTitle: "vol.12"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.12-」"
+ytid: "eUI2VZKy7sw"
+publishedAt: "2023-04-21"
+order: 14
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 304.27
+    duration: 2.97
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "焦ってないですよ"
+    ruby: "あせってないですよ"
+    start: 362.82
+    duration: 1.72
+    gain: 10
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "皆さん4月ですよ、桜見ましたか？"
+    ruby: "みなさんしがつですよさくらみましたか"
+    start: 494.12
+    duration: 2.63
+    gain: 10
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "恥ずかしくてね、ちょっと「助からない」って言っちゃったけど"
+    ruby: "はずかしくてねちょっとたすからないっていっちゃったけど"
+    start: 746.08
+    duration: 3.46
+    gain: 10
+    tags:
+      - throat
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "7倍かな、7倍ぐらい楽しい"
+    ruby: "ななばいかなななばいぐらいたのしい"
+    start: 1084.84
+    duration: 5.1
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "燃えてるなって"
+    ruby: "もえてるなって"
+    start: 1199.04
+    duration: 1.96
+    gain: 10
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "ただのね、壁のシミだったんだよね、それが"
+    ruby: "ただのねかべのしみだったんだよねそれが"
+    start: 1357.28
+    duration: 3.16
+    gain: 10
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "私、ミミズ全然平気かも"
+    ruby: "わたしみみずぜんぜんへいきかも"
+    start: 1417.87
+    duration: 1.99
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "よいしょ、よいしょ、よいしょ"
+    ruby: "よいしょよいしょよいしょ"
+    start: 1451.24
+    duration: 2.03
+    gain: 10
+    tags:
+      - meow
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "KinKi Kids！？なんて言いました？"
+    ruby: "きんききっずなんていいました"
+    start: 1634.3
+    duration: 2.98
+    gain: 10
+    tags:
+      - eccentric
+      - question
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "水飲み大好き"
+    ruby: "みずのみだいすき"
+    start: 2131.35
+    duration: 0.94
+    gain: 10
+    tags:
+      - throat
+      - listener
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "謎の情報なんだけど、お弁当も美味しかった"
+    ruby: "なぞのじょうほうなんだけどおべんとうもおいしかった"
+    start: 2498.44
+    duration: 2.17
+    gain: 10
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "私、今日なぜか枕持ってるんですよ、現場に"
+    ruby: "わたしきょうなぜかまくらもってるんですよげんばに"
+    start: 3876.42
+    duration: 2.78
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"

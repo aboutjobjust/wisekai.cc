@@ -1,0 +1,152 @@
+id: vol20
+shortTitle: "vol.20"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.20-」"
+ytid: "-eAGahVTETQ"
+publishedAt: "2023-12-20"
+order: 22
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 301.52
+    duration: 3
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "本当に行きますよ、何言ってるんですか"
+    ruby: "ほんとうにいきますよなにいってるんですか"
+    start: 643.89
+    duration: 1.65
+    gain: 10
+    tags:
+      - reaction
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "私はまだ10月にいるのに！"
+    ruby: "わたしはまだじゅうがつにいるのに"
+    start: 710.49
+    duration: 2.14
+    gain: 10
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "無理せず24時間配信してねってやつですか"
+    ruby: "むりせずにじゅうよじかんはいしんしてねってやつですか"
+    start: 799.33
+    duration: 2.99
+    gain: 10
+    tags:
+      - listener
+      - question
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "V.W.Pのメンバーには絶対言っちゃだめだよ"
+    ruby: "ぶいだぶりゅーぴーのめんばーにはぜったいいっちゃだめだよ"
+    start: 1164.08
+    duration: 2.6
+    gain: 10
+    tags:
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "私、パスタの芯とかでやったこともある"
+    ruby: "わたしぱすたのしんとかでやったこともある"
+    start: 1404.13
+    duration: 2.22
+    gain: 10
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "いる！いる！サンタはいるよ"
+    ruby: "いるいるさんたはいるよ"
+    start: 1905.54
+    duration: 3.83
+    gain: 10
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "神椿の大集結運動会やりたいなって"
+    ruby: "かみつばきのだいしゅうけつうんどうかいやりたいなって"
+    start: 2161.52
+    duration: 2.63
+    gain: 10
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "いや〜！"
+    ruby: "いや〜"
+    start: 2541.85
+    duration: 0.81
+    gain: 10
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "いただきマスタング大佐ってめっちゃ言うんですけど"
+    ruby: "いただきますたんぐたいさってめっちゃいうんですけど"
+    start: 2634.96
+    duration: 2.07
+    gain: 10
+    tags:
+      - eccentric
+      - food
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ジョチョマザー？"
+    ruby: "じょちょまざー"
+    start: 2867.16
+    duration: 1.1
+    gain: 10
+    tags:
+      - eccentric
+      - question
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ワニノコも喜んどります"
+    ruby: "わにのこもよろこんどります"
+    start: 3245.74
+    duration: 2.59
+    gain: 10
+    tags:
+      - meow
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "こんな話で終わっていいのか"
+    ruby: "こんなはなしでおわっていいのか"
+    start: 3742.66
+    duration: 1.37
+    gain: 10
+    tags:
+      - question
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "皆さん良いお年を、ヰ世界情緒でした"
+    ruby: "みなさんよいおとしをいせかいじょうちょでした"
+    start: 3753.05
+    duration: 3.71
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "15"
+    text: "情緒ちゃん以外で何か皆さんありますか？"
+    ruby: "じょうちょちゃんいがいでなにかみなさんありますか"
+    start: 2536.72
+    duration: 3.28
+    tags:
+      - question
+    createdAt: "2026-12-04"

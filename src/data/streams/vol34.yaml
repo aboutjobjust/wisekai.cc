@@ -1,0 +1,146 @@
+id: vol34
+shortTitle: "vol.34"
+title: "【ヰ世界情緒展Ⅱ】展示開催直前スペシャル！実物を見ながらのグッズ紹介も！【ヰ世界電子通信部vol.34】"
+ytid: "Lz8864ynXH0"
+publishedAt: "2025-02-19"
+order: 36
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 295.54
+    duration: 3.31
+    gain: 9
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "寒すぎてなんかね喉とかめちゃくちゃ痛くなっちゃったんですけど"
+    ruby: "さむすぎてなんかねのどとかめちゃくちゃいたくなっちゃったんですけど"
+    start: 344.65
+    duration: 4.97
+    gain: 10
+    tags:
+      - throat
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "恋かもしれない"
+    ruby: "こいかもしれない"
+    start: 624.03
+    duration: 1.27
+    gain: 10
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "3日後なんですか？ありえない、え、無理"
+    ruby: "みっかごなんですかありえないえむり"
+    start: 860.78
+    duration: 2.84
+    gain: 6
+    tags:
+      - emotion
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "明日から大阪で展示やで"
+    ruby: "あしたからおおさかでてんじやで"
+    start: 1124.26
+    duration: 2.18
+    gain: 8
+    tags:
+      - eccentric
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "設定私、脚本私、声私"
+    ruby: "せっていわたしきゃくほんわたしこえわたし"
+    start: 1631.43
+    duration: 3.19
+    gain: 6
+    tags:
+      - eccentric
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "ゴミダスだから5300にしました"
+    ruby: "ごみだすだからごせんさんびゃくにしました"
+    start: 1863.9
+    duration: 3.38
+    gain: 10
+    tags:
+      - gomidasu
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "お茶も優勝だし、外観も優勝"
+    ruby: "おちゃもゆうしょうだしがいかんもゆうしょう"
+    start: 2103.57
+    duration: 2.63
+    gain: 8
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "私のやつの方が大きくて金ピカですから"
+    ruby: "わたしのやつのほうがおおきくてきんぴかですから"
+    start: 2453.91
+    duration: 2.51
+    gain: 4
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "めちゃくちゃ美味しい"
+    ruby: "めちゃくちゃおいしい"
+    start: 3180.5
+    duration: 1.19
+    gain: 3
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "グッズじゃない、これはもう生命"
+    ruby: "ぐっずじゃないこれはもうせいめい"
+    start: 3259.4
+    duration: 1.76
+    gain: 3
+    tags:
+      - gomidasu
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "ああ、こんにちはにょにょ"
+    ruby: "ああこんにちはにょにょ"
+    start: 3492.56
+    duration: 2.16
+    gain: 9
+    tags:
+      - greeting
+      - meow
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "タワレコとタワレコに神椿が挟まれてる"
+    ruby: "たわれことたわれこにかみつばきがはさまれてる"
+    start: 3660.12
+    duration: 3.25
+    gain: 8
+    tags:
+      - kamitsubaki
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "そうなの、お気づきかにゃ？"
+    ruby: "そうなのおきづきかにゃ"
+    start: 3796.14
+    duration: 2.29
+    gain: 9
+    tags:
+      - meow
+      - question
+    createdAt: "2026-12-04"

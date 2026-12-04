@@ -1,0 +1,120 @@
+id: vol16
+shortTitle: "vol.16"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.16-」"
+ytid: "8i5QkwXqiLo"
+publishedAt: "2023-08-28"
+order: 18
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 299.67
+    duration: 2.42
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "今日のパスタまだ食べてないな、食べなきゃ"
+    ruby: "きょうのぱすたまだたべてないなたべなきゃ"
+    start: 417.31
+    duration: 2.97
+    gain: 8
+    tags:
+      - food
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "氷版じゃがりこみたいなとこあるじゃないですか"
+    ruby: "こおりばんじゃがりこみたいなとこあるじゃないですか"
+    start: 704.6
+    duration: 3.63
+    gain: 10
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "むしろコミケに出たい、出たいよ"
+    ruby: "むしろこみけにでたいでたいよ"
+    start: 964.42
+    duration: 5.29
+    gain: 7
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "食感的には…食感！？食べちゃった、違う"
+    ruby: "しょっかんてきにはしょっかんたべちゃったちがう"
+    start: 1146.33
+    duration: 2.23
+    gain: 3
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "それがね、1時間に250円で来てくれるんですよ"
+    ruby: "それがねいちじかんににひゃくごじゅうえんできてくれるんですよ"
+    start: 1260.73
+    duration: 3.89
+    gain: 5
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "可愛くないですか？"
+    ruby: "かわいくないですか"
+    start: 1290.15
+    duration: 1
+    gain: 10
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "ゲーミングホシペンは結構レア"
+    ruby: "げーみんぐほしぺんはけっこうれあ"
+    start: 1487.55
+    duration: 2.47
+    gain: 8
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "いつも笑顔だからね、ゴミダスは"
+    ruby: "いつもえがおだからねごみだすは"
+    start: 1741.36
+    duration: 1.68
+    gain: 10
+    tags:
+      - gomidasu
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "ついてきて、ついてきて！"
+    ruby: "ついてきてついてきて"
+    start: 1953.66
+    duration: 1.13
+    gain: 10
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "よいしょ、ちょっと水飲んでいいかな"
+    ruby: "よいしょちょっとみずのんでいいかな"
+    start: 2010.52
+    duration: 1.7
+    gain: 10
+    tags:
+      - throat
+      - question
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "良いんですかそんな簡単に言っちゃって、私は本当にやっちゃいますよ"
+    ruby: "いいんですかそんなかんたんにいっちゃってわたしはほんとうにやっちゃいますよ"
+    start: 3182.38
+    duration: 4
+    gain: 10
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
