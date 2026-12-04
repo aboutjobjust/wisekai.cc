@@ -385,8 +385,20 @@ describe('Idempotent YAML merge export', () => {
   });
 });
 
+const HAS_FFMPEG = (() => {
+  try {
+    execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
 describe('End-to-end voice:extract (acoustic) & voice:review server', () => {
-  it('runs extract pipeline on synthetic audio and serves waveform review APIs', async () => {
+  it(
+    'runs extract pipeline on synthetic audio and serves waveform review APIs',
+    { skip: !HAS_FFMPEG ? 'ffmpeg is not installed in this environment' : false },
+    async () => {
     const testStreamId = '__test_pipeline_tmp';
     const wsDir = path.resolve('.tmp_audio/workspace', testStreamId);
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wisekai-e2e-'));
