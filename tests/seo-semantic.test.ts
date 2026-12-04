@@ -4,9 +4,26 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import zlib from 'node:zlib';
 import { parseHTML } from 'linkedom';
+import { parse as parseYaml } from 'yaml';
 
 const DIST_DIR = path.resolve('dist');
+const STREAMS_DIR = path.resolve('src/data/streams');
 const SITE_ORIGIN = 'https://wisekai.cc';
+
+function countCatalogEntries(): { streamCount: number; voiceCount: number } {
+  const files = fs.readdirSync(STREAMS_DIR).filter((f) => f.endsWith('.yaml'));
+  let voiceCount = 0;
+  for (const file of files) {
+    const data = parseYaml(fs.readFileSync(path.join(STREAMS_DIR, file), 'utf-8')) as {
+      voices?: unknown[];
+    };
+    voiceCount += Array.isArray(data?.voices) ? data.voices.length : 0;
+  }
+  return { streamCount: files.length, voiceCount };
+}
+
+const { streamCount: EXPECTED_STREAM_COUNT, voiceCount: EXPECTED_VOICE_COUNT } =
+  countCatalogEntries();
 
 function walkHtmlFiles(dir: string): string[] {
   const results: string[] = [];
@@ -55,10 +72,25 @@ const pages = htmlFiles.map((file) => {
 const publicPages = pages.filter((p) => p.route !== '/404.html');
 
 describe('Build output & SEO integrity', () => {
-  it('generates expected static pages including all 122 voices', () => {
-    assert.ok(pages.length >= 150, `Expected >= 150 HTML pages, got ${pages.length}`);
+  it('generates expected static pages including all catalog voices and streams', () => {
+    assert.ok(
+      pages.length >= EXPECTED_VOICE_COUNT + EXPECTED_STREAM_COUNT,
+      `Expected >= ${EXPECTED_VOICE_COUNT + EXPECTED_STREAM_COUNT} HTML pages, got ${pages.length}`,
+    );
     const voicePages = pages.filter((p) => p.route.startsWith('/voices/'));
-    assert.equal(voicePages.length, 122, 'All 122 voice detail pages must be generated');
+    assert.equal(
+      voicePages.length,
+      EXPECTED_VOICE_COUNT,
+      `All ${EXPECTED_VOICE_COUNT} voice detail pages must be generated`,
+    );
+    const streamPages = pages.filter(
+      (p) => p.route.startsWith('/streams/') && p.route !== '/streams/',
+    );
+    assert.equal(
+      streamPages.length,
+      EXPECTED_STREAM_COUNT,
+      `All ${EXPECTED_STREAM_COUNT} stream detail pages must be generated`,
+    );
   });
 
   it('has unique, non-empty <title> and <meta name="description"> across all public pages', () => {
@@ -261,7 +293,11 @@ describe('Performance budget (Abe Hiroshi speed target)', () => {
   it('keeps HTML gzip sizes within tight budgets', () => {
     const topRaw = fs.readFileSync(path.join(DIST_DIR, 'index.html'));
     const topGz = zlib.gzipSync(topRaw).length;
-    assert.ok(topGz <= 35_000, `index.html gzip (${topGz}B) exceeded 35KB budget`);
+    const topBudget = 22_000 + EXPECTED_VOICE_COUNT * 110;
+    assert.ok(
+      topGz <= topBudget,
+      `index.html gzip (${topGz}B) exceeded ${Math.round(topBudget / 1000)}KB budget for ${EXPECTED_VOICE_COUNT} voices`,
+    );
 
     const policyRaw = fs.readFileSync(path.join(DIST_DIR, 'policy/index.html'));
     const policyGz = zlib.gzipSync(policyRaw).length;

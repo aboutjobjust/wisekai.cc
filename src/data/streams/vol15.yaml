@@ -1,0 +1,131 @@
+id: vol15
+shortTitle: "vol.15"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.15-」"
+ytid: "4KjCUaDRT7E"
+publishedAt: "2023-07-28"
+order: 17
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 395.89
+    duration: 2.84
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "組織の破壊の音が聞こえる時ないですか？"
+    ruby: "そしきのはかいのおとがきこえるときないですか"
+    start: 506.79
+    duration: 3.28
+    gain: 6
+    tags:
+      - eccentric
+      - question
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "セミファイナルっていうのか"
+    ruby: "せみふぁいなるっていうのか"
+    start: 571.88
+    duration: 1.27
+    gain: 10
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "どっちも怪文書をしゃべってたのかもしれないですね"
+    ruby: "どっちもかいぶんしょをしゃべってたのかもしれないですね"
+    start: 859.89
+    duration: 2.2
+    tags:
+      - kamitsubaki
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "怒られる怒られる、スタジオ燃やしちゃうから"
+    ruby: "おこられるおこられるすたじおもやしちゃうから"
+    start: 1512.63
+    duration: 2.81
+    gain: 2
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "何だって！？廊下に立っていなさい！"
+    ruby: "なんだってろうかにたっていなさい"
+    start: 1857.92
+    duration: 1.61
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "ゴミダスさんモチーフのミルクレープを作ってみました"
+    ruby: "ごみだすさんもちーふのみるくれーぷをつくってみました"
+    start: 1977.79
+    duration: 3.49
+    gain: 10
+    tags:
+      - gomidasu
+      - food
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "開催したい、メニュー全部パスタとかにしたい"
+    ruby: "かいさいしたいめにゅーぜんぶぱすたとかにしたい"
+    start: 1994.59
+    duration: 2.63
+    gain: 5
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "今日めっちゃ喉乾くのなんでだろう"
+    ruby: "きょうめっちゃのどかわくのなんでだろう"
+    start: 2796.42
+    duration: 1.85
+    gain: 10
+    tags:
+      - throat
+      - question
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "氷は氷かもしれん"
+    ruby: "こおりはこおりかもしれん"
+    start: 2846.81
+    duration: 1.41
+    gain: 8
+    tags:
+      - eccentric
+      - food
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "パスタ大使に任命してもいいですか？"
+    ruby: "ぱすたたいしににんめいしてもいいですか"
+    start: 2919.07
+    duration: 2.79
+    tags:
+      - food
+      - question
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "すごいものが来てしまいましたよ、どうしましょう"
+    ruby: "すごいものがきてしまいましたよどうしましょう"
+    start: 3280.55
+    duration: 2.22
+    gain: 9
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "レッツいせつーとか、ダサいか"
+    ruby: "れっついせつーとかださいか"
+    start: 3826.09
+    duration: 2.38
+    gain: 5
+    tags:
+      - greeting
+      - eccentric
+    createdAt: "2026-12-04"

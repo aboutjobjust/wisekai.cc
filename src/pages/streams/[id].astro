@@ -6,7 +6,7 @@ import AdjacentNav from '@components/common/AdjacentNav.astro';
 import { VoiceBoard } from '@components/board/VoiceBoard';
 import { SITE_NAME } from '@lib/constants';
 import { packVoices } from '@lib/compact';
-import { getSiteData } from '@lib/voices';
+import { formatDateJP, getSiteData } from '@lib/voices';
 import type { StreamSummary } from '@lib/types';
 
 export async function getStaticPaths() {
@@ -64,7 +64,11 @@ const ytUrl = `https://www.youtube.com/watch?v=${stream.ytid}`;
     videoId={stream.ytid}
     shortTitle={stream.shortTitle}
     title={stream.title}
-    meta={`収録ボイス ${streamVoices.length}件`}
+    meta={
+      stream.publishedAt
+        ? `${formatDateJP(stream.publishedAt)} 配信・収録ボイス ${streamVoices.length}件`
+        : `収録ボイス ${streamVoices.length}件`
+    }
     ytUrl={ytUrl}
     headingLevel="h1"
     headingId="stream-title"

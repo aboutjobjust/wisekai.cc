@@ -1,0 +1,142 @@
+id: vol27
+shortTitle: "vol.27"
+title: "【Anima III】視聴者からいただいた応援メッセージを情緒が読む！【ヰ世界電子通信部 vol.27】"
+ytid: "HyWCtnvJQtk"
+publishedAt: "2024-07-28"
+order: 29
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 304.05
+    duration: 4.04
+    gain: 6
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "今日はポロポロな気持ちだったんですよ"
+    ruby: "きょうはぽろぽろなきもちだったんですよ"
+    start: 331.18
+    duration: 2.27
+    gain: 6
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "絶対現地来てよな"
+    ruby: "ぜったいげんちきてよな"
+    start: 538.03
+    duration: 1.46
+    gain: 4
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "むむむ"
+    ruby: "むむむ"
+    start: 598.24
+    duration: 1.88
+    gain: 10
+    tags:
+      - meow
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "とってもおしゃれな店で1人だけ風邪引いてましたですが"
+    ruby: "とってもおしゃれなみせでひとりだけかぜひいてましたですが"
+    start: 757.65
+    duration: 3.71
+    gain: 10
+    tags:
+      - eccentric
+      - food
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "だめだ、かき氷の写真しかないじゃないか"
+    ruby: "だめだかきごおりのしゃしんしかないじゃないか"
+    start: 989.48
+    duration: 1.98
+    gain: 8
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "いいでしょ、デートしてきました"
+    ruby: "いいでしょでーとしてきました"
+    start: 1078.25
+    duration: 2.69
+    gain: 7
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "これが恋？いや、恋ではないな"
+    ruby: "これがこいいやこいではないな"
+    start: 1429.56
+    duration: 1.97
+    gain: 10
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "ちょっと特茶飲むか"
+    ruby: "ちょっととくちゃのむか"
+    start: 1549.35
+    duration: 1.43
+    gain: 10
+    tags:
+      - throat
+      - food
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "アニマアニマしてきたね"
+    ruby: "あにまあにましてきたね"
+    start: 1750.88
+    duration: 1.2
+    gain: 9
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ジョチョちゃん死んじゃうだろ"
+    ruby: "じょちょちゃんしんじゃうだろ"
+    start: 2748.27
+    duration: 1.27
+    gain: 4
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "みんなじゃあ好きな数字教えてよ"
+    ruby: "みんなじゃあすきなすうじおしえてよ"
+    start: 2934.66
+    duration: 2.24
+    gain: 10
+    tags:
+      - question
+      - listener
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "絶対だよみんな、夏をなめちゃあかんのだぞ"
+    ruby: "ぜったいだよみんななつをなめちゃあかんのだぞ"
+    start: 3430.66
+    duration: 3.78
+    gain: 10
+    tags:
+      - emotion
+      - listener
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "めっちゃいい、やりたい、我愛羅みたいじゃん"
+    ruby: "めっちゃいいやりたいがあらみたいじゃん"
+    start: 3551.81
+    duration: 2.36
+    gain: 4
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2026-12-04"

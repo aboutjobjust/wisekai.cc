@@ -1,0 +1,133 @@
+id: vol38
+shortTitle: "vol.38"
+title: "【一問一答】観測者から届いた怒涛の30問に答えます！【 #ヰ世界電子通信部 vol.38】"
+ytid: "T4uNHZMBEX0"
+publishedAt: "2025-06-06"
+order: 40
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 302
+    duration: 2.8
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "マジか、あんま知りたくなかった"
+    ruby: "まじかあんましりたくなかった"
+    start: 372.38
+    duration: 1.39
+    gain: 9
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "心にメイド服を着てやっていきたいと思います"
+    ruby: "こころにめいどふくをきてやっていきたいとおもいます"
+    start: 1177.09
+    duration: 2.6
+    gain: 5
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "目玉焼きを作るのが趣味です"
+    ruby: "めだまやきをつくるのがしゅみです"
+    start: 1344.89
+    duration: 2.2
+    tags:
+      - food
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "サラリーマンとして出勤してるゴミダスもいるからね"
+    ruby: "さらりーまんとしてしゅっきんしてるごみだすもいるからね"
+    start: 1592.52
+    duration: 2.9
+    tags:
+      - gomidasu
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "メイドにならせてくれませんか？お願いします"
+    ruby: "めいどにならせてくれませんかおねがいします"
+    start: 1651.96
+    duration: 3.19
+    gain: 8
+    tags:
+      - emotion
+      - question
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "今まで秘密にしていたけど、ここで明かそうじゃないか"
+    ruby: "いままでひみつにしていたけどここであかそうじゃないか"
+    start: 2117.32
+    duration: 2.71
+    gain: -3
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "みんなヤンヤンつけボーのイントネーションおかしいって言うじゃん"
+    ruby: "みんなやんやんつけぼーのいんとねーしょんおかしいっていうじゃん"
+    start: 2131.1
+    duration: 2.31
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "ぼんじりね、ぼんじり可愛い"
+    ruby: "ぼんじりねぼんじりかわいい"
+    start: 2295.47
+    duration: 1.8
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "本当に己を信じよう"
+    ruby: "ほんとうにおのれをしんじよう"
+    start: 2666.38
+    duration: 1.36
+    gain: 4
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "道連れって言うな"
+    ruby: "みちづれっていうな"
+    start: 2951.21
+    duration: 0.92
+    gain: -2
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "好きな色何色ですか？"
+    ruby: "すきないろなにいろですか"
+    start: 3167.52
+    duration: 1.48
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "御莉姫ちゃんとホラー映画の話を一生してます"
+    ruby: "おりひめちゃんとほらーえいがのはなしをいっしょうしてます"
+    start: 3332.08
+    duration: 3.17
+    gain: 3
+    tags:
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会おうね"
+    ruby: "いせかいじょうちょでしたまたあおうね"
+    start: 3685.57
+    duration: 3.93
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

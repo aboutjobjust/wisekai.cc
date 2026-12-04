@@ -1,0 +1,144 @@
+id: vol13
+shortTitle: "vol.13"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.13-」"
+ytid: "qiKwKLKw-jk"
+publishedAt: "2023-05-31"
+order: 15
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 303.11
+    duration: 3.93
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "ヰ世界電子通信部なんと1周年です、皆さん"
+    ruby: "いせかいでんしつうしんぶなんといっしゅうねんですみなさん"
+    start: 337.88
+    duration: 3.52
+    gain: 10
+    tags:
+      - kamitsubaki
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "すごいでかい声とか出しちゃおうかな"
+    ruby: "すごいでかいこえとかだしちゃおうかな"
+    start: 454.85
+    duration: 2.25
+    gain: 10
+    tags:
+      - listener
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "えー！聞いたことないぞ、なんだそれは"
+    ruby: "えーきいたことないぞなんだそれは"
+    start: 496.88
+    duration: 3.23
+    gain: 10
+    tags:
+      - reaction
+      - food
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "もう食べられないなら作ってしまおう"
+    ruby: "もうたべられないならつくってしまおう"
+    start: 1234.84
+    duration: 3
+    gain: 10
+    tags:
+      - food
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "絶対ない、絶対ない、絶対ないです"
+    ruby: "ぜったいないぜったいないぜったいないです"
+    start: 1629.45
+    duration: 1.42
+    gain: 10
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "そうバンジーNGシンガーだからね"
+    ruby: "そうばんじーえぬじーしんがーだからね"
+    start: 1662.43
+    duration: 2.12
+    gain: 10
+    tags:
+      - eccentric
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "ボールペンの構造がわからない"
+    ruby: "ぼーるぺんのこうぞうがわからない"
+    start: 2061.84
+    duration: 3.72
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "まあ×8、まだわかんない"
+    ruby: "まあまあまあまあまあまあまだわかんない"
+    start: 2214.91
+    duration: 3.03
+    gain: 10
+    tags:
+      - meow
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "それは僕がぜひ作りたい"
+    ruby: "それはぼくがぜひつくりたい"
+    start: 2309.18
+    duration: 2.55
+    gain: 10
+    tags:
+      - gomidasu
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "いいかも、わんこパスタ良くない？ダメ？"
+    ruby: "いいかもわんこぱすたよくないだめ"
+    start: 2398.29
+    duration: 2.96
+    gain: 10
+    tags:
+      - food
+      - question
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "みんな、参加してくれるかな？"
+    ruby: "みんなさんかしてくれるかな"
+    start: 2835.07
+    duration: 3.22
+    gain: 10
+    tags:
+      - question
+      - listener
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "音割れしないように気をつけて拍手をしている"
+    ruby: "おとわれしないようにきをつけてはくしゅをしている"
+    start: 3109.13
+    duration: 2.49
+    gain: 10
+    tags:
+      - eccentric
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会いましょう、バイバイ"
+    ruby: "いせかいじょうちょでしたまたあいましょうばいばい"
+    start: 3401.41
+    duration: 3.86
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

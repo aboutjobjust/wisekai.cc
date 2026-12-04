@@ -1,0 +1,134 @@
+id: vol25
+shortTitle: "vol.25"
+title: "【ライブ】ワンマンライブ「Anima III」に向けて意気込みと決意表明！　【ヰ世界電子通信部vol.25】"
+ytid: "pbUyAFK2p7Y"
+publishedAt: "2024-05-13"
+order: 27
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 302.42
+    duration: 3.61
+    gain: 7
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "どうですか、今皆さんチモシーしてますか？"
+    ruby: "どうですかいまみなさんちもしーしてますか"
+    start: 517.06
+    duration: 2
+    gain: 6
+    tags:
+      - question
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "皆さん申し訳ございません、食べてもいいですか？"
+    ruby: "みなさんもうしわけございませんたべてもいいですか"
+    start: 628.86
+    duration: 2.5
+    gain: 5
+    tags:
+      - food
+      - question
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "今日なんか右だけすごい鼻水が出るんですよね"
+    ruby: "きょうなんかみぎだけすごいはなみずがでるんですよね"
+    start: 753.92
+    duration: 3.33
+    gain: 8
+    tags:
+      - throat
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "あのね、無人島に行ってきました"
+    ruby: "あのねむじんとうにいってきました"
+    start: 844.79
+    duration: 1.97
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "ええっと、ジョチョって言います、みたいな"
+    ruby: "ええっとじょちょっていいますみたいな"
+    start: 1077.61
+    duration: 3.92
+    gain: 10
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "いや大好きよ、大好き"
+    ruby: "いやだいすきよだいすき"
+    start: 1239.29
+    duration: 2.17
+    gain: 10
+    tags:
+      - emotion
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "そう、生贄を29人募集してるので"
+    ruby: "そういけにえをにじゅうきゅうにんぼしゅうしてるので"
+    start: 1369.32
+    duration: 2.94
+    gain: 6
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "うっ、これ気合いの音ね"
+    ruby: "うっこれきあいのおとね"
+    start: 1519.67
+    duration: 1.04
+    gain: 7
+    tags:
+      - meow
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "ゴミダスフルグラTシャツまだ出してないな"
+    ruby: "ごみだすふるぐらてぃーしゃつまだだしてないな"
+    start: 2037.97
+    duration: 2.76
+    gain: 5
+    tags:
+      - gomidasu
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ジョチョは今日も悪夢しか見てないよ"
+    ruby: "じょちょはきょうもあくむしかみてないよ"
+    start: 2112.01
+    duration: 1.78
+    gain: 10
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "「ヰ世界へようこそ」ダサい？ダサいかも"
+    ruby: "いせかいへようこそださいださいかも"
+    start: 3157.99
+    duration: 4.22
+    gain: 2
+    tags:
+      - kamitsubaki
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "みんなノリが良すぎるよ"
+    ruby: "みんなのりがよすぎるよ"
+    start: 3331.28
+    duration: 2.99
+    gain: 10
+    tags:
+      - listener
+      - emotion
+    createdAt: "2026-12-04"

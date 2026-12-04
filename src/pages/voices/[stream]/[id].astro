@@ -41,7 +41,7 @@ const voiceTags = voice.tags
 
 const ytWatchUrl = `https://www.youtube.com/watch?v=${voice.ytid}&t=${Math.floor(voice.start)}s`;
 const pageUrl = `${SITE_URL}/voices/${voice.slug}/`;
-const title = `${voice.text} | ${SITE_NAME}`;
+const title = `${voice.text}（${voice.streamShortTitle}） | ${SITE_NAME}`;
 const description = `「${SITE_NAME}」で収録しているヰ世界情緒さんの台詞「${voice.text}」（ヰ世界電子通信部 ${voice.streamShortTitle}）の詳細・再生ページです。`;
 
 const jsonLd = [

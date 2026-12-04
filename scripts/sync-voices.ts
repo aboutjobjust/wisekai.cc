@@ -19,6 +19,14 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
+import { ensureSourceAudio, type YtDlpAuthOptions } from './voice-pipeline/ytdlp.ts';
+
+for (const envFile of ['.env', '.env.local']) {
+  const full = path.resolve(envFile);
+  if (fs.existsSync(full)) {
+    process.loadEnvFile(full);
+  }
+}
 
 interface VoiceYaml {
   id: string;
@@ -52,6 +60,7 @@ function parseArgs(argv: string[]) {
     dryRun: false,
     force: false,
     loudnorm: false,
+    auth: {} as YtDlpAuthOptions,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -60,7 +69,11 @@ function parseArgs(argv: string[]) {
     else if (a === '--force') args.force = true;
     else if (a === '--loudnorm') args.loudnorm = true;
     else if (a === '--stream' && argv[i + 1]) {
-      args.stream = argv[++i];
+      args.stream = argv[++i]!;
+    } else if (a === '--cookies' && argv[i + 1]) {
+      args.auth.cookies = path.resolve(argv[++i]!);
+    } else if (a === '--cookies-from-browser' && argv[i + 1]) {
+      args.auth.cookiesFromBrowser = argv[++i]!;
     }
   }
   return args;
@@ -82,32 +95,11 @@ function saveManifest(manifest: Record<string, string>) {
 
 function computeClipHash(ytid: string, v: VoiceYaml, loudnorm: boolean): string {
   return createHash('sha256')
-    .update(JSON.stringify({ ytid, start: v.start, duration: v.duration, gain: v.gain ?? 0, loudnorm }))
+    .update(
+      JSON.stringify({ ytid, start: v.start, duration: v.duration, gain: v.gain ?? 0, loudnorm }),
+    )
     .digest('hex')
     .slice(0, 16);
-}
-
-function ensureSourceAudio(ytid: string): string {
-  fs.mkdirSync(SOURCES_DIR, { recursive: true });
-  const target = path.join(SOURCES_DIR, `${ytid}.m4a`);
-  if (fs.existsSync(target)) return target;
-
-  console.log(`[yt-dlp] Downloading audio for ${ytid}...`);
-  execFileSync(
-    'yt-dlp',
-    [
-      '-f',
-      'bestaudio[ext=m4a]/bestaudio',
-      '-x',
-      '--audio-format',
-      'm4a',
-      '-o',
-      target,
-      `https://www.youtube.com/watch?v=${ytid}`,
-    ],
-    { stdio: 'inherit' },
-  );
-  return target;
 }
 
 function cutClip(sourcePath: string, outPath: string, voice: VoiceYaml, loudnorm: boolean) {
@@ -181,31 +173,42 @@ function main() {
       const key = `${slug}.mp3`;
       const clipPath = path.join(CLIPS_DIR, key);
       const hash = computeClipHash(stream.ytid, voice, opts.loudnorm);
-      const changed = opts.force || manifest[slug] !== hash || !fs.existsSync(clipPath);
+      const uploadedKey = `${slug}:uploaded`;
+      const needsCut = opts.force || manifest[slug] !== hash || !fs.existsSync(clipPath);
+      const needsUpload = opts.upload && (opts.force || manifest[uploadedKey] !== hash);
 
-      if (!changed) {
+      if (!needsCut && !needsUpload) {
         skipped++;
         continue;
       }
 
       if (opts.dryRun) {
-        console.log(`[dry-run] Would generate${opts.upload ? ' & upload' : ''}: ${key} (${voice.text})`);
-        generated++;
+        const action = needsCut
+          ? needsUpload
+            ? 'generate & upload'
+            : 'generate'
+          : 'upload';
+        console.log(`[dry-run] Would ${action}: ${key} (${voice.text})`);
+        if (needsCut) generated++;
+        if (needsUpload) uploaded++;
         continue;
       }
 
-      const sourcePath = ensureSourceAudio(stream.ytid);
-      console.log(`[ffmpeg] Cutting ${key} (${voice.start}s +${voice.duration}s)`);
-      cutClip(sourcePath, clipPath, voice, opts.loudnorm);
-      generated++;
-
-      if (opts.upload) {
-        uploadToR2(clipPath, key);
-        uploaded++;
+      if (needsCut) {
+        const sourcePath = ensureSourceAudio(stream.ytid, SOURCES_DIR, opts.auth);
+        console.log(`[ffmpeg] Cutting ${key} (${voice.start}s +${voice.duration}s)`);
+        cutClip(sourcePath, clipPath, voice, opts.loudnorm);
+        generated++;
+        manifest[slug] = hash;
+        saveManifest(manifest);
       }
 
-      manifest[slug] = hash;
-      saveManifest(manifest);
+      if (needsUpload) {
+        uploadToR2(clipPath, key);
+        uploaded++;
+        manifest[uploadedKey] = hash;
+        saveManifest(manifest);
+      }
     }
   }
 

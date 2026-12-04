@@ -1,0 +1,140 @@
+id: vol47
+shortTitle: "vol.47"
+title: "【募集】みんなのグッズ棚紹介！【 #ヰ世界電子通信部 vol.47】"
+ytid: "m7YsHoOLOWE"
+publishedAt: "2026-02-20"
+order: 49
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 316.72
+    duration: 3.11
+    gain: 6
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "今日は公式放送だから変なことをしちゃいけない日です"
+    ruby: "きょうはこうしきほうそうだからへんなことをしちゃいけないひです"
+    start: 422.65
+    duration: 3.81
+    gain: 9
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "私は間違えていない"
+    ruby: "わたしはまちがえていない"
+    start: 612.75
+    duration: 1.54
+    gain: 6
+    tags:
+      - reaction
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "全然同じじゃないもしかして、ごめんなさい炭治郎さん"
+    ruby: "ぜんぜんおなじじゃないもしかしてごめんなさいたんじろうさん"
+    start: 1393.74
+    duration: 2.68
+    gain: 10
+    tags:
+      - eccentric
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "これ未来の私に託した"
+    ruby: "これみらいのわたしにたくした"
+    start: 2032.08
+    duration: 1.47
+    gain: 5
+    tags:
+      - eccentric
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "みんな水槽だと思ってグッズ棚を作ろう"
+    ruby: "みんなすいそうだとおもってぐっずだなをつくろう"
+    start: 2500.79
+    duration: 3.62
+    gain: 4
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "そう、骨を飾ったりしてますね"
+    ruby: "そうほねをかざったりしてますね"
+    start: 3046.8
+    duration: 2.62
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "おお〜！なんだこれは〜！"
+    ruby: "おおなんだこれは"
+    start: 3314.54
+    duration: 3.05
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "アクスタって本当にいい文化"
+    ruby: "あくすたってほんとうにいいぶんか"
+    start: 3789.01
+    duration: 1.69
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "じゃ、ヰ世界ショッピング続きをしていきましょう"
+    ruby: "じゃいせかいしょっぴんぐつづきをしていきましょう"
+    start: 4569.72
+    duration: 2
+    gain: 10
+    tags:
+      - eccentric
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "8時には起きてる最近"
+    ruby: "はちじにはおきてるさいきん"
+    start: 4901.87
+    duration: 1.72
+    gain: 5
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "これはね、ゴミダスって言うんだよ"
+    ruby: "これはねごみだすっていうんだよ"
+    start: 5028.05
+    duration: 1.8
+    gain: 10
+    tags:
+      - gomidasu
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "パスタマップだったら頭に入ってるけど"
+    ruby: "ぱすたまっぷだったらあたまにはいってるけど"
+    start: 5127.53
+    duration: 2.18
+    gain: 5
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会いましょう"
+    ruby: "いせかいじょうちょでしたまたあいましょう"
+    start: 5226.25
+    duration: 2.28
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

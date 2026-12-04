@@ -1,0 +1,141 @@
+id: vol11
+shortTitle: "vol.11"
+title: "ヰ世界情緒 YouTube MEMBERSHIP「ヰ世界電子通信部 -配信番組 vol.11-」"
+ytid: "sU8Xjz53bag"
+publishedAt: "2023-03-06"
+order: 13
+voices:
+  - id: "01"
+    text: "皆さんこんばんは"
+    ruby: "みなさんこんばんは"
+    start: 299.07
+    duration: 1.91
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "春を感じるねぇ"
+    ruby: "はるをかんじるねー"
+    start: 414.31
+    duration: 1.14
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "もうパンと全く視線が合わなくてね"
+    ruby: "もうぱんとまったくしせんがあわなくてね"
+    start: 668.67
+    duration: 2.38
+    gain: 10
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "仲良くなってきた、喉と"
+    ruby: "なかよくなってきたのどと"
+    start: 1154.5
+    duration: 1.31
+    gain: 10
+    tags:
+      - throat
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "おめでとうございます"
+    ruby: "おめでとうございます"
+    start: 1381.14
+    duration: 1.01
+    gain: 10
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "もう本当に皆さんさようなら"
+    ruby: "もうほんとうにみなさんさようなら"
+    start: 1696.32
+    duration: 2.41
+    gain: 10
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "いや、マジで無理だね本当に"
+    ruby: "いやまじでむりだねほんとうに"
+    start: 1977.53
+    duration: 1.52
+    gain: 10
+    tags:
+      - reaction
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "鹿人間さんだわー"
+    ruby: "しかにんげんさんだわー"
+    start: 2248.3
+    duration: 0.99
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "お化けいると思う派ですか？"
+    ruby: "おばけいるとおもうはですか"
+    start: 2493.88
+    duration: 1.65
+    gain: 10
+    tags:
+      - question
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "数で立ち向かうから私たちは"
+    ruby: "かずでたちむかうからわたしたちは"
+    start: 2511.46
+    duration: 1.7
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "ゴミダス屋敷作る？えー、いいの？作って"
+    ruby: "ごみだすやしきつくるえーいいのつくって"
+    start: 2775.59
+    duration: 2.67
+    gain: 8
+    tags:
+      - gomidasu
+      - listener
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "見に行ったよ、花譜ちゃんと見に行った"
+    ruby: "みにいったよかふちゃんとみにいった"
+    start: 2986.27
+    duration: 1.94
+    gain: 10
+    tags:
+      - kamitsubaki
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "よいしょ、よっこらしょったら、よっこらしょ"
+    ruby: "よいしょよっこらしょったらよっこらしょ"
+    start: 3226.8
+    duration: 2.99
+    gain: 10
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会いましょう、バイバイ"
+    ruby: "いせかいじょうちょでしたまたあいましょうばいばい"
+    start: 3422.71
+    duration: 4.28
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

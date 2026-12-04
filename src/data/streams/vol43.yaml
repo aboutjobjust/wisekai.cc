@@ -1,0 +1,113 @@
+id: vol43
+shortTitle: "vol.43"
+title: "【 スーパーバニーマン 】2人でゲーム配信  !  Guest : 理芽【 #ヰ世界電子通信部 vol.43】"
+ytid: "8MTP_TSrj4s"
+publishedAt: "2025-11-20"
+order: 45
+voices:
+  - id: "01"
+    text: "はい皆さんこんばんは、ヰ世界情緒です"
+    ruby: "はいみなさんこんばんはいせかいじょうちょです"
+    start: 207.78
+    duration: 4.18
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "この後ゴミダスが大きくなって出てくるのかな"
+    ruby: "このあとごみだすがおおきくなってでてくるのかな"
+    start: 254.03
+    duration: 3.34
+    gain: 10
+    tags:
+      - gomidasu
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "じゃあ呼んじゃいましょう、リメンゴ"
+    ruby: "じゃあよんじゃいましょうりめんご"
+    start: 314.25
+    duration: 4.05
+    gain: 9
+    tags:
+      - kamitsubaki
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "スーパーバニーマンで2人の絆を見せつけろ"
+    ruby: "すーぱーばにーまんでふたりのきずなをみせつけろ"
+    start: 577
+    duration: 4.44
+    gain: 10
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "じゃあお願いします、にょにょん"
+    ruby: "じゃあおねがいしますにょにょん"
+    start: 642.02
+    duration: 3.64
+    gain: 10
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "リメンゴキャッチ"
+    ruby: "りめんごきゃっち"
+    start: 1800.26
+    duration: 1.07
+    gain: 10
+    tags:
+      - kamitsubaki
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "タイムキープ天才かも"
+    ruby: "たいむきーぷてんさいかも"
+    start: 3767.7
+    duration: 1.52
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "夕方から背筋を凍らせていきましょう"
+    ruby: "ゆうがたからせすじをこおらせていきましょう"
+    start: 3994.06
+    duration: 3.25
+    gain: 10
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "にゃんとにゃんと"
+    ruby: "にゃんとにゃんと"
+    start: 4004.42
+    duration: 1.96
+    gain: 10
+    tags:
+      - meow
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "6周年にちなんで6時間配信できたらと思っております"
+    ruby: "ろくしゅうねんにちなんでろくじかんはいしんできたらとおもっております"
+    start: 4033.31
+    duration: 6.98
+    gain: 9
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "今日も配信ご覧いただきありがとうございました"
+    ruby: "きょうもはいしんごらんいただきありがとうございました"
+    start: 4408.77
+    duration: 3.07
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

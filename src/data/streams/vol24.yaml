@@ -1,0 +1,141 @@
+id: vol24
+shortTitle: "vol.24"
+title: "【ゲーム実況】情緒本人が情緒をアイドルとしてプロデュース！？「project canvas〜ヰ世界情緒育成計画〜」 【ヰ世界電子通信部 vol.24】"
+ytid: "yQNOUl4LQic"
+publishedAt: "2024-04-08"
+order: 26
+voices:
+  - id: "01"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 301.85
+    duration: 3.73
+    gain: 8
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "今日も元気そうなコメントがいっぱいあるな、つまんじゃうぞ"
+    ruby: "きょうもげんきそうなこめんとがいっぱいあるなつまんじゃうぞ"
+    start: 309.81
+    duration: 4.61
+    gain: 9
+    tags:
+      - eccentric
+      - listener
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "4月1日はいつも記憶がなくなるんですけど"
+    ruby: "しがつついたちはいつもきおくがなくなるんですけど"
+    start: 405.81
+    duration: 3.4
+    gain: 8
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "パラキャンじゃないんだよ、これは略すとね、プロキャンなのさ"
+    ruby: "ぱらきゃんじゃないんだよこれはりゃくすとねぷろきゃんなのさ"
+    start: 441.37
+    duration: 2.7
+    gain: 10
+    tags:
+      - kamitsubaki
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "初はゴミダスだった"
+    ruby: "はつはごみだすだった"
+    start: 656.98
+    duration: 1.03
+    gain: 10
+    tags:
+      - gomidasu
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "カップ麺待つ間にパラキャンってできるんだ"
+    ruby: "かっぷめんまつあいだにぱらきゃんってできるんだ"
+    start: 907.45
+    duration: 3.16
+    tags:
+      - food
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "ちなみにこの中にまだやってないよっていう方いますか？"
+    ruby: "ちなみにこのなかにまだやってないよっていうかたいますか"
+    start: 999.66
+    duration: 4.15
+    gain: 5
+    tags:
+      - question
+      - listener
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "しゃべった、しゃべった、しゃべった、しゃべった！"
+    ruby: "しゃべったしゃべったしゃべったしゃべった"
+    start: 1117.62
+    duration: 4.3
+    tags:
+      - emotion
+      - meow
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "水とか5本ぐらい買ってきちゃうよね"
+    ruby: "みずとかごほんぐらいかってきちゃうよね"
+    start: 1683.47
+    duration: 2.13
+    gain: 10
+    tags:
+      - throat
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "もうペンライト振りたい"
+    ruby: "もうぺんらいとふりたい"
+    start: 1801.76
+    duration: 1.44
+    gain: 10
+    tags:
+      - emotion
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "歌姫になろう、マライア情緒"
+    ruby: "うたひめになろうまらいあじょうちょ"
+    start: 2075.04
+    duration: 2.51
+    gain: 10
+    tags:
+      - eccentric
+      - kamitsubaki
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "むむむむ、むむ"
+    ruby: "むむむむむむむ"
+    start: 3592.9
+    duration: 3.39
+    gain: 10
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "全人類やるんだ？そうですね、全人類やってください"
+    ruby: "ぜんじんるいやるんだそうですねぜんじんるいやってください"
+    start: 4565.61
+    duration: 2.71
+    gain: 9
+    tags:
+      - listener
+      - reaction
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒と、アイドルのヰ世界情緒でした"
+    ruby: "いせかいじょうちょとあいどるのいせかいじょうちょでした"
+    start: 5022.76
+    duration: 2.86
+    gain: 5
+    tags:
+      - greeting
+    createdAt: "2026-12-04"

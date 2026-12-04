@@ -2,17 +2,20 @@ id: vol22
 shortTitle: "vol.22"
 title: "【いせつー部活動】芸術系の鑑賞・体験の活動報告！　【ヰ世界電子通信部 vol.22】"
 ytid: "SCdH6OJd9Lo"
+publishedAt: "2024-02-21"
 order: 24
 voices:
   - id: "01"
     text: "ｺﾞﾐﾀﾞｽッ"
     ruby: "ごみだすっ"
-    start: 3794
+    start: 3794.05
     duration: 1
+    gain: 8
     tags:
       - meow
       - gomidasu
     createdAt: "2024-09-23"
+    updatedAt: "2026-12-03"
   - id: "02"
     text: "んぃ？（ゴミダス）"
     ruby: "んぃごみだす"
@@ -43,19 +46,70 @@ voices:
     createdAt: "2024-09-23"
   - id: "05"
     text: "ﾀﾞｰｰｸｺﾞﾐﾀﾞｽｯ"
-    ruby: "だーーくごみだすっ"
-    start: 3840.5
-    duration: 1.5
+    ruby: "だーくごみだすっ"
+    start: 3840.68
+    duration: 1.45
+    gain: 7
     tags:
       - meow
       - gomidasu
     createdAt: "2024-09-23"
+    updatedAt: "2026-12-03"
   - id: "07"
     text: "ゴミダス爪ないもんね、ジョチョが代わりにやっとくね"
     ruby: "ごみだすつめないもんねじょちょがかわりにやっとくね"
-    start: 3860
-    duration: 3.2
+    start: 3860.03
+    duration: 3.28
+    gain: 10
     tags:
       - reaction
       - gomidasu
     createdAt: "2024-09-23"
+    updatedAt: "2026-12-03"
+  - id: "08"
+    text: "皆さんこんばんは、ヰ世界情緒です"
+    ruby: "みなさんこんばんはいせかいじょうちょです"
+    start: 303.7
+    duration: 4.51
+    gain: 3
+    tags:
+      - greeting
+    createdAt: "2026-12-03"
+  - id: "09"
+    text: "おお、こんばんはの大軍を観測"
+    ruby: "おおこんばんはのたいぐんをかんそく"
+    start: 322.68
+    duration: 1.73
+    gain: 2
+    tags:
+      - greeting
+      - eccentric
+    createdAt: "2026-12-03"
+  - id: "10"
+    text: "やったじゃないです、全然やったじゃない"
+    ruby: "やったじゃないですぜんぜんやったじゃない"
+    start: 481
+    duration: 1.73
+    gain: 3
+    tags:
+      - reaction
+    createdAt: "2026-12-03"
+  - id: "11"
+    text: "炙りカルビゲームの次ぐらいに流行りそう"
+    ruby: "あぶりかるびげーむのつぎぐらいにはやりそう"
+    start: 3564
+    duration: 2.05
+    gain: 9
+    tags:
+      - eccentric
+      - food
+    createdAt: "2026-12-03"
+  - id: "12"
+    text: "今日も1日お疲れ様"
+    ruby: "きょうもいちにちおつかれさま"
+    start: 3651.45
+    duration: 1.13
+    gain: 6
+    tags:
+      - greeting
+    createdAt: "2026-12-03"

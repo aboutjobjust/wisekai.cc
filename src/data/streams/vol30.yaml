@@ -1,0 +1,139 @@
+id: vol30
+shortTitle: "vol.30"
+title: "【ゲーム】フォーエバーブルー ルミナスを観測者とプレイ！【ヰ世界電子通信部vol.30】"
+ytid: "aHfMV6ME6ms"
+publishedAt: "2024-10-16"
+order: 32
+voices:
+  - id: "01"
+    text: "はい皆さんこんばんは、ヰ世界情緒です"
+    ruby: "はいみなさんこんばんはいせかいじょうちょです"
+    start: 299.98
+    duration: 3.28
+    gain: 7
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
+  - id: "02"
+    text: "海の秋じゃないですか？"
+    ruby: "うみのあきじゃないですか"
+    start: 367.4
+    duration: 2.74
+    gain: 6
+    tags:
+      - question
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "03"
+    text: "頑張れ回線、頑張れ！"
+    ruby: "がんばれかいせんがんばれ"
+    start: 526.76
+    duration: 1.08
+    gain: 5
+    tags:
+      - reaction
+      - listener
+    createdAt: "2026-12-04"
+  - id: "04"
+    text: "ピチピチピチ"
+    ruby: "ぴちぴちぴち"
+    start: 659.09
+    duration: 1.46
+    gain: 10
+    tags:
+      - meow
+    createdAt: "2026-12-04"
+  - id: "05"
+    text: "見てほらもう見てよ、でか！"
+    ruby: "みてほらもうみてよでか"
+    start: 734.17
+    duration: 3.49
+    gain: 5
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "06"
+    text: "方向音痴すぎるわたしが"
+    ruby: "ほうこうおんちすぎるわたしが"
+    start: 1191.59
+    duration: 1.38
+    gain: 6
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "07"
+    text: "なんだこいつ"
+    ruby: "なんだこいつ"
+    start: 1293.5
+    duration: 0.94
+    gain: 10
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "08"
+    text: "私のスーツはゴミダスをテーマにしています"
+    ruby: "わたしのすーつはごみだすをてーまにしています"
+    start: 1314.43
+    duration: 2.68
+    gain: 10
+    tags:
+      - gomidasu
+    createdAt: "2026-12-04"
+  - id: "09"
+    text: "可愛すぎるんだが！"
+    ruby: "かわいすぎるんだが"
+    start: 1551.55
+    duration: 1.64
+    gain: 7
+    tags:
+      - emotion
+    createdAt: "2026-12-04"
+  - id: "10"
+    text: "これノージール、これノージールだ"
+    ruby: "これのーじーるこれのーじーるだ"
+    start: 1659.38
+    duration: 2.45
+    gain: 4
+    tags:
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "11"
+    text: "噛んだ、大事なところで噛みがち"
+    ruby: "かんだだいじなところでかみがち"
+    start: 2048.76
+    duration: 3.07
+    gain: 9
+    tags:
+      - reaction
+      - meow
+    createdAt: "2026-12-04"
+  - id: "12"
+    text: "こっちから回るんだにょ、そうだにょ"
+    ruby: "こっちからまわるんだにょそうだにょ"
+    start: 2691.58
+    duration: 3.99
+    gain: 10
+    tags:
+      - meow
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "13"
+    text: "未知すぎるだろ、なんでほっぺ赤いんだよ"
+    ruby: "みちすぎるだろなんでほっぺあかいんだよ"
+    start: 3060.94
+    duration: 4.26
+    gain: 7
+    tags:
+      - emotion
+      - eccentric
+    createdAt: "2026-12-04"
+  - id: "14"
+    text: "ヰ世界情緒でした、また会いましょう"
+    ruby: "いせかいじょうちょでしたまたあいましょう"
+    start: 3701.81
+    duration: 3.17
+    gain: 10
+    tags:
+      - greeting
+    createdAt: "2026-12-04"
