@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import zlib from 'node:zlib';
 import { parseHTML } from 'linkedom';
+import sharp from 'sharp';
 import { parse as parseYaml } from 'yaml';
 
 const DIST_DIR = path.resolve('dist');
@@ -142,6 +143,38 @@ describe('Build output & SEO integrity', () => {
       const ogFilePath = path.join(DIST_DIR, ogImage.slice(SITE_ORIGIN.length));
       assert.ok(fs.existsSync(ogFilePath), `og:image file does not exist: ${ogFilePath} (from ${p.route})`);
       assert.ok(fs.statSync(ogFilePath).size > 1000, `og:image looks empty: ${ogFilePath}`);
+    }
+  });
+
+  it('renders voice OGP images at 1200x630 with all four outer frame borders intact', async () => {
+    const sampleOgFiles = ['pre01/01.png', 'vol01/11.png', 'vol36/01.png', 'vol44/09.png'];
+    const isBlueBorder = (r: number, g: number, b: number) =>
+      Math.abs(r - 30) <= 20 && Math.abs(g - 123) <= 20 && Math.abs(b - 232) <= 20;
+
+    for (const rel of sampleOgFiles) {
+      const filePath = path.join(DIST_DIR, 'og', 'voices', rel);
+      assert.ok(fs.existsSync(filePath), `Sample OGP image missing: ${filePath}`);
+      const { data, info } = await sharp(filePath).raw().toBuffer({ resolveWithObject: true });
+      assert.equal(info.width, 1200, `${rel} width must be 1200`);
+      assert.equal(info.height, 630, `${rel} height must be 630`);
+
+      const px = (x: number, y: number): [number, number, number] => {
+        const i = (y * info.width + x) * info.channels;
+        return [data[i], data[i + 1], data[i + 2]];
+      };
+
+      for (const [edge, x, y] of [
+        ['top', 600, 5],
+        ['bottom', 600, 625],
+        ['left', 5, 315],
+        ['right', 1195, 315],
+      ] as const) {
+        const [r, g, b] = px(x, y);
+        assert.ok(
+          isBlueBorder(r, g, b),
+          `${rel} ${edge} border at (${x},${y}) is clipped/missing: rgb(${r},${g},${b})`,
+        );
+      }
     }
   });
 

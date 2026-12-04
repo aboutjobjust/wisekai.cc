@@ -7,7 +7,7 @@ import { SITE_NAME } from './constants';
 
 const FONT_CACHE_PATH = path.resolve('.cache/fonts/NotoSansJP-Bold.ttf');
 const OGP_CACHE_DIR = path.resolve('.cache/ogp');
-const OGP_TEMPLATE_VERSION = 'v1';
+const OGP_TEMPLATE_VERSION = 'v2';
 let fontBufferPromise: Promise<ArrayBuffer> | undefined;
 let baseImageDataUri: string | undefined;
 
@@ -80,6 +80,7 @@ export async function generateOgImage(text: string, streamShortTitle?: string): 
           justifyContent: 'center',
           width: '100%',
           height: '100%',
+          boxSizing: 'border-box',
           padding: '80px 180px',
           backgroundImage: `url(${getBaseImageUri()})`,
           backgroundSize: 'cover',
@@ -94,6 +95,7 @@ export async function generateOgImage(text: string, streamShortTitle?: string): 
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
+                boxSizing: 'border-box',
                 backgroundColor: 'rgba(255, 255, 255, 0.92)',
                 border: '2px solid rgba(30, 58, 95, 0.16)',
                 borderRadius: '20px',
@@ -118,7 +120,7 @@ export async function generateOgImage(text: string, streamShortTitle?: string): 
                     children: segments.map((seg) => ({
                       type: 'span',
                       props: {
-                        style: { display: 'block' },
+                        style: { display: 'block', whiteSpace: 'pre' },
                         children: seg,
                       },
                     })),
