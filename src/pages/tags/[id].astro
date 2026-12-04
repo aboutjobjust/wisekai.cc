@@ -3,8 +3,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroBanner from '@components/top/HeroBanner.astro';
 import ArtistCard from '@components/top/ArtistCard.astro';
 import { VoiceBoard } from '@components/board/VoiceBoard';
-import { SITE_NAME } from '@lib/constants';
+import { SITE_NAME, SITE_URL } from '@lib/constants';
 import { packVoices } from '@lib/compact';
+import { buildTagJsonLd } from '@lib/jsonLd';
 import { getSiteData } from '@lib/voices';
 import type { TagItem } from '@lib/types';
 
@@ -23,11 +24,17 @@ interface Props {
 const { tag } = Astro.props;
 const { voices, tags, streams } = await getSiteData();
 const compactVoices = packVoices(voices, streams, tags);
+const description = `「${SITE_NAME}」で収録しているヰ世界情緒さんの台詞のうち「${tag.title}」タグのボイス一覧（${tag.count}件）です。`;
+const ogImage = `/og/tags/${tag.id}.png`;
+const jsonLd = buildTagJsonLd(tag, description, `${SITE_URL}${ogImage}`);
 ---
 
 <BaseLayout
   title={`#${tag.title} | ${SITE_NAME}`}
-  description={`「${SITE_NAME}」で収録しているヰ世界情緒さんの台詞のうち「${tag.title}」タグのボイス一覧（${tag.count}件）です。`}
+  description={description}
+  ogImage={ogImage}
+  ogImageAlt={`#${tag.title} タグ一覧（${tag.count}件） | ${SITE_NAME}`}
+  jsonLd={jsonLd}
 >
   <HeroBanner slot="before-main" />
   <h1 class="sr-only">#{tag.title} | {SITE_NAME}</h1>

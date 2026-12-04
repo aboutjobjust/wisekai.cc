@@ -6,6 +6,7 @@ import AdjacentNav from '@components/common/AdjacentNav.astro';
 import { VoiceDetailPlayer } from '@components/voice/VoiceDetailPlayer';
 import ShareButtons from '@components/voice/ShareButtons.astro';
 import { SITE_NAME, SITE_URL } from '@lib/constants';
+import { buildVoiceJsonLd } from '@lib/jsonLd';
 import { formatDateJP, formatHms, getSiteData } from '@lib/voices';
 import type { VoiceItem } from '@lib/types';
 
@@ -40,42 +41,18 @@ const voiceTags = voice.tags
   .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
 const ytWatchUrl = `https://www.youtube.com/watch?v=${voice.ytid}&t=${Math.floor(voice.start)}s`;
-const pageUrl = `${SITE_URL}/voices/${voice.slug}/`;
 const title = `${voice.text}（${voice.streamShortTitle}） | ${SITE_NAME}`;
 const description = `「${SITE_NAME}」で収録しているヰ世界情緒さんの台詞「${voice.text}」（ヰ世界電子通信部 ${voice.streamShortTitle}）の詳細・再生ページです。`;
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: voice.streamShortTitle,
-        item: `${SITE_URL}/streams/${voice.streamId}/`,
-      },
-      { '@type': 'ListItem', position: 3, name: voice.text, item: pageUrl },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'AudioObject',
-    name: voice.text,
-    description,
-    contentUrl: voice.audioUrl,
-    encodingFormat: 'audio/mpeg',
-    duration: `PT${voice.duration}S`,
-    uploadDate: voice.createdAt,
-  },
-];
+const ogImage = `/og/voices/${voice.slug}.png`;
+const jsonLd = buildVoiceJsonLd(voice, description, `${SITE_URL}${ogImage}`);
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  ogImage={`/og/voices/${voice.slug}.png`}
+  ogImage={ogImage}
+  ogImageAlt={`「${voice.text}」（ヰ世界電子通信部 ${voice.streamShortTitle}）`}
+  ogAudio={voice.audioUrl}
   preconnectYoutube={true}
   jsonLd={jsonLd}
 >

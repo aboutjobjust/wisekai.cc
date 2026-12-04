@@ -81,6 +81,10 @@ const navItems = [
       if (fav) {
         fav.setAttribute('href', nextDark ? '/favicon-anemone.svg' : '/favicon-nemophila.svg');
       }
+      const themeColor = nextDark ? '#16151a' : '#f7f9fc';
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+        m.setAttribute('content', themeColor);
+      });
       try {
         localStorage.setItem('wisekai:theme', nextDark ? 'dark' : 'light');
       } catch {}

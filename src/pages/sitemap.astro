@@ -2,13 +2,16 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/common/Breadcrumb.astro';
 import { SITE_NAME } from '@lib/constants';
+import { buildSimplePageJsonLd } from '@lib/jsonLd';
 import { getSiteData } from '@lib/voices';
 
 const title = 'サイトマップ';
+const description = `${SITE_NAME}の全ページ一覧です。`;
 const { tags, streams, voices } = await getSiteData();
+const jsonLd = buildSimplePageJsonLd('WebPage', title, '/sitemap/', description);
 ---
 
-<BaseLayout title={`${title} | ${SITE_NAME}`} description={`${SITE_NAME}の全ページ一覧です。`}>
+<BaseLayout title={`${title} | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
   <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: title }]} />
 
   <h1 class="text-xl font-bold text-ink">{title}</h1>

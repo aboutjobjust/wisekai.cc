@@ -2,15 +2,19 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/common/Breadcrumb.astro';
 import { SITE_NAME } from '@lib/constants';
+import { buildStreamsIndexJsonLd } from '@lib/jsonLd';
 import { formatDateJP, getSiteData } from '@lib/voices';
 
 const { streams, voices } = await getSiteData();
+const description = `「${SITE_NAME}」でボイスを収録している「ヰ世界電子通信部」の配信回一覧（全${streams.length}配信・${voices.length}ボイス）です。`;
+const jsonLd = buildStreamsIndexJsonLd(streams, description);
 ---
 
 <BaseLayout
   title={`配信回一覧 | ${SITE_NAME}`}
-  description={`「${SITE_NAME}」でボイスを収録している「ヰ世界電子通信部」の配信回一覧（全${streams.length}配信・${voices.length}ボイス）です。`}
+  description={description}
   preconnectYoutube={true}
+  jsonLd={jsonLd}
 >
   <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: '配信回' }]} />
 

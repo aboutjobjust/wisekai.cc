@@ -53,11 +53,13 @@ function getBaseImageUri(): string {
   return baseImageDataUri;
 }
 
-export async function generateOgImage(text: string, streamShortTitle?: string): Promise<Buffer> {
-  const cacheKey = createHash('sha256')
-    .update(`${OGP_TEMPLATE_VERSION}|${text}|${streamShortTitle ?? ''}`)
-    .digest('hex')
-    .slice(0, 16);
+async function renderOgCard(
+  text: string,
+  badge: string | undefined,
+  cacheKeyInput: string,
+  fontSize: number,
+): Promise<Buffer> {
+  const cacheKey = createHash('sha256').update(cacheKeyInput).digest('hex').slice(0, 16);
   const cachePath = path.join(OGP_CACHE_DIR, `${cacheKey}.png`);
   if (fs.existsSync(cachePath)) {
     return fs.readFileSync(cachePath);
@@ -66,8 +68,6 @@ export async function generateOgImage(text: string, streamShortTitle?: string): 
   const fontData = await getFontData();
   const segmenter = new Intl.Segmenter('ja-JP', { granularity: 'word' });
   const segments = Array.from(segmenter.segment(text)).map((s) => s.segment);
-
-  const fontSize = text.length > 26 ? 32 : text.length > 16 ? 38 : 44;
 
   const svg = await satori(
     {
@@ -138,7 +138,7 @@ export async function generateOgImage(text: string, streamShortTitle?: string): 
                       color: '#475569',
                     },
                     children: [
-                      ...(streamShortTitle
+                      ...(badge
                         ? [
                             {
                               type: 'span',
@@ -150,7 +150,7 @@ export async function generateOgImage(text: string, streamShortTitle?: string): 
                                   borderRadius: '9999px',
                                   fontSize: '18px',
                                 },
-                                children: `ヰ世界電子通信部 ${streamShortTitle}`,
+                                children: badge,
                               },
                             },
                           ]
@@ -188,4 +188,25 @@ export async function generateOgImage(text: string, streamShortTitle?: string): 
   fs.mkdirSync(OGP_CACHE_DIR, { recursive: true });
   fs.writeFileSync(cachePath, png);
   return png;
+}
+
+export async function generateOgImage(text: string, streamShortTitle?: string): Promise<Buffer> {
+  const fontSize = text.length > 26 ? 32 : text.length > 16 ? 38 : 44;
+  return renderOgCard(
+    text,
+    streamShortTitle ? `ヰ世界電子通信部 ${streamShortTitle}` : undefined,
+    `${OGP_TEMPLATE_VERSION}|${text}|${streamShortTitle ?? ''}`,
+    fontSize,
+  );
+}
+
+export async function generateCardOgImage(text: string, badge?: string): Promise<Buffer> {
+  const fontSize =
+    text.length > 48 ? 26 : text.length > 34 ? 30 : text.length > 22 ? 34 : text.length > 14 ? 40 : 46;
+  return renderOgCard(
+    text,
+    badge,
+    `${OGP_TEMPLATE_VERSION}-card|${text}|${badge ?? ''}`,
+    fontSize,
+  );
 }

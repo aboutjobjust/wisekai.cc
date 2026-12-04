@@ -3,25 +3,14 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroBanner from '@components/top/HeroBanner.astro';
 import ArtistCard from '@components/top/ArtistCard.astro';
 import { VoiceBoard } from '@components/board/VoiceBoard';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@lib/constants';
+import { SITE_DESCRIPTION, SITE_NAME } from '@lib/constants';
 import { packVoices } from '@lib/compact';
+import { buildWebSiteJsonLd } from '@lib/jsonLd';
 import { getSiteData } from '@lib/voices';
 
 const { voices, tags, streams } = await getSiteData();
 const compactVoices = packVoices(voices, streams, tags);
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE_NAME,
-  url: SITE_URL,
-  description: SITE_DESCRIPTION,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE_URL}/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
-};
+const jsonLd = buildWebSiteJsonLd();
 ---
 
 <BaseLayout title={SITE_NAME} description={SITE_DESCRIPTION} jsonLd={jsonLd}>

@@ -1,13 +1,36 @@
 {
+  "id": "/",
   "name": "ヰ世界情緒ボタン",
   "short_name": "ヰ世界ボタン",
   "description": "バーチャルダークシンガー・ヰ世界情緒さんの配信「ヰ世界電子通信部」での台詞を再生できる非公式ファンサイト",
+  "lang": "ja",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#1e3a5f",
+  "background_color": "#f7f9fc",
+  "theme_color": "#f7f9fc",
+  "categories": ["entertainment", "music"],
   "icons": [
-    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
-    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/icon-192-maskable.png", "type": "image/png", "sizes": "192x192", "purpose": "maskable" },
+    { "src": "/icon-512-maskable.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "配信回一覧",
+      "short_name": "配信回",
+      "description": "ヰ世界電子通信部の配信回一覧を見る",
+      "url": "/streams/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "サイトマップ",
+      "short_name": "サイトマップ",
+      "description": "全ページ・タグ・配信回の一覧を見る",
+      "url": "/sitemap/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }

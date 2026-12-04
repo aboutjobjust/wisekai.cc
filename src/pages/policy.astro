@@ -2,14 +2,14 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/common/Breadcrumb.astro';
 import { SITE_NAME } from '@lib/constants';
+import { buildSimplePageJsonLd } from '@lib/jsonLd';
 
 const title = 'サイトポリシー';
+const description = `${SITE_NAME}の運用方針・著作権・推奨環境・アクセス解析についてのサイトポリシーです。`;
+const jsonLd = buildSimplePageJsonLd('WebPage', title, '/policy/', description);
 ---
 
-<BaseLayout
-  title={`${title} | ${SITE_NAME}`}
-  description={`${SITE_NAME}の運用方針・著作権・推奨環境・アクセス解析についてのサイトポリシーです。`}
->
+<BaseLayout title={`${title} | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
   <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: title }]} />
 
   <article class="max-w-3xl">

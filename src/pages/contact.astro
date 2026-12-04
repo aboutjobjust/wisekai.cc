@@ -4,14 +4,14 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/common/Breadcrumb.astro';
 import IconImage from '@assets/img/icon-512.png';
 import { SITE_NAME } from '@lib/constants';
+import { buildSimplePageJsonLd } from '@lib/jsonLd';
 
 const title = 'お問い合わせ';
+const description = `${SITE_NAME}へのお問い合わせ、ボイスの追加リクエスト、削除依頼はこちらからご連絡ください。`;
+const jsonLd = buildSimplePageJsonLd('ContactPage', title, '/contact/', description);
 ---
 
-<BaseLayout
-  title={`${title} | ${SITE_NAME}`}
-  description={`${SITE_NAME}へのお問い合わせ、ボイスの追加リクエスト、削除依頼はこちらからご連絡ください。`}
->
+<BaseLayout title={`${title} | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
   <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: title }]} />
 
   <h1 class="text-xl font-bold text-ink">{title}</h1>

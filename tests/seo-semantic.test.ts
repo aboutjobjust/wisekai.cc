@@ -70,7 +70,8 @@ const pages = htmlFiles.map((file) => {
     document,
   };
 });
-const publicPages = pages.filter((p) => p.route !== '/404.html');
+const NOINDEX_ROUTES = new Set(['/404.html', '/offline/']);
+const publicPages = pages.filter((p) => !NOINDEX_ROUTES.has(p.route));
 
 describe('Build output & SEO integrity', () => {
   it('generates expected static pages including all catalog voices and streams', () => {
@@ -124,19 +125,55 @@ describe('Build output & SEO integrity', () => {
   it('has valid canonical URLs, OGP tags, Twitter Card, and existing og:image files', () => {
     for (const p of pages) {
       const canonical = p.document.querySelector('link[rel="canonical"]')?.getAttribute('href');
-      assert.ok(canonical?.startsWith(SITE_ORIGIN), `Invalid canonical on ${p.route}: ${canonical}`);
-      if (p.route !== '/404.html') {
+      if (NOINDEX_ROUTES.has(p.route)) {
+        assert.equal(canonical, undefined, `Noindex page ${p.route} should not emit canonical`);
+      } else {
         assert.equal(canonical, `${SITE_ORIGIN}${p.route}`, `Canonical mismatch on ${p.route}`);
+        const robots = p.document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
+        assert.ok(
+          robots.includes('max-image-preview:large'),
+          `Public page ${p.route} should allow max-image-preview:large`,
+        );
       }
 
-      const requiredOg = ['og:site_name', 'og:type', 'og:url', 'og:title', 'og:description', 'og:image', 'og:locale'];
+      const requiredOg = [
+        'og:site_name',
+        'og:type',
+        'og:url',
+        'og:title',
+        'og:description',
+        'og:image',
+        'og:image:width',
+        'og:image:height',
+        'og:image:type',
+        'og:image:alt',
+        'og:locale',
+      ];
       for (const prop of requiredOg) {
         const val = p.document.querySelector(`meta[property="${prop}"]`)?.getAttribute('content');
         assert.ok(val && val.trim().length > 0, `Missing ${prop} on ${p.route}`);
       }
 
+      if (p.route.startsWith('/voices/')) {
+        const ogAudio = p.document.querySelector('meta[property="og:audio"]')?.getAttribute('content');
+        assert.ok(ogAudio?.endsWith('.mp3'), `Missing og:audio on ${p.route}`);
+        const ogAudioType = p.document
+          .querySelector('meta[property="og:audio:type"]')
+          ?.getAttribute('content');
+        assert.equal(ogAudioType, 'audio/mpeg', `Missing og:audio:type on ${p.route}`);
+      }
+
       const twCard = p.document.querySelector('meta[name="twitter:card"]')?.getAttribute('content');
       assert.equal(twCard, 'summary_large_image', `Missing twitter:card on ${p.route}`);
+      for (const twName of ['twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
+        const val = p.document.querySelector(`meta[name="${twName}"]`)?.getAttribute('content');
+        assert.ok(val && val.trim().length > 0, `Missing ${twName} on ${p.route}`);
+      }
+
+      const rssLink = p.document
+        .querySelector('link[rel="alternate"][type="application/rss+xml"]')
+        ?.getAttribute('href');
+      assert.equal(rssLink, '/rss.xml', `Missing RSS link on ${p.route}`);
 
       const ogImage = p.document.querySelector('meta[property="og:image"]')?.getAttribute('content')!;
       assert.ok(ogImage.startsWith(SITE_ORIGIN), `og:image must be absolute on ${p.route}: ${ogImage}`);
@@ -146,13 +183,22 @@ describe('Build output & SEO integrity', () => {
     }
   });
 
-  it('renders voice OGP images at 1200x630 with all four outer frame borders intact', async () => {
-    const sampleOgFiles = ['pre01/01.png', 'vol01/11.png', 'vol36/01.png', 'vol44/09.png'];
+  it('renders voice, stream, and tag OGP images at 1200x630 with all four outer frame borders intact', async () => {
+    const sampleOgFiles = [
+      'voices/pre01/01.png',
+      'voices/vol01/11.png',
+      'voices/vol36/01.png',
+      'voices/vol44/09.png',
+      'streams/pre01.png',
+      'streams/vol44.png',
+      'tags/greeting.png',
+      'tags/eccentric.png',
+    ];
     const isBlueBorder = (r: number, g: number, b: number) =>
       Math.abs(r - 30) <= 20 && Math.abs(g - 123) <= 20 && Math.abs(b - 232) <= 20;
 
     for (const rel of sampleOgFiles) {
-      const filePath = path.join(DIST_DIR, 'og', 'voices', rel);
+      const filePath = path.join(DIST_DIR, 'og', rel);
       assert.ok(fs.existsSync(filePath), `Sample OGP image missing: ${filePath}`);
       const { data, info } = await sharp(filePath).raw().toBuffer({ resolveWithObject: true });
       assert.equal(info.width, 1200, `${rel} width must be 1200`);
@@ -178,11 +224,13 @@ describe('Build output & SEO integrity', () => {
     }
   });
 
-  it('marks 404.html as noindex and excludes it from sitemap', () => {
-    const page404 = pages.find((p) => p.route === '/404.html');
-    assert.ok(page404, '404.html must exist');
-    const robotsMeta = page404.document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
-    assert.ok(robotsMeta.includes('noindex'), '404.html must include noindex');
+  it('marks 404.html and offline page as noindex and emits clean sitemap with lastmod', () => {
+    for (const route of NOINDEX_ROUTES) {
+      const page = pages.find((p) => p.route === route);
+      assert.ok(page, `${route} must exist`);
+      const robotsMeta = page.document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
+      assert.ok(robotsMeta.includes('noindex'), `${route} must include noindex`);
+    }
 
     const robotsTxt = fs.readFileSync(path.join(DIST_DIR, 'robots.txt'), 'utf-8');
     assert.ok(robotsTxt.includes('Sitemap: https://wisekai.cc/sitemap-index.xml'));
@@ -192,28 +240,121 @@ describe('Build output & SEO integrity', () => {
 
     const sitemap0 = fs.readFileSync(path.join(DIST_DIR, 'sitemap-0.xml'), 'utf-8');
     assert.ok(!sitemap0.includes('/404'), 'Sitemap must not include 404 page');
+    assert.ok(!sitemap0.includes('/offline/'), 'Sitemap must not include offline page');
+    assert.ok(!sitemap0.includes('xmlns:news'), 'Sitemap should not include unused news namespace');
+    assert.ok(sitemap0.includes('<lastmod>'), 'Sitemap must include lastmod timestamps');
     assert.ok(sitemap0.includes(`${SITE_ORIGIN}/`), 'Sitemap must include root');
     assert.ok(sitemap0.includes(`${SITE_ORIGIN}/streams/`), 'Sitemap must include /streams/');
     assert.ok(sitemap0.includes(`${SITE_ORIGIN}/voices/pre01/01/`), 'Sitemap must include voice pages');
   });
 
-  it('embeds valid JSON-LD structured data on top and voice pages', () => {
+  it('embeds valid JSON-LD structured data across all public pages', () => {
     const top = pages.find((p) => p.route === '/')!;
     const topLd = top.document.querySelector('script[type="application/ld+json"]')?.textContent;
     assert.ok(topLd, 'Top page must include JSON-LD');
     const topParsed = JSON.parse(topLd);
     assert.equal(topParsed['@type'], 'WebSite');
+    assert.equal(topParsed.inLanguage, 'ja');
+    assert.equal(topParsed.about?.['@type'], 'Person');
+
+    const parseArrayLd = (route: string) => {
+      const page = pages.find((p) => p.route === route)!;
+      assert.ok(page, `Missing page ${route}`);
+      const ld = page.document.querySelector('script[type="application/ld+json"]')?.textContent;
+      assert.ok(ld, `Page ${route} must include JSON-LD`);
+      const parsed = JSON.parse(ld);
+      assert.ok(Array.isArray(parsed), `JSON-LD should be an array on ${route}`);
+      return parsed as Array<Record<string, unknown>>;
+    };
 
     const voicePages = pages.filter((p) => p.route.startsWith('/voices/'));
     for (const vp of voicePages) {
-      const ld = vp.document.querySelector('script[type="application/ld+json"]')?.textContent;
-      assert.ok(ld, `Voice page ${vp.route} must include JSON-LD`);
-      const parsed = JSON.parse(ld);
-      assert.ok(Array.isArray(parsed), `Voice JSON-LD should be an array on ${vp.route}`);
-      const types = new Set(parsed.map((item: { '@type': string }) => item['@type']));
-      assert.ok(types.has('BreadcrumbList'), `Missing BreadcrumbList on ${vp.route}`);
-      assert.ok(types.has('AudioObject'), `Missing AudioObject on ${vp.route}`);
+      const parsed = parseArrayLd(vp.route);
+      const breadcrumb = parsed.find((item) => item['@type'] === 'BreadcrumbList') as
+        | { itemListElement: Array<{ item: string }> }
+        | undefined;
+      assert.ok(breadcrumb, `Missing BreadcrumbList on ${vp.route}`);
+      assert.equal(
+        breadcrumb.itemListElement.length,
+        4,
+        `Voice BreadcrumbList must match 4-level UI breadcrumb on ${vp.route}`,
+      );
+      assert.equal(breadcrumb.itemListElement[1].item, `${SITE_ORIGIN}/streams/`);
+
+      const audio = parsed.find((item) => item['@type'] === 'AudioObject') as
+        | { duration: string; inLanguage: string; url: string; thumbnailUrl: string }
+        | undefined;
+      assert.ok(audio, `Missing AudioObject on ${vp.route}`);
+      assert.match(audio.duration, /^PT(\d+M)?(\d+S)?$/, `Invalid ISO duration on ${vp.route}: ${audio.duration}`);
+      assert.equal(audio.inLanguage, 'ja');
+      assert.equal(audio.url, `${SITE_ORIGIN}${vp.route}`);
+      assert.ok(audio.thumbnailUrl.startsWith(SITE_ORIGIN));
     }
+
+    const streamsIndex = parseArrayLd('/streams/');
+    assert.ok(streamsIndex.some((i) => i['@type'] === 'BreadcrumbList'));
+    assert.ok(streamsIndex.some((i) => i['@type'] === 'CollectionPage'));
+
+    for (const sp of pages.filter((p) => p.route.startsWith('/streams/') && p.route !== '/streams/')) {
+      const parsed = parseArrayLd(sp.route);
+      const types = new Set(parsed.map((i) => i['@type']));
+      assert.ok(types.has('BreadcrumbList'), `Missing BreadcrumbList on ${sp.route}`);
+      assert.ok(types.has('CollectionPage'), `Missing CollectionPage on ${sp.route}`);
+      assert.ok(types.has('VideoObject'), `Missing VideoObject on ${sp.route}`);
+    }
+
+    for (const tp of pages.filter((p) => p.route.startsWith('/tags/'))) {
+      const parsed = parseArrayLd(tp.route);
+      const types = new Set(parsed.map((i) => i['@type']));
+      assert.ok(types.has('BreadcrumbList'), `Missing BreadcrumbList on ${tp.route}`);
+      assert.ok(types.has('CollectionPage'), `Missing CollectionPage on ${tp.route}`);
+    }
+
+    assert.ok(parseArrayLd('/policy/').some((i) => i['@type'] === 'WebPage'));
+    assert.ok(parseArrayLd('/sitemap/').some((i) => i['@type'] === 'WebPage'));
+    assert.ok(parseArrayLd('/contact/').some((i) => i['@type'] === 'ContactPage'));
+  });
+
+  it('ships optimized favicons, PWA manifest + service worker, RSS feed, and llms.txt', async () => {
+    const ico = fs.readFileSync(path.join(DIST_DIR, 'favicon.ico'));
+    assert.equal(ico.readUInt16LE(4), 3, 'favicon.ico must embed 16, 32, and 48px icons');
+
+    const fav48Meta = await sharp(path.join(DIST_DIR, 'favicon-48.png')).metadata();
+    assert.equal(fav48Meta.width, 48);
+    assert.equal(fav48Meta.height, 48);
+
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(DIST_DIR, 'manifest.webmanifest'), 'utf-8'),
+    ) as {
+      id: string;
+      lang: string;
+      background_color: string;
+      icons: Array<{ src: string; sizes: string; purpose?: string }>;
+      shortcuts: Array<{ url: string }>;
+    };
+    assert.equal(manifest.id, '/');
+    assert.equal(manifest.lang, 'ja');
+    assert.equal(manifest.background_color, '#f7f9fc');
+    assert.ok(manifest.icons.some((i) => i.purpose === 'maskable' && i.sizes === '512x512'));
+    assert.ok(manifest.shortcuts.length >= 1);
+    for (const icon of manifest.icons) {
+      const iconPath = path.join(DIST_DIR, icon.src);
+      assert.ok(fs.existsSync(iconPath), `Manifest icon missing: ${icon.src}`);
+    }
+
+    const sw = fs.readFileSync(path.join(DIST_DIR, 'sw.js'), 'utf-8');
+    assert.ok(sw.includes('/offline/'), 'Service worker must precache /offline/');
+
+    const rss = fs.readFileSync(path.join(DIST_DIR, 'rss.xml'), 'utf-8');
+    assert.ok(rss.includes('<rss version="2.0"'));
+    assert.ok(rss.includes('https://wisekai.cc/rss.xml'));
+    const itemCount = (rss.match(/<item>/g) ?? []).length;
+    assert.equal(itemCount, EXPECTED_STREAM_COUNT, 'RSS feed should include all streams');
+
+    const llms = fs.readFileSync(path.join(DIST_DIR, 'llms.txt'), 'utf-8');
+    assert.ok(llms.includes('# ヰ世界情緒ボタン'));
+    assert.ok(llms.includes('https://wisekai.cc/rss.xml'));
+    assert.ok(llms.includes('https://wisekai.cc/streams/vol44/'));
   });
 });
 
@@ -342,9 +483,12 @@ describe('Performance budget (Abe Hiroshi speed target)', () => {
     assert.ok(redirects.includes('/voice/* /voices/:splat 301'));
     assert.ok(redirects.includes('/voice/ogp/* /og/voices/:splat 301'));
     assert.ok(redirects.includes('/tag/* /tags/:splat 301'));
+    assert.ok(redirects.includes('/sitemap.xml /sitemap-index.xml 301'));
 
     const headers = fs.readFileSync(path.join(DIST_DIR, '_headers'), 'utf-8');
     assert.ok(headers.includes('X-Content-Type-Options: nosniff'));
     assert.ok(headers.includes('immutable'));
+    assert.ok(headers.includes('/sw.js\n  Cache-Control: no-cache'));
+    assert.ok(headers.includes('application/manifest+json'));
   });
 });

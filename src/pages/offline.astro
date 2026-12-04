@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE_NAME } from '@lib/constants';
+---
+
+<BaseLayout
+  title={`オフライン | ${SITE_NAME}`}
+  description="現在オフラインのためページを読み込めませんでした。接続を確認して再度お試しください。"
+  noindex={true}
+>
+  <section class="mx-auto my-12 max-w-md rounded-lg border border-line bg-surface p-8 text-center">
+    <p class="text-2xl font-bold text-accent">Offline</p>
+    <h1 class="mt-2 text-lg font-bold text-ink">オフラインです</h1>
+    <p class="mt-2 text-sm text-muted">
+      ネットワーク接続を確認してから、再読み込みをお試しください。
+    </p>
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+      <button type="button" onclick="location.reload()" class="btn-primary">再読み込み</button>
+      <a href="/" class="btn-subtle">トップへ戻る</a>
+    </div>
+  </section>
+</BaseLayout>

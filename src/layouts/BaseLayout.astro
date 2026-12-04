@@ -9,6 +9,8 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogAudio?: string;
   noindex?: boolean;
   preconnectYoutube?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -19,6 +21,8 @@ const {
   title = SITE_NAME,
   description = SITE_DESCRIPTION,
   ogImage = '/ogp.png',
+  ogImageAlt = title,
+  ogAudio,
   noindex = false,
   preconnectYoutube = false,
   jsonLd,
@@ -34,17 +38,23 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-title" content="ヰ世界ボタン" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <link rel="dns-prefetch" href={R2_BASE_URL} />
     {preconnectYoutube && <link rel="preconnect" href="https://i.ytimg.com" crossorigin />}
 
-    <link rel="icon" sizes="32x32" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link id="favicon-svg" rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <meta property="og:site_name" content={SITE_NAME} />
@@ -53,11 +63,28 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {
+      ogAudio && (
+        <>
+          <meta property="og:audio" content={ogAudio} />
+          <meta property="og:audio:type" content="audio/mpeg" />
+        </>
+      )
+    }
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={AUTHOR_X_HANDLE} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS`} href="/rss.xml" />
     <ClientRouter />
 
     {
@@ -74,9 +101,15 @@ const ogImageURL = new URL(ogImage, Astro.site);
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             const isDark = saved === 'dark' || (!saved && prefersDark);
             doc.documentElement.classList.toggle('dark', isDark);
-            const fav = doc.getElementById('favicon-svg');
-            if (fav && saved) {
-              fav.setAttribute('href', isDark ? '/favicon-anemone.svg' : '/favicon-nemophila.svg');
+            if (saved) {
+              const fav = doc.getElementById('favicon-svg');
+              if (fav) {
+                fav.setAttribute('href', isDark ? '/favicon-anemone.svg' : '/favicon-nemophila.svg');
+              }
+              const color = isDark ? '#16151a' : '#f7f9fc';
+              doc.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+                m.setAttribute('content', color);
+              });
             }
           } catch {}
         };
@@ -86,6 +119,16 @@ const ogImageURL = new URL(ogImage, Astro.site);
           document.addEventListener('astro:before-swap', (e) => {
             applyTheme(e.newDocument);
           });
+        }
+        if (!window.__wisekaiSwRegistered && 'serviceWorker' in navigator) {
+          window.__wisekaiSwRegistered = true;
+          window.addEventListener(
+            'load',
+            () => {
+              navigator.serviceWorker.register('/sw.js').catch(() => {});
+            },
+            { once: true },
+          );
         }
       })();
     </script>
