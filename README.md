@@ -31,24 +31,61 @@ GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) �
 - **`master` へ push**: `npm run build` + `npm test` 通過後に本番 (`https://wisekai.cc/`) へ自動デプロイ
 - **テストブランチへ push / PR 作成**: ブランチ専用のプレビューURL (`https://<branch>-wisekai-cc.aboutjobjust3333.workers.dev`) を自動発行（PR時はコメントにも自動記載）
 
-## ボイス追加・更新フロー（ビルド分離CLI）
+## ボイス追加・更新フロー（AI抽出＋局所精密アラインメント＋波形レビュー）
 
-音声の切り抜き・R2アップロードは `astro build` から完全に分離されています。
+音声の切り抜き・R2アップロードは `astro build` から完全に分離されています。  
+Whisper 等の全体文字起こしで生じやすいタイムスタンプのズレを抑えるため、**「粗い文字起こし＆候補抽出」→「候補の前後数秒だけの局所 Forced Alignment ＋ BGM耐性音響エッジ補正」→「ブラウザ波形UIで最終確認」**の分離パイプラインを採用しています。
 
-1. 新しい配信ファイルを作成（YouTubeタイトルを自動取得）：
-   ```bash
-   npm run stream:meta -- vol23 <YouTubeのURLまたはID> "vol.23"
-   ```
-2. `src/data/streams/<streamId>.yaml` にボイスのタイムスタンプ・セリフ・タグを追記。
-3. ローカルで音声切り抜き＆R2アップロード（`yt-dlp`・`ffmpeg`・`wrangler` を使用）：
-   ```bash
-   # 差分確認
-   npm run voice:sync -- --stream vol23 --dry-run
+### 1. 素材取得＆セリフ抽出プロンプト生成（APIキー不要フロー）
 
-   # 切り抜き生成＋ラウドネス正規化＋R2アップロード
-   npm run voice:sync -- --stream vol23 --loudnorm --upload
-   ```
-4. YAMLをコミット＆デプロイ。
+```bash
+# メンバー限定配信は --cookies-from-browser chrome 等を併用
+# 手元の音声/字幕を使う場合は --audio <path> --transcript <path> を指定可
+npm run voice:extract -- vol10 <YouTubeのURLまたはID> --short-title "vol.10" --with-chat
+```
+
+`.tmp_audio/workspace/vol10/llm_prompt.md` が生成されるので、手元の AI（T3 Code / Claude Code 等）に渡して出力 JSON を `.tmp_audio/workspace/vol10/candidates.raw.json` に保存します。
+
+> **API で自動抽出したい場合**: `GEMINI_API_KEY`（または `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`）を設定して `--llm gemini` を付けて実行すれば一気通貫で抽出まで完了します。
+
+### 2. 局所精密アラインメント＋波形レビューUI
+
+```bash
+# 候補の前後ウィンドウだけ局所 Forced Aligner (Qwen3-ForcedAligner-0.6B) + 音響エッジ補正を実行し、レビューUIを起動
+npm run voice:extract -- vol10 --from-candidates --review
+
+# 軽量な日本語 Wav2Vec2 CTC を使う場合 / Pythonモデル無しで音響エッジ補正のみ高速実行する場合
+npm run voice:extract -- vol10 --from-candidates --align wav2vec2 --review
+npm run voice:extract -- vol10 --from-candidates --align acoustic --review
+
+# 既存レビューの再開・既存YAMLのタイミング微調整だけ行う場合（LAN内スマホ確認は --lan を付与）
+npm run voice:review -- vol10
+npm run voice:review -- vol10 --lan
+```
+
+ブラウザ（デフォルト `http://127.0.0.1:4329`）で波形を見ながら `Space` 試聴・ハンドルドラッグ / キーボードで ±0.05s 微調整し、「YAMLに書き出し」で `src/data/streams/<streamId>.yaml` を更新します。
+
+### 3. 音声切り抜き＆R2アップロード・デプロイ
+
+```bash
+# 差分確認
+npm run voice:sync -- --stream vol10 --dry-run
+
+# 切り抜き生成＋ラウドネス正規化＋R2アップロード
+npm run voice:sync -- --stream vol10 --loudnorm --upload
+```
+
+YAML をコミット＆ `master` へ push すると自動デプロイされます。
+
+### メタデータ補完（配信日 `publishedAt`）
+
+```bash
+# 単体ひな形作成
+npm run stream:meta -- vol23 <YouTubeのURLまたはID> "vol.23"
+
+# 既存配信 YAML の未設定 publishedAt を一括補完
+npm run stream:meta -- --backfill
+```
 
 ## URL設計とリダイレクト
 

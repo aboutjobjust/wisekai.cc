@@ -15,6 +15,9 @@
     "astro": "astro",
     "format": "prettier --write 'src/**/*.{ts,tsx,astro,css}' 'scripts/**/*.ts'",
     "voice:sync": "node scripts/sync-voices.ts",
+    "voice:extract": "node scripts/voice-extract.ts",
+    "voice:align-batch": "node scripts/voice-batch-align.ts",
+    "voice:review": "node scripts/voice-review.ts",
     "stream:meta": "node scripts/fetch-stream-meta.ts",
     "deploy": "wrangler deploy",
     "deploy:preview": "wrangler versions upload"

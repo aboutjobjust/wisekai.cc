@@ -39,6 +39,7 @@ async function loadSiteData(): Promise<SiteData> {
       shortTitle: s.shortTitle,
       title: s.title,
       ytid: s.ytid,
+      ...(s.publishedAt ? { publishedAt: s.publishedAt } : {}),
       order: s.order,
       count: s.voices.length,
     });

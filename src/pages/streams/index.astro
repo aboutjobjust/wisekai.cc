@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/common/Breadcrumb.astro';
 import { SITE_NAME } from '@lib/constants';
-import { getSiteData } from '@lib/voices';
+import { formatDateJP, getSiteData } from '@lib/voices';
 
 const { streams, voices } = await getSiteData();
 ---
@@ -16,41 +16,48 @@ const { streams, voices } = await getSiteData();
 
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h1 class="text-xl font-bold text-ink">配信回一覧</h1>
-    <p class="text-xs text-muted tabular-nums">全{streams.length}配信・{voices.length}件</p>
+    <p class="text-xs text-muted tabular-nums">
+      全{streams.length}配信・{voices.length}件
+    </p>
   </div>
 
   <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      streams.map((stream, index) => (
-        <li>
-          <a
-            href={`/streams/${stream.id}/`}
-            class="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-[var(--line-strong)]"
-          >
-            <div class="relative aspect-video w-full overflow-hidden border-b border-line bg-[#100f14]">
-              <img
-                src={`https://i.ytimg.com/vi/${stream.ytid}/mqdefault.jpg`}
-                alt={stream.title}
-                width="320"
-                height="180"
-                loading={index < 3 ? 'eager' : 'lazy'}
-                fetchpriority={index === 0 ? 'high' : undefined}
-                decoding="async"
-                class="h-full w-full object-cover"
-              />
-              <span class="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-2 py-0.5 text-xs text-white tabular-nums">
-                {stream.count}件
-              </span>
+    {streams.map((stream, index) => (
+      <li>
+        <a
+          href={`/streams/${stream.id}/`}
+          class="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-[var(--line-strong)]"
+        >
+          <div class="relative aspect-video w-full overflow-hidden border-b border-line bg-[#100f14]">
+            <img
+              src={`https://i.ytimg.com/vi/${stream.ytid}/mqdefault.jpg`}
+              alt={stream.title}
+              width="320"
+              height="180"
+              loading={index < 3 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : undefined}
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+            <span class="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-2 py-0.5 text-xs text-white tabular-nums">
+              {stream.count}件
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-accent">{stream.shortTitle}</span>
+              {stream.publishedAt && (
+                <time datetime={stream.publishedAt} class="text-muted tabular-nums">
+                  {formatDateJP(stream.publishedAt)}
+                </time>
+              )}
             </div>
-            <div class="flex flex-1 flex-col p-4">
-              <span class="text-xs font-medium text-accent">{stream.shortTitle}</span>
-              <h2 class="mt-1 line-clamp-2 text-sm font-medium text-ink group-hover:text-accent">
-                {stream.title}
-              </h2>
-            </div>
-          </a>
-        </li>
-      ))
-    }
+            <h2 class="mt-1 line-clamp-2 text-sm font-medium text-ink group-hover:text-accent">
+              {stream.title}
+            </h2>
+          </div>
+        </a>
+      </li>
+    ))}
   </ul>
 </BaseLayout>

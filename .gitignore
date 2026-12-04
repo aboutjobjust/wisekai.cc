@@ -22,3 +22,5 @@ pnpm-debug.log*
 # local caches & audio workspace
 .tmp_audio/
 .cache/
+__pycache__/
+*.pyc

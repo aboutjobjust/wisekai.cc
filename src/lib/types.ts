@@ -10,6 +10,7 @@ export interface StreamSummary {
   shortTitle: string;
   title: string;
   ytid: string;
+  publishedAt?: string;
   order: number;
   count: number;
 }

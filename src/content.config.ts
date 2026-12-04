@@ -31,6 +31,7 @@ const streams = defineCollection({
     shortTitle: z.string(),
     title: z.string(),
     ytid: z.string(),
+    publishedAt: z.string().optional(),
     order: z.number().default(99),
     voices: z.array(voiceSchema),
   }),
