@@ -51,33 +51,16 @@ export TF_VAR_state_passphrase="<YOUR_16+_CHAR_PASSPHRASE>"
 tofu init -backend-config=r2.tfbackend
 ```
 
-### 3. 既存の Google Search Console TXT レコードを import（初回のみ）
+### 3. Plan & Apply
 
-`wisekai-stats`（D1）・`jochovoice`（R2）・`wisekai-tfstate`（R2）は `imports.tf` に宣言済みのため自動で取り込まれます。  
-既存の TXT レコードも重複作成を避けるため、初回のみ ID を調べて import します：
-
-```bash
-RECORD_ID=$(curl -sS \
-  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-  "https://api.cloudflare.com/client/v4/zones/230841f3ebd629056592b894f5c3599f/dns_records?type=TXT&name=wisekai.cc" \
-  | node -e 'const d = JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.result?.[0]?.id ?? "");')
-
-tofu import cloudflare_dns_record.google_site_verification "230841f3ebd629056592b894f5c3599f/${RECORD_ID}"
-```
-
-### 4. Plan & Apply
+既存リソース（`wisekai-stats` D1・`jochovoice` / `wisekai-tfstate` R2・Google Search Console TXT レコード）はすでに R2 上の暗号化 state へ import 済みです。以降は以下で差分確認・適用できます：
 
 ```bash
 tofu plan
 tofu apply
 ```
 
-`tofu apply` が完了すると以下が自動的に揃います：
-- D1 (`wisekai-stats`)・R2 (`jochovoice`, `wisekai-tfstate`) が `prevent_destroy` 付きで管理下に入る
-- `wisekai.cc` の DNS・Zone 設定がコードで固定される
-- CI 専用の最小権限トークン `wisekai-cc-github-actions-deploy`（Workers Scripts + D1 + Workers Routes）が作成され、**GitHub Actions Secrets（`CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`）へ自動反映**される
-
-### 5. （任意）`r2.wisekai.cc` カスタムドメインの管理化
+### 4. （任意）`r2.wisekai.cc` カスタムドメインの管理化
 
 Cloudflare Provider v5 は既存の `cloudflare_r2_custom_domain` の `import` に未対応のため、初回は `manage_r2_custom_domain = false`（無停止）にしています。  
 管理下へ移したい場合は、アクセスが少ない時間帯にダッシュボードから `r2.wisekai.cc` の紐付けを解除し、`infra/terraform.auto.tfvars`（または `-var="manage_r2_custom_domain=true"`）で `tofu apply` を実行してください。
