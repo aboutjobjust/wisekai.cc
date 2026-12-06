@@ -51,7 +51,10 @@ const jsonLd = buildSimplePageJsonLd('WebPage', title, '/policy/', description);
       <section>
         <h2 class="text-base font-bold text-ink">4. 利用状況の調査について</h2>
         <p class="mt-2.5">
-          本サイトでは、利用状況の把握および改善のため「Cloudflare Web Analytics」を使用しています。お気に入り・音量・テーマ設定はお使いのブラウザの localStorage にのみ保存されます。
+          本サイトでは、利用状況の把握および改善のため「Cloudflare Web Analytics」を使用しています。また、人気ランキングおよび再生数・お気に入り数の集計のために、個人を特定しない匿名形式で再生イベント・お気に入り登録数を Cloudflare Workers / D1 に記録しています。
+        </p>
+        <p class="mt-2.5">
+          お気に入り一覧・音量・テーマ設定、およびお気に入り数の重複集計を防ぐためのランダムな匿名識別子は、お使いのブラウザの localStorage にのみ保存されます（Cookie や個人情報は保存しません）。
         </p>
       </section>
     </div>

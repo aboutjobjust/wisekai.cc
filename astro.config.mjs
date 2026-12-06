@@ -45,6 +45,7 @@ function buildLastmodMap() {
 
   if (latestSite) {
     bump(`${SITE_ORIGIN}/`, latestSite);
+    bump(`${SITE_ORIGIN}/ranking/`, latestSite);
     bump(`${SITE_ORIGIN}/streams/`, latestSite);
     bump(`${SITE_ORIGIN}/sitemap/`, latestSite);
   }
@@ -52,6 +53,34 @@ function buildLastmodMap() {
 }
 
 const lastmodMap = buildLastmodMap();
+
+/**
+ * Local astro dev / preview stub for Worker write endpoints (/api/*)
+ * so local previews & Lighthouse runs never emit 404 console errors.
+ * Production and `wrangler dev` serve /api/* via worker/index.ts.
+ */
+function localStatsApiStubPlugin() {
+  const apiPaths = new Set(['/api/play', '/api/favorite', '/api/favorites']);
+  const middleware = (req, res, next) => {
+    const pathname = (req.url || '').split('?')[0];
+    if (apiPaths.has(pathname) && (req.method === 'POST' || req.method === 'PUT')) {
+      res.statusCode = 204;
+      res.setHeader('Cache-Control', 'no-store');
+      res.end();
+      return;
+    }
+    next();
+  };
+  return {
+    name: 'wisekai-local-stats-api-stub',
+    configureServer(server) {
+      server.middlewares.use(middleware);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware);
+    },
+  };
+}
 
 export default defineConfig({
   site: SITE_ORIGIN,
@@ -80,6 +109,6 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), localStatsApiStubPlugin()],
   },
 });

@@ -8,6 +8,7 @@ import {
   VolumeMuteIcon,
 } from '@components/common/Icons';
 import { audioEngine, type PlaybackState } from '@lib/audioEngine';
+import { reportFavoriteToggle, syncExistingFavoritesOnce } from '@lib/telemetry';
 import type { VoiceItem } from '@lib/types';
 
 const FAV_STORAGE_KEY = 'wisekai:favorites:v1';
@@ -37,8 +38,12 @@ export const VoiceDetailPlayer: Component<VoiceDetailPlayerProps> = (props) => {
         const rawFav = localStorage.getItem(FAV_STORAGE_KEY);
         if (rawFav) {
           const arr = JSON.parse(rawFav);
-          if (Array.isArray(arr) && arr.includes(props.voice.slug)) {
-            setIsFav(true);
+          if (Array.isArray(arr)) {
+            const validList = arr.filter((x): x is string => typeof x === 'string');
+            if (validList.includes(props.voice.slug)) {
+              setIsFav(true);
+            }
+            syncExistingFavoritesOnce(validList);
           }
         }
         const rawVol = localStorage.getItem(VOL_STORAGE_KEY);
@@ -81,6 +86,7 @@ export const VoiceDetailPlayer: Component<VoiceDetailPlayerProps> = (props) => {
   };
 
   const handleToggleFavorite = () => {
+    let action: 'add' | 'remove' = isFav() ? 'remove' : 'add';
     try {
       const rawFav = localStorage.getItem(FAV_STORAGE_KEY);
       const list: string[] = rawFav ? JSON.parse(rawFav) : [];
@@ -88,14 +94,19 @@ export const VoiceDetailPlayer: Component<VoiceDetailPlayerProps> = (props) => {
       if (set.has(props.voice.slug)) {
         set.delete(props.voice.slug);
         setIsFav(false);
+        action = 'remove';
       } else {
         set.add(props.voice.slug);
         setIsFav(true);
+        action = 'add';
       }
       localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...set]));
     } catch {
-      setIsFav((v) => !v);
+      const next = !isFav();
+      setIsFav(next);
+      action = next ? 'add' : 'remove';
     }
+    reportFavoriteToggle(props.voice.slug, action);
   };
 
   const handleVolumeChange = (vol: number) => {
@@ -139,7 +150,17 @@ export const VoiceDetailPlayer: Component<VoiceDetailPlayerProps> = (props) => {
               {props.voice.text}
             </h1>
             <p class="mt-0.5 text-xs text-muted tabular-nums">
-              {props.voice.ruby}・{props.voice.duration.toFixed(1)}秒
+              <span>
+                {props.voice.ruby}・{props.voice.duration.toFixed(1)}秒
+              </span>
+              <Show when={(props.voice.playsAll ?? 0) > 0}>
+                <span>・{(props.voice.playsAll ?? 0).toLocaleString('ja-JP')}回再生</span>
+              </Show>
+              <Show when={(props.voice.favoriteCount ?? 0) > 0}>
+                <span>
+                  ・お気に入り {(props.voice.favoriteCount ?? 0).toLocaleString('ja-JP')}件
+                </span>
+              </Show>
             </p>
           </div>
         </div>

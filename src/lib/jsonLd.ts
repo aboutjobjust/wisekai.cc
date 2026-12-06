@@ -197,6 +197,44 @@ export function buildTagJsonLd(
   ];
 }
 
+export function buildRankingJsonLd(
+  topVoices: VoiceItem[],
+  description: string,
+  ogImageUrl: string,
+): JsonLdNode[] {
+  const pageUrl = `${SITE_URL}/ranking/`;
+  return [
+    buildBreadcrumbList([
+      { name: SITE_NAME, url: `${SITE_URL}/` },
+      { name: '人気ランキング', url: pageUrl },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `人気ランキング | ${SITE_NAME}`,
+      description,
+      url: pageUrl,
+      inLanguage: 'ja',
+      isPartOf: { '@id': WEBSITE_ID },
+      primaryImageOfPage: ogImageUrl,
+      ...(topVoices.length > 0
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: topVoices.length,
+              itemListElement: topVoices.map((v, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: v.text,
+                url: `${SITE_URL}/voices/${v.slug}/`,
+              })),
+            },
+          }
+        : {}),
+    },
+  ];
+}
+
 export function buildSimplePageJsonLd(
   pageType: 'WebPage' | 'ContactPage',
   title: string,

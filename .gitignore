@@ -2,6 +2,7 @@
 dist/
 .astro/
 .wrangler/
+worker/validSlugs.generated.ts
 
 # dependencies
 node_modules/

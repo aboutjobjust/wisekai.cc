@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/common/Breadcrumb.astro';
+import {
+  RankingBoard,
+  type RankingEntry,
+  type RankingTab,
+} from '@components/ranking/RankingBoard';
+import { SITE_NAME, SITE_URL } from '@lib/constants';
+import { buildRankingJsonLd } from '@lib/jsonLd';
+import { formatStatsUpdatedAtJP } from '@lib/stats';
+import { getSiteData } from '@lib/voices';
+import type { VoiceItem } from '@lib/types';
+
+const TOP_LIMIT = 50;
+
+const { voices, statsUpdatedAt } = await getSiteData();
+
+function buildTopList(
+  list: VoiceItem[],
+  getPrimary: (v: VoiceItem) => number,
+  getTieBreaker: (v: VoiceItem) => number,
+): RankingEntry[] {
+  return list
+    .map((voice) => ({ voice, count: getPrimary(voice) }))
+    .filter((entry) => entry.count > 0)
+    .sort(
+      (a, b) =>
+        b.count - a.count ||
+        getTieBreaker(b.voice) - getTieBreaker(a.voice) ||
+        a.voice.ruby.localeCompare(b.voice.ruby, 'ja'),
+    )
+    .slice(0, TOP_LIMIT);
+}
+
+const weekly = buildTopList(
+  voices,
+  (v) => v.plays7d ?? 0,
+  (v) => v.playsAll ?? 0,
+);
+const monthly = buildTopList(
+  voices,
+  (v) => v.plays30d ?? 0,
+  (v) => v.playsAll ?? 0,
+);
+const total = buildTopList(
+  voices,
+  (v) => v.playsAll ?? 0,
+  (v) => v.favoriteCount ?? 0,
+);
+const favorites = buildTopList(
+  voices,
+  (v) => v.favoriteCount ?? 0,
+  (v) => v.playsAll ?? 0,
+);
+
+const initialTab: RankingTab =
+  weekly.length > 0
+    ? 'weekly'
+    : total.length > 0
+      ? 'total'
+      : favorites.length > 0
+        ? 'favorites'
+        : 'weekly';
+
+const topForJsonLd = (
+  total.length > 0 ? total : weekly.length > 0 ? weekly : favorites
+)
+  .slice(0, 20)
+  .map((e) => e.voice);
+
+const updatedAtLabel = formatStatsUpdatedAtJP(statsUpdatedAt);
+const updatedDateOnly = statsUpdatedAt ? statsUpdatedAt.slice(0, 10) : null;
+
+const title = '人気ランキング';
+const description = `「${SITE_NAME}」でよく再生されているボイスや、お気に入り登録数の多い人気台詞のランキング（週間・月間・累計・お気に入り）です。`;
+const ogImage = '/og/ranking.png';
+const jsonLd = buildRankingJsonLd(topForJsonLd, description, `${SITE_URL}${ogImage}`);
+---
+
+<BaseLayout
+  title={`${title} | ${SITE_NAME}`}
+  description={description}
+  ogImage={ogImage}
+  ogImageAlt={`${title} | ${SITE_NAME}`}
+  jsonLd={jsonLd}
+>
+  <Breadcrumb items={[{ label: 'トップ', href: '/' }, { label: title }]} />
+
+  <div class="mb-5 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-baseline sm:justify-between">
+    <h1 class="text-xl font-bold text-ink">{title}</h1>
+    <p class="text-xs text-muted tabular-nums">
+      {
+        updatedAtLabel && updatedDateOnly ? (
+          <>
+            最終集計: <time datetime={updatedDateOnly}>{updatedAtLabel}</time> JST（隔日更新）
+          </>
+        ) : (
+          '集計データは隔日（1日おき）で自動更新されます'
+        )
+      }
+    </p>
+  </div>
+
+  <RankingBoard
+    weekly={weekly}
+    monthly={monthly}
+    total={total}
+    favorites={favorites}
+    initialTab={initialTab}
+    client:idle
+  />
+</BaseLayout>
