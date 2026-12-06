@@ -18,8 +18,8 @@ resource "cloudflare_dns_record" "google_site_verification" {
   zone_id = data.cloudflare_zone.primary.id
   name    = var.zone_name
   type    = "TXT"
-  content = "\"${var.google_site_verification}\""
-  ttl     = 1
+  content = var.google_site_verification
+  ttl     = 3600
   comment = "Google Search Console verification"
 }
 

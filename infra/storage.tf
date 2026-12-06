@@ -7,6 +7,8 @@ resource "cloudflare_d1_database" "stats" {
 
   lifecycle {
     prevent_destroy = true
+    # Cloudflare API does not return primary_location_hint after creation.
+    ignore_changes = [primary_location_hint]
   }
 }
 
