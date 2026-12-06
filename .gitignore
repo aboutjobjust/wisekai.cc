@@ -25,3 +25,13 @@ pnpm-debug.log*
 .cache/
 __pycache__/
 *.pyc
+
+# OpenTofu / Terraform local files & secrets
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/*.tfbackend
+infra/*.auto.tfvars
+infra/override.tf
+infra/override.tf.json
