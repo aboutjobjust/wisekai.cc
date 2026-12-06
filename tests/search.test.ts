@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { packVoices, unpackVoices } from '../src/lib/compact.ts';
 import { buildSearchIndex, filterAndSortVoices, normalizeForSearch } from '../src/lib/search.ts';
-import type { VoiceItem } from '../src/lib/types.ts';
+import type { StreamSummary, TagItem, VoiceItem } from '../src/lib/types.ts';
 
 const sampleVoices: VoiceItem[] = [
   {
@@ -20,6 +21,10 @@ const sampleVoices: VoiceItem[] = [
     tagTitles: ['鳴き声', 'ゴミダス'],
     audioUrl: 'https://r2.wisekai.cc/vol22/01.mp3',
     createdAt: '2024-09-23',
+    playsAll: 50,
+    plays7d: 30,
+    plays30d: 40,
+    favoriteCount: 5,
   },
   {
     slug: 'pre01/05',
@@ -37,6 +42,10 @@ const sampleVoices: VoiceItem[] = [
     tagTitles: ['食べ物'],
     audioUrl: 'https://r2.wisekai.cc/pre01/05.mp3',
     createdAt: '2024-09-01',
+    playsAll: 120,
+    plays7d: 10,
+    plays30d: 30,
+    favoriteCount: 20,
   },
   {
     slug: 'pre01/02',
@@ -54,6 +63,10 @@ const sampleVoices: VoiceItem[] = [
     tagTitles: ['あいさつ'],
     audioUrl: 'https://r2.wisekai.cc/pre01/02.mp3',
     createdAt: '2024-09-01',
+    playsAll: 80,
+    plays7d: 15,
+    plays30d: 50,
+    favoriteCount: 35,
   },
 ];
 
@@ -127,5 +140,67 @@ describe('Voice search & filtering', () => {
       sort: 'duration',
     });
     assert.deepEqual(byDuration.map((v) => v.slug), ['vol22/01', 'pre01/05', 'pre01/02']);
+
+    const byPopular = filterAndSortVoices(index, {
+      query: '',
+      tags: [],
+      streamId: '',
+      onlyFavorites: false,
+      favorites: new Set(),
+      sort: 'popular',
+    });
+    assert.deepEqual(byPopular.map((v) => v.slug), ['pre01/05', 'pre01/02', 'vol22/01']);
+
+    const byTrending = filterAndSortVoices(index, {
+      query: '',
+      tags: [],
+      streamId: '',
+      onlyFavorites: false,
+      favorites: new Set(),
+      sort: 'trending',
+    });
+    assert.deepEqual(byTrending.map((v) => v.slug), ['vol22/01', 'pre01/02', 'pre01/05']);
+
+    const byFavCount = filterAndSortVoices(index, {
+      query: '',
+      tags: [],
+      streamId: '',
+      onlyFavorites: false,
+      favorites: new Set(),
+      sort: 'favorites',
+    });
+    assert.deepEqual(byFavCount.map((v) => v.slug), ['pre01/02', 'pre01/05', 'vol22/01']);
+  });
+
+  it('packs and unpacks voice stats compactly (omitting trailing zeros)', () => {
+    const streams: StreamSummary[] = [
+      { id: 'vol22', shortTitle: 'vol.22', title: 't1', ytid: 'SCdH6OJd9Lo', order: 24, count: 1 },
+      { id: 'pre01', shortTitle: 'プレ配信', title: 't2', ytid: 'kqalMnZla7E', order: 1, count: 2 },
+    ];
+    const tags: TagItem[] = [
+      { id: 'meow', title: '鳴き声', order: 1, count: 1 },
+      { id: 'gomidasu', title: 'ゴミダス', order: 2, count: 1 },
+      { id: 'food', title: '食べ物', order: 3, count: 1 },
+      { id: 'greeting', title: 'あいさつ', order: 4, count: 1 },
+    ];
+
+    const zeroVoice: VoiceItem = {
+      ...sampleVoices[0],
+      playsAll: 0,
+      plays7d: 0,
+      plays30d: 0,
+      favoriteCount: 0,
+    };
+    const packed = packVoices([zeroVoice, sampleVoices[1]], streams, tags);
+    assert.equal(packed[0].length, 8);
+    assert.equal(packed[1].length, 11);
+
+    const unpacked = unpackVoices(packed, streams, tags);
+    assert.equal(unpacked[0].playsAll, 0);
+    assert.equal(unpacked[0].plays7d, 0);
+    assert.equal(unpacked[0].favoriteCount, 0);
+    assert.equal(unpacked[1].playsAll, 120);
+    assert.equal(unpacked[1].plays7d, 10);
+    assert.equal(unpacked[1].favoriteCount, 20);
   });
 });

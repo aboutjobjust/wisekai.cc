@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { R2_BASE_URL } from './constants';
+import { getPlayStatsSnapshot } from './stats';
 import type { StreamSummary, TagItem, VoiceItem } from './types';
 
 export interface SiteData {
@@ -8,6 +9,7 @@ export interface SiteData {
   voices: VoiceItem[];
   tagMap: Map<string, TagItem>;
   streamMap: Map<string, StreamSummary>;
+  statsUpdatedAt: string | null;
 }
 
 let cachedData: Promise<SiteData> | undefined;
@@ -25,6 +27,7 @@ async function loadSiteData(): Promise<SiteData> {
     getCollection('streams'),
   ]);
 
+  const stats = getPlayStatsSnapshot();
   const sortedStreamsRaw = [...streamEntries].sort((a, b) => a.data.order - b.data.order);
   const tagTitleMap = new Map(tagEntries.map((t) => [t.data.id, t.data.title]));
   const tagCounts = new Map<string, number>();
@@ -66,6 +69,10 @@ async function loadSiteData(): Promise<SiteData> {
         audioUrl: `${R2_BASE_URL}/${slug}.mp3`,
         createdAt: v.createdAt,
         updatedAt: v.updatedAt,
+        playsAll: stats.playsAll[slug] ?? 0,
+        plays7d: stats.plays7d[slug] ?? 0,
+        plays30d: stats.plays30d[slug] ?? 0,
+        favoriteCount: stats.favorites[slug] ?? 0,
       });
     }
   }
@@ -88,6 +95,7 @@ async function loadSiteData(): Promise<SiteData> {
     voices,
     tagMap: new Map(tags.map((t) => [t.id, t])),
     streamMap: new Map(streams.map((s) => [s.id, s])),
+    statsUpdatedAt: stats.updatedAt,
   };
 }
 

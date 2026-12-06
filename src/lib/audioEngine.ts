@@ -1,3 +1,4 @@
+import { reportVoicePlay } from './telemetry';
 import type { PlayMode, VoiceItem } from './types';
 
 export interface PlaybackState {
@@ -193,11 +194,16 @@ class AudioEngine {
     (audio as HTMLAudioElement & { _cleanup?: () => void })._cleanup?.();
     (audio as HTMLAudioElement & { _cleanup?: () => void })._cleanup = cleanup;
 
-    audio.play().catch(() => {
-      this.playingSlugs.delete(voice.slug);
-      this.isLoading = false;
-      this.emit();
-    });
+    audio
+      .play()
+      .then(() => {
+        reportVoicePlay(voice.slug);
+      })
+      .catch(() => {
+        this.playingSlugs.delete(voice.slug);
+        this.isLoading = false;
+        this.emit();
+      });
   }
 
   private playOverlap(voice: VoiceItem): void {
@@ -240,7 +246,12 @@ class AudioEngine {
 
     audio.addEventListener('ended', finish, { once: true });
     audio.addEventListener('error', finish, { once: true });
-    audio.play().catch(finish);
+    audio
+      .play()
+      .then(() => {
+        reportVoicePlay(voice.slug);
+      })
+      .catch(finish);
   }
 
   togglePlayPause(): void {

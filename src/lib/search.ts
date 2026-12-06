@@ -96,6 +96,30 @@ export function filterAndSortVoices(
   }
 
   switch (options.sort) {
+    case 'popular':
+      matched.sort(
+        (a, b) =>
+          (b.playsAll ?? 0) - (a.playsAll ?? 0) ||
+          (b.favoriteCount ?? 0) - (a.favoriteCount ?? 0) ||
+          a.ruby.localeCompare(b.ruby, 'ja'),
+      );
+      break;
+    case 'trending':
+      matched.sort(
+        (a, b) =>
+          (b.plays7d ?? 0) - (a.plays7d ?? 0) ||
+          (b.playsAll ?? 0) - (a.playsAll ?? 0) ||
+          a.ruby.localeCompare(b.ruby, 'ja'),
+      );
+      break;
+    case 'favorites':
+      matched.sort(
+        (a, b) =>
+          (b.favoriteCount ?? 0) - (a.favoriteCount ?? 0) ||
+          (b.playsAll ?? 0) - (a.playsAll ?? 0) ||
+          a.ruby.localeCompare(b.ruby, 'ja'),
+      );
+      break;
     case 'newest':
       matched.sort((a, b) => {
         const d = b.createdAt.localeCompare(a.createdAt);

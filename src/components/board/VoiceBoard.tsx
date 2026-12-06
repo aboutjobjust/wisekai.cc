@@ -14,7 +14,18 @@ import { audioEngine, type PlaybackState } from '@lib/audioEngine';
 import { unpackVoices } from '@lib/compact';
 import { SITE_NAME } from '@lib/constants';
 import { buildSearchIndex, filterAndSortVoices } from '@lib/search';
+import { reportFavoriteToggle, syncExistingFavoritesOnce } from '@lib/telemetry';
 import type { CompactVoice, PlayMode, SortKey, StreamSummary, TagItem } from '@lib/types';
+
+const VALID_SORT_KEYS: readonly SortKey[] = [
+  'ruby',
+  'popular',
+  'trending',
+  'favorites',
+  'stream',
+  'newest',
+  'duration',
+];
 
 const FAV_STORAGE_KEY = 'wisekai:favorites:v1';
 const VOL_STORAGE_KEY = 'wisekai:volume:v1';
@@ -87,6 +98,24 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
     });
   });
 
+  const showStatBadge = createMemo(
+    () => sortKey() === 'popular' || sortKey() === 'trending' || sortKey() === 'favorites',
+  );
+
+  const formatSortBadge = (voice: { playsAll?: number; plays7d?: number; favoriteCount?: number }) => {
+    const key = sortKey();
+    if (key === 'popular' && (voice.playsAll ?? 0) > 0) {
+      return `${(voice.playsAll ?? 0).toLocaleString('ja-JP')}回`;
+    }
+    if (key === 'trending' && (voice.plays7d ?? 0) > 0) {
+      return `${(voice.plays7d ?? 0).toLocaleString('ja-JP')}回`;
+    }
+    if (key === 'favorites' && (voice.favoriteCount ?? 0) > 0) {
+      return `★${(voice.favoriteCount ?? 0).toLocaleString('ja-JP')}`;
+    }
+    return '';
+  };
+
   const hasActiveFilter = createMemo(
     () =>
       query().trim().length > 0 ||
@@ -103,7 +132,9 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
         if (rawFav) {
           const parsed = JSON.parse(rawFav);
           if (Array.isArray(parsed)) {
-            setFavorites(new Set(parsed.filter((x): x is string => typeof x === 'string')));
+            const validList = parsed.filter((x): x is string => typeof x === 'string');
+            setFavorites(new Set(validList));
+            syncExistingFavoritesOnce(validList);
           }
         }
         const rawVol = localStorage.getItem(VOL_STORAGE_KEY);
@@ -139,7 +170,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
           setSelectedStream(stream);
         }
         if (fav === '1') setOnlyFavorites(true);
-        if (sort && ['ruby', 'newest', 'stream', 'duration'].includes(sort)) {
+        if (sort && VALID_SORT_KEYS.includes(sort)) {
           setSortKey(sort);
         }
       }
@@ -243,10 +274,13 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
   const toggleFavorite = (slug: string, e: MouseEvent) => {
     e.stopPropagation();
     const next = new Set(favorites());
+    let action: 'add' | 'remove';
     if (next.has(slug)) {
       next.delete(slug);
+      action = 'remove';
     } else {
       next.add(slug);
+      action = 'add';
     }
     setFavorites(next);
     try {
@@ -254,6 +288,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
     } catch {
       // Ignore storage errors
     }
+    reportFavoriteToggle(slug, action);
   };
 
   const handlePlayRandom = () => {
@@ -357,6 +392,9 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
                 class="h-9 rounded-md border border-line bg-surface px-2.5 text-xs text-ink"
               >
                 <option value="ruby">五十音順</option>
+                <option value="popular">人気順</option>
+                <option value="trending">週間人気順</option>
+                <option value="favorites">お気に入り順</option>
                 <option value="stream">配信順</option>
                 <option value="newest">新着順</option>
                 <option value="duration">短い順</option>
@@ -526,6 +564,21 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
             {(voice) => {
               const isPlaying = () => playback().playingSlugs.has(voice.slug);
               const isFav = () => favorites().has(voice.slug);
+              const hasAnyStat =
+                (voice.playsAll ?? 0) > 0 ||
+                (voice.plays7d ?? 0) > 0 ||
+                (voice.favoriteCount ?? 0) > 0;
+              const statNode = hasAnyStat
+                ? () => {
+                    if (!showStatBadge()) return null;
+                    const label = formatSortBadge(voice);
+                    return label ? (
+                      <span class="ml-auto shrink-0 pl-1 text-[11px] tabular-nums text-muted">
+                        {label}
+                      </span>
+                    ) : null;
+                  }
+                : null;
 
               return (
                 <div class={isPlaying() ? 'vc vc-playing' : 'vc'}>
@@ -546,6 +599,7 @@ export const VoiceBoard: Component<VoiceBoardProps> = (props) => {
                       </span>
                     </Show>
                     <span class="break-words">{voice.text}</span>
+                    {statNode}
                   </button>
 
                   <div class="vc-act">

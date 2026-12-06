@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wisekai-cc",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
@@ -12,9 +13,19 @@
   ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "STATS_DB",
+      "database_name": "wisekai-stats",
+      "database_id": "55de07f3-a814-4d20-9ca5-46a5854eeb6d",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": {
     "enabled": true
   }

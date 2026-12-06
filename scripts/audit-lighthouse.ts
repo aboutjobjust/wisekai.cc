@@ -10,7 +10,7 @@ import lighthouse from 'lighthouse';
 import { chromium } from 'playwright';
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:4321';
-const ROUTES = ['/', '/voices/pre01/01/', '/streams/', '/policy/'];
+const ROUTES = ['/', '/ranking/', '/voices/pre01/01/', '/streams/', '/policy/'];
 
 interface AuditSummary {
   route: string;

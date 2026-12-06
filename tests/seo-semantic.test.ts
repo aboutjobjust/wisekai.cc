@@ -193,6 +193,7 @@ describe('Build output & SEO integrity', () => {
       'streams/vol44.png',
       'tags/greeting.png',
       'tags/eccentric.png',
+      'ranking.png',
     ];
     const isBlueBorder = (r: number, g: number, b: number) =>
       Math.abs(r - 30) <= 20 && Math.abs(g - 123) <= 20 && Math.abs(b - 232) <= 20;
@@ -244,6 +245,7 @@ describe('Build output & SEO integrity', () => {
     assert.ok(!sitemap0.includes('xmlns:news'), 'Sitemap should not include unused news namespace');
     assert.ok(sitemap0.includes('<lastmod>'), 'Sitemap must include lastmod timestamps');
     assert.ok(sitemap0.includes(`${SITE_ORIGIN}/`), 'Sitemap must include root');
+    assert.ok(sitemap0.includes(`${SITE_ORIGIN}/ranking/`), 'Sitemap must include /ranking/');
     assert.ok(sitemap0.includes(`${SITE_ORIGIN}/streams/`), 'Sitemap must include /streams/');
     assert.ok(sitemap0.includes(`${SITE_ORIGIN}/voices/pre01/01/`), 'Sitemap must include voice pages');
   });
@@ -294,6 +296,10 @@ describe('Build output & SEO integrity', () => {
     const streamsIndex = parseArrayLd('/streams/');
     assert.ok(streamsIndex.some((i) => i['@type'] === 'BreadcrumbList'));
     assert.ok(streamsIndex.some((i) => i['@type'] === 'CollectionPage'));
+
+    const rankingPage = parseArrayLd('/ranking/');
+    assert.ok(rankingPage.some((i) => i['@type'] === 'BreadcrumbList'));
+    assert.ok(rankingPage.some((i) => i['@type'] === 'CollectionPage'));
 
     for (const sp of pages.filter((p) => p.route.startsWith('/streams/') && p.route !== '/streams/')) {
       const parsed = parseArrayLd(sp.route);

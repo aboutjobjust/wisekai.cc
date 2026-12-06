@@ -6,7 +6,7 @@
 
 - **Framework**: Astro 7 + SolidJS 2
 - **Styling**: Tailwind CSS v4 (ライト / ダークモード対応)
-- **Hosting / Storage**: Cloudflare Workers Static Assets + Cloudflare R2
+- **Hosting / Storage**: Cloudflare Workers Static Assets + Cloudflare D1（再生数・お気に入り集計）+ Cloudflare R2
 - **OGP**: Satori + Sharp（ビルド時生成・フォントキャッシュ対応）
 
 ## 開発コマンド
@@ -17,7 +17,12 @@ npm run dev       # 開発サーバー起動
 npm run check            # Astro / TypeScript 型チェック
 npm run build            # プロダクションビルド (astro check && astro build)
 npm test                 # SEO・セマンティックHTML・アクセシビリティ・検索テスト
-npm run preview          # ビルド結果プレビュー
+npm run preview          # ビルド結果プレビュー (astro preview)
+npm run preview:worker   # Workers + ローカル D1 込みでプレビュー (wrangler dev)
+npm run stats:fetch      # リモート D1 から集計スナップショットを取得 (.astro/play-stats.json)
+npm run stats:fetch:local # ローカル D1 から集計スナップショットを取得
+npm run d1:migrate:local # ローカル D1 にマイグレーション適用
+npm run d1:migrate:remote # 本番 D1 にマイグレーション適用
 npm run test:e2e         # Playwright UI / インタラクション検証 (preview起動中)
 npm run audit:lighthouse # Lighthouse Mobile / Desktop 監査 (preview起動中)
 npm run deploy           # Cloudflare Workers へ本番デプロイ
@@ -28,7 +33,8 @@ npm run deploy:preview   # Workers Preview URL を発行
 
 GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) により以下が自動化されています：
 
-- **`master` へ push**: `npm run build` + `npm test` 通過後に本番 (`https://wisekai.cc/`) へ自動デプロイ
+- **`master` へ push**: D1 集計取得 → `npm run build` + `npm test` 通過 → D1 マイグレーション適用 → 本番 (`https://wisekai.cc/`) へ自動デプロイ
+- **隔日 04:00 JST (`.github/workflows/refresh-ranking.yml`)**: D1 から最新集計を取得して再ビルド・自動デプロイ（手動 `workflow_dispatch` も可）
 - **テストブランチへ push / PR 作成**: ブランチ専用のプレビューURL (`https://<branch>-wisekai-cc.aboutjobjust3333.workers.dev`) を自動発行（PR時はコメントにも自動記載）
 
 ## ボイス追加・更新フロー（AI抽出＋局所精密アラインメント＋波形レビュー）
@@ -89,7 +95,8 @@ npm run stream:meta -- --backfill
 
 ## URL設計とリダイレクト
 
-- `/` — トップページ（リアルタイム検索・複数タグ/配信回/お気に入り絞り込み・URLクエリ同期）
+- `/` — トップページ（リアルタイム検索・複数タグ/配信回/お気に入り絞り込み・人気順/お気に入り順並び替え・URLクエリ同期）
+- `/ranking/` — 人気ボイスランキング（週間・月間・累計再生数・お気に入り登録数、隔日自動更新）
 - `/voices/<stream>/<id>/` — ボイス個別ページ（旧 `/voice/*` から 301 リダイレクト）
 - `/og/voices/<stream>/<id>.png` — 個別OGP画像（旧 `/voice/ogp/*` から 301 リダイレクト）
 - `/tags/<id>/` — タグ別ページ（旧 `/tag/*` から 301 リダイレクト）
